@@ -4,26 +4,26 @@
 const S=window.SK,d=document,$=(q,r=d)=>r.querySelector(q),$$=(q,r=d)=>[...r.querySelectorAll(q)],F=S.base+'assets/frames/';
 
 /* ================= the book ================= */
-/* T is the book's own clock: 0 closed, 7.7 the last letter in the air. Each picture was made at one of these moments. */
+/* T is the book's own clock: 0 closed, 9.07 the last letter in the air. Each picture was made at one of these moments. */
 const TIMES=(end,acts,st)=>{ const a=[]; let t=0; while(t<end){ a.push(t); t+=acts.some(([x,y])=>x<=t&&t<y)?st:st*1.7 } return a };
-const ACT=[[0,1.45],[1.5,2.0],[2.2,3.35],[3.7,5.75],[6.1,7.05]];
+const ACT=[[0,1.45],[1.5,2.0],[2.2,3.35],[3.7,5.75],[6.1,7.40],[7.50,8.42]],END=9.07;
 /* [windows of scroll, from T, to T] */
-const RUN=[[.30,0,.05],[1.15,.05,1.0],[.85,1.0,1.45],[1.15,1.45,2.26],[.62,2.26,3.04],[1.0,3.04,3.82],[.55,3.82,4.5],[.85,4.5,4.97],[.5,4.97,5.42],[.35,5.42,5.78],[.95,5.78,6.18],[.55,6.18,6.8],[1.05,6.8,7.67],[.3,7.67,7.67]];
-const TINT=[[0,'#0e2b2c'],[.12,'#0e2b2c'],[.9,'#1b4d74'],[2.35,'#1b4d74'],[2.95,'#e6dfd0'],[3.85,'#e6dfd0'],[4.45,'#f5b81f'],[5.1,'#f5b81f'],[5.7,'#f2b8a6'],[6.25,'#f2b8a6'],[6.9,'#a3201a'],[7.7,'#a3201a']];
+const RUN=[[.30,0,.05],[1.15,.05,1.0],[.85,1.0,1.45],[1.15,1.45,2.26],[.62,2.26,3.04],[1.0,3.04,3.82],[.55,3.82,4.5],[.85,4.5,4.97],[.5,4.97,5.42],[.35,5.42,5.78],[.95,5.78,6.18],[.58,6.18,6.86],[1.0,6.86,7.38],[.5,7.38,7.48],[.6,7.48,8.17],[1.05,8.17,9.04],[.3,9.04,9.04]];
+const TINT=[[0,'#0e2b2c'],[.12,'#0e2b2c'],[.9,'#1b4d74'],[2.35,'#1b4d74'],[2.95,'#e6dfd0'],[3.85,'#e6dfd0'],[4.45,'#f5b81f'],[5.1,'#f5b81f'],[5.7,'#f2b8a6'],[6.25,'#f2b8a6'],[6.52,'#dcbb8c'],[6.85,'#2a7a71'],[7.62,'#2a7a71'],[7.92,'#43302c'],[8.27,'#a3201a'],[END,'#a3201a']];
 /* where the book sits: T, across (vw), down (vh), size */
-const WIDE=[[0,0,8.5,.86],[.45,3,4,.84],[1,11,4.5,.87],[2.3,10.5,3.5,.885],[3,10,3,.90],[3.82,10,3,.90],[4.5,11.5,3.5,.88],[4.97,11.5,3.5,.88],[5.42,2,0,1.03],[5.8,9.5,3.5,.90],[6.18,9.5,3.5,.91],[6.6,12,2,.88],[7.25,14,-8.5,.85],[7.7,14,-8.5,.84]];
-const TALL=()=>{ const f=S.clamp(innerWidth/Math.max(innerWidth,innerHeight*.5625)*1.05,.84,1.02); return [[0,0,6.5,1.0],[.45,0,2,.98],[1,0,0,1.0],[1.6,0,0,1.02],[2.05,0,1,f],[2.32,0,1,f],[2.8,0,0,1.02],[7.7,0,0,1.03]] };
+const WIDE=[[0,0,8.5,.86],[.45,3,4,.84],[1,11,4.5,.87],[2.3,10.5,3.5,.885],[3,10,3,.90],[3.82,10,3,.90],[4.5,11.5,3.5,.88],[4.97,11.5,3.5,.88],[5.42,2,0,1.03],[5.8,9.5,3.5,.90],[6.18,9.5,3.5,.91],[6.86,11,3,.93],[7.5,11,3,.93],[7.97,12,2,.88],[8.62,14,-8.5,.85],[END,14,-8.5,.84]];
+const TALL=()=>{ const f=S.clamp(innerWidth/Math.max(innerWidth,innerHeight*.5625)*1.05,.84,1.02); return [[0,0,6.5,1.0],[.45,0,2,.98],[1,0,0,1.0],[1.6,0,0,1.02],[2.05,0,1,f],[2.32,0,1,f],[2.8,0,0,1.02],[END,0,0,1.03]] };
 /* word: rises, stands, folds */
-const WORD={1:[.72,1.02,2.30,2.52],2:[2.80,3.12,3.80,4.02],3:[4.26,4.56,5.00,5.20],4:[5.52,5.80,6.17,6.38],5:[6.52,6.92,9,9.1]};
-const COPY=[['.hero .copy',-1,.22],['.poet [data-c=a]',.98,1.56],['.poet [data-c=b]',1.86,2.38],['.author .copy',3.02,3.88],['.engineer .copy',4.44,5.06],['.founder .copy',5.72,6.26],['.dear .copy',6.78,99]];
+const WORD={1:[.72,1.02,2.30,2.52],2:[2.80,3.12,3.80,4.02],3:[4.26,4.56,5.00,5.20],4:[5.52,5.80,6.17,6.38],5:[6.54,6.90,7.50,7.74],6:[7.89,8.29,99,99.1]};
+const COPY=[['.hero .copy',-1,.22],['.poet [data-c=a]',.98,1.56],['.poet [data-c=b]',1.86,2.38],['.author .copy',3.02,3.88],['.engineer .copy',4.44,5.06],['.founder .copy',5.72,6.26],['.researcher .copy',6.88,7.62],['.dear .copy',8.15,99]];
 
 const life=$('.life'),stage=$('.stage'),cv=$('.book'),bar=$('.bar');
 if(!S.reduce){
   const tall=matchMedia('(max-aspect-ratio:112/100),(max-width:699px)'); let fr,ts,keys;
-  const pick=()=>{ if(tall.matches){ ts=TIMES(7.7,ACT,.046); keys=TALL(); fr=new S.Frames(cv,{dir:F+'volume-tall/',n:ts.length,w:720,h:1280,keep:16,first:()=>stage.classList.add('ready')}) } else { ts=TIMES(7.7,ACT,.030); keys=WIDE; fr=new S.Frames(cv,{dir:F+'volume/',n:ts.length,w:1440,h:900,keep:20,first:()=>stage.classList.add('ready')}) } fr.start(); S.kick() };
+  const pick=()=>{ if(tall.matches){ ts=TIMES(END,ACT,.046); keys=TALL(); fr=new S.Frames(cv,{dir:F+'volume-tall/',n:ts.length,w:720,h:1280,keep:16,first:()=>stage.classList.add('ready')}) } else { ts=TIMES(END,ACT,.030); keys=WIDE; fr=new S.Frames(cv,{dir:F+'volume/',n:ts.length,w:1440,h:900,keep:20,first:()=>stage.classList.add('ready')}) } fr.start(); S.kick() };
   pick(); tall.addEventListener('change',pick); let iw=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==iw){ iw=innerWidth; if(tall.matches)keys=TALL() } });
   const total=RUN.reduce((a,r)=>a+r[0],0); life.style.height=`calc(${(total+1)*100}vh)`;
-  const clock=p=>{ let x=p*total; for(const [w,a,b] of RUN){ if(x<=w)return S.lerp(a,b,x/w); x-=w } return 7.67 };
+  const clock=p=>{ let x=p*total; for(const [w,a,b] of RUN){ if(x<=w)return S.lerp(a,b,x/w); x-=w } return 9.04 };
   const frameAt=T=>{ let a=0,b=ts.length-1; while(a<b){ const m=(a+b)>>1; if(ts[m]<T)a=m+1; else b=m } return a>0&&T-ts[a-1]<ts[a]-T?a-1:a };
   const words=Object.entries(WORD).map(([k,v])=>[$(`[data-b="${k}"] .word`),v]), hero=$('.hero .word'), copies=COPY.map(([q,a,b])=>[$(q),a,b]);
   let T=0,mx=0,my=0,px=0,py=0,colour='';
@@ -35,9 +35,9 @@ if(!S.reduce){
     const want=clock(S.clamp(-r.top/(r.height-innerHeight))); T=S.near(T,want,dt,.16); px=S.near(px,mx,dt,.06); py=S.near(py,my,dt,.06);
     fr.go(frameAt(T));
     const [x,yy,s]=S.keys(keys,T); set(stage,'--x',(x-px*.9).toFixed(3)); set(stage,'--y',(yy-py*.9).toFixed(3)); set(stage,'--s',s.toFixed(4));
-    set(stage,'--sh',S.keys([[0,.42],[.9,1],[7.7,1]],T)[0].toFixed(3)); set(stage,'--so',S.keys([[0,.75],[2.6,.75],[3,.34],[3.9,.34],[4.4,.5],[7.7,.5]],T)[0].toFixed(3));
+    set(stage,'--sh',S.keys([[0,.42],[.9,1],[END,1]],T)[0].toFixed(3)); set(stage,'--so',S.keys([[0,.75],[2.6,.75],[3,.34],[3.9,.34],[4.4,.5],[END,.5]],T)[0].toFixed(3));
     const c=S.tint(TINT,T); if(c!==colour){ colour=c; set(life,'--now',c) }
-    if(r.bottom>40){ S.bar(T>2.72&&T<6.62?'ink':'paper'); bar.classList.toggle('gone',!tall.matches&&T>6.9) } else bar.classList.remove('gone');
+    if(r.bottom>40){ S.bar(T>2.72&&T<6.55?'ink':'paper'); bar.classList.toggle('gone',!tall.matches&&T>8.27) } else bar.classList.remove('gone');
     hero.style.transform=(tall.matches?'':'translateX(-50%) ')+`translate3d(${(px*1.6).toFixed(2)}vw,${(-S.ss(.08,.62,T)*34).toFixed(2)}vh,0)`; hero.style.opacity=1-S.ss(.34,.62,T);
     for(const [e,[a,b,m,n]] of words){ const up=S.ss(a,b,T),dn=S.ss(m,n,T),o=S.clamp(up*4)*(1-S.clamp(dn*1.4)); e.style.opacity=o.toFixed(3); if(o>0){ const over=Math.sin(up*Math.PI)*8*(up>.6?1:0); e.style.transform=`perspective(1400px) translate3d(${(px*2.2).toFixed(2)}vw,${((1-up)*9-dn*7).toFixed(2)}vh,0) rotateX(${((up-1)*82+over-dn*-64).toFixed(2)}deg)` } }
     for(const [e,a,b] of copies)e.classList.toggle('on',T>a&&T<b);
@@ -106,28 +106,21 @@ const walkway=$('.walkway'),bot=$('.bot'),wst=$('.walk-stage'),steps=$$('.steps 
   const sec=$('.ith-open'),c=$('canvas',sec),f=new S.Frames(c,{dir:F+'inspire/',n:44,w:1200,h:1008,keep:26}),b=$$('.ith-b',sec),at=[[-1,.34],[.38,.64],[.68,9]];
   if(!S.reduce){ S.when(sec,()=>f.start(),'150% 0px'); let p=0; S.follow((y,dt)=>{ if(!S.seen(sec,60))return false; const want=S.pass(sec); p=S.near(p,want,dt,.14); f.go(S.clamp((p-.03)/.87)*43); b.forEach((e,i)=>e.classList.toggle('on',p>=at[i][0]&&p<at[i][1])); return Math.abs(p-want)>.0006 }) }
 
-  /* a thousand schoolhouses, counted: rows that stand up one behind another until they reach the horizon */
-  const field=$('.ith-field'),cv=$('canvas',field),x=cv.getContext('2d'),txt=$('.ith-schools'); let H=[],W=0,h=0,hy=0,dpr=1,key='';
-  const NAVY=[11,42,80],mix=(c,k)=>'rgb('+c.map((v,i)=>Math.round(v+(NAVY[i]-v)*k)).join()+')', ROOF=[[231,171,53],[200,64,44],[79,150,190],[240,226,195],[47,140,128],[231,171,53],[214,120,60]];
-  const rnd=n=>{ const v=Math.sin(n*127.1+311.7)*43758.5453; return v-Math.floor(v) };
-  const lay=()=>{ dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; h=cv.clientHeight; cv.width=W*dpr; cv.height=h*dpr; hy=txt.offsetTop+txt.offsetHeight+h*.035; const near=h*1.04-hy; H=[]; let z=1,row=0;
-    /* the widest spacing that still fits a thousand between here and the horizon */
-    let lo=8,hi=W; for(let k=0;k<30;k++){ const s=(lo+hi)/2; let n=0; for(let q=1,g=0;q<11&&g<400;g++){ n+=Math.floor(W*1.06*q/s); q+=s*.62/near*Math.sqrt(q) } if(n>=1000)lo=s; else hi=s }
-    const s=lo; let left=1000; while(left>0&&row<400){ const n=Math.min(left,Math.floor(W*1.06*z/s)),o=[]; for(let i=0;i<n;i++){ const a=row*131+i; o.push([W/2+((i+.5)/n-.5)*W*1.06+(rnd(a)-.5)*s*.34/z,rnd(a+.3),Math.floor(rnd(a+.7)*ROOF.length),(rnd(a+.9)-.5)*.10]) } H.push({z,y:hy+near/z*.98,s:s/z*.60,o}); left-=n; z+=s*.62/near*Math.sqrt(z); row++ } H.reverse() };
-  const back=t=>{ t=S.clamp(t); const c1=1.4,q=t-1; return 1+(c1+1)*q*q*q+c1*q*q };
-  const draw=p=>{ x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,h); const N=H.length;
-    H.forEach((r,ri)=>{ const i=N-1-ri,fog=Math.min(.86,Math.pow(i/N,1.15)*.84),u=r.s,L={}; const put=(c,pts)=>{ (L[c]||(L[c]=new Path2D())).moveTo(pts[0],pts[1]); for(let k=2;k<pts.length;k+=2)L[c].lineTo(pts[k],pts[k+1]); L[c].closePath() };
-      for(const [X,j,c,tl] of r.o){ const g=back((p*(N+9)-i-j*3)/6); if(g<=.01)continue; const w=u*.62,q=u*.26,e=u*.40*g,t=u*.74*g,Y=r.y+tl*u; const a=X-w/2-q/2;
-        put('d',[a+w,Y,a+w+q,Y-u*.10,a+w+q,Y-u*.10-e,a+w,Y-e]);                                        // the side wall
-        put('f',[a,Y,a,Y-e,a+w/2,Y-t,a+w,Y-e,a+w,Y]);                                                  // the front, with its gable
-        put('r'+c,[a+w/2,Y-t*1.03,a+w/2+q,Y-t*1.03-u*.10,a+w+q+u*.05,Y-e*.94-u*.10,a+w+u*.05,Y-e*.94]); // the roof
-        put('r'+c,[a+w/2,Y-t*1.03,a-u*.05,Y-e*.94,a-u*.05,Y-e*.80,a+w/2,Y-t*.90,a+w+u*.05,Y-e*.80,a+w+u*.05,Y-e*.94]);
-        if(u>7){ put('n',[a+w*.38,Y,a+w*.38,Y-e*.62,a+w*.62,Y-e*.62,a+w*.62,Y]); put('n',[a+w*.12,Y-e*.36,a+w*.12,Y-e*.70,a+w*.29,Y-e*.70,a+w*.29,Y-e*.36]); put('n',[a+w*.71,Y-e*.36,a+w*.71,Y-e*.70,a+w*.88,Y-e*.70,a+w*.88,Y-e*.36]) }
-        const fx=a+w/2,fy=Y-t*1.03,m=Math.max(.6,u*.022); put('p',[fx-m,fy,fx-m,fy-u*.42*g,fx+m,fy-u*.42*g,fx+m,fy]); put('g',[fx+m,fy-u*.42*g,fx+u*.27,fy-u*.33*g,fx+m,fy-u*.24*g]) }
-      const col={d:[186,170,138],f:[246,238,220],n:[60,72,96],p:[220,212,192],g:[245,190,60]};
-      for(const k of Object.keys(L)){ x.fillStyle=mix(k[0]==='r'?ROOF[+k.slice(1)]:col[k],fog); x.fill(L[k]) } }) };
-  let q=0; if(S.reduce){ const all=()=>{ lay(); draw(1.2) }; S.when(field,all,'50% 0px'); addEventListener('resize',all) }
-  else S.follow((y,dt)=>{ if(!S.seen(field,40))return false; const k=innerWidth+'x'+cv.clientHeight; if(k!==key){ key=k; lay(); q-=1e-4 } const r=field.getBoundingClientRect(),want=S.clamp((innerHeight*.30-r.top)/((r.height-innerHeight)*.92+innerHeight*.30)); const n=S.near(q,want,dt,.12); if(n!==q){ q=n; draw(q) } return Math.abs(q-want)>.0005 });
+  /* a thousand schools: one flag close up, then ten, a hundred, a thousand. Fetched only when it is near */
+  const lazy=(src,ok,no)=>{ const s=d.createElement('script'); s.src=S.base+'assets/'+src; s.onload=ok; s.onerror=no; d.head.append(s) };
+  /* a live picture that cannot keep up is drawn a little coarser */
+  const pace=(g,dt)=>{ g.slow=(g.slow||0)*.95+(dt>27?1:0)*.05; if(g.slow>.6&&g.q>.55){ g.q*=.8; g.slow=0 } };
+  { const sec=$('.ith-field'),box=$('.field-stage',sec),cv=$('canvas',box),says=$$('.ith-schools p',sec),cut=[-1,.27,.50,.73,9]; let g=null,t=2.6,p=0,gu=0,was=0;
+    const flat=()=>box.classList.add('flat'),say=u=>says.forEach((e,i)=>e.classList.toggle('on',u>=cut[i]&&u<cut[i+1]));
+    S.when(sec,()=>lazy('flags.js',()=>{ g=flags(cv); if(!g)return flat(); if(S.reduce)g.draw({u:1,t:4}); else S.kick() },flat),'130% 0px');
+    if(!S.reduce)S.follow((y,dt)=>{ if(!S.seen(sec,60)){ was=y; return false } const want=S.clamp((S.pass(sec)-.05)/.83); p=S.near(p,want,dt,.11); say(p); const v=Math.min(1,Math.abs(y-was)/innerHeight*8); was=y; gu=S.near(gu,v,dt,v>gu?.10:.02); t+=dt/1000; if(g){ pace(g,dt); g.draw({u:p,t,gust:gu*.45}) } return !!g||Math.abs(p-want)>.0006 }) }
+
+  /* the general's silk: fetched and lit only when he is near */
+  { const sec=$('.ith-word'),box=$('.silk',sec),cv=$('canvas',box); let g=null,t=4,since=99,last=-1,mx=0,sx=0;
+    const pose=()=>{ const v=-sec.getBoundingClientRect().top/innerHeight,q=S.ss(S.tall()?.06:.12,S.tall()?.52:.70,v),e=S.ss(-1,0,v),far=S.pass(sec),tl=S.tall(),asp=cv.clientWidth/cv.clientHeight; return tl?{x:0,y:S.lerp(.30,.06,q)-(1-e)*.25,s:asp*S.lerp(.93,1.22,q),a:S.lerp(1,.15,q),dim:q*.60,sun:.18+.30*e+.5*far}:{x:asp*S.lerp(.40,.34,q),y:S.lerp(.10,0,q)-(1-e)*.2,s:S.lerp(.78,1.12,q),a:S.lerp(1,.17,q),dim:q*.55,sun:.16+.34*e+.45*far+sx*.5} };
+    S.when(sec,()=>lazy('silk.js',()=>{ g=silk(cv,S.base+'assets/zari.webp',()=>{ last=-1; since=99; S.reduce?g.draw({...pose(),t:4,a:.5,dim:.4}):S.kick() }); if(!g)box.classList.add('flat') },()=>box.classList.add('flat')),'130% 0px');
+    if(!S.reduce){ if(matchMedia('(hover:hover)').matches)sec.addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5 },{passive:true});
+      S.follow((y,dt)=>{ if(!g||!S.seen(sec))return false; t+=dt/1000; since+=dt; sx=S.near(sx,mx,dt,.04); pace(g,dt); if(y!==last||since>30){ g.draw({...pose(),t}); since=0; last=y } return true }) } }
 
   /* the general's words light up as they are read */
   const lit=$('.lit'); if(!S.reduce){ lit.innerHTML=lit.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' '); const ws=$$('i',lit); S.follow(()=>{ const r=lit.getBoundingClientRect(); if(r.bottom<-60||r.top>innerHeight+60)return false; const p=S.clamp((innerHeight*.82-r.top)/(r.height+innerHeight*.30))*(ws.length+5); ws.forEach((w,i)=>w.style.setProperty('--o',(.24+.76*S.clamp((p-i)/5)).toFixed(2))) }) }
@@ -150,5 +143,5 @@ $$('.v').forEach(v=>{ const [n,w,h]=VN[v.dataset.k],c=$('canvas',v),f=new S.Fram
 
 /* ================= the form ================= */
 const form=$('.note');
-form.addEventListener('submit',async e=>{ e.preventDefault(); const b=$('button',form),s=$('.sent',form); b.disabled=true; b.textContent='Sending'; try{ const r=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)}); if(!r.ok)throw 0; form.reset(); b.textContent='Sent'; s.hidden=false }catch(x){ b.disabled=false; b.textContent='Send the letter'; form.submit() } });
+form.addEventListener('submit',async e=>{ e.preventDefault(); const b=$('button',form),s=$('.sent',form); b.disabled=true; b.textContent='Sending'; s.hidden=true; const ok=await S.post(form); b.disabled=false; b.textContent='Send the letter'; if(ok)form.reset(); s.innerHTML=ok?'Sent. Thank you, I’ll write back.':'That didn’t go through. Your letter is still here, so try again, or email <a href="mailto:sid@siddhantkumar.in">sid@siddhantkumar.in</a>.'; s.hidden=false });
 })();
