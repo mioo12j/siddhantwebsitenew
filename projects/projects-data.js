@@ -114,7 +114,7 @@ window.IOT_PROJECTS = [
   ];
 
 window.AI_PROJECTS = [
-    {no:"A01",cat:"Robotics & Autonomy",featured:true,url:"rover.html",title:"Rover — AI Robot Dog",desc:"A 3D-printed, four-legged companion robot with on-board AI, servo-driven gait and vision. My flagship build.",tags:["Robotics","AI","3D Printing"]},
+    {no:"A01",cat:"Robotics & Autonomy",featured:true,url:"rescueweaver.html",title:"RescueWeaver: Six-Legged Rescue Robot",desc:"A 3D-printed robot with six legs, a camera, seven laser sensors and a voice, made to go into collapsed buildings before any rescuer has to. My flagship build.",tags:["Robotics","Rescue","3D Printing"]},
     {no:"A02",cat:"Computer Vision",title:"Real-Time Object Detection",desc:"A YOLO-based detector that finds and labels multiple objects in a live video stream.",tags:["YOLO","Vision","Real-time"]},
     {no:"A03",cat:"Computer Vision",title:"Face Recognition Attendance",desc:"Face-based attendance with liveness checks to stop photo spoofing.",tags:["Face","CNN","Anti-spoof"]},
     {no:"A04",cat:"Computer Vision",title:"Sign Language Translator",desc:"Translates hand-sign gestures into text in real time using pose and vision models.",tags:["Vision","Gesture","Accessibility"]},

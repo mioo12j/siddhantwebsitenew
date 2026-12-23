@@ -5,7 +5,7 @@ const d=document,root=d.documentElement,S=window.SK={};
 const me=d.currentScript;
 S.base=me?me.src.replace(/assets\/site\.js.*$/,''):'./';
 S.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
-S.tall=()=>innerHeight>innerWidth*1.12||innerWidth<700;
+const TALL=matchMedia('(max-aspect-ratio:112/100),(max-width:699px)'); S.tall=()=>TALL.matches;
 S.clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 S.lerp=(a,b,t)=>a+(b-a)*t;
 S.ss=(a,b,x)=>{x=S.clamp((x-a)/(b-a));return x*x*(3-2*x)};
@@ -55,7 +55,7 @@ S.arrive=(r=d)=>r.querySelectorAll('[data-in],.pop').forEach(e=>io.observe(e));
 S.bar=c=>{ if(S.bar.c!==c){ S.bar.c=c; root.style.setProperty('--bar',c==='ink'?'#16191d':c==='paper'?'#f6eedf':c) } };
 
 /* ---- the contents page ---- */
-const TOC=[['books','Guardians in the Gale','Poems, 2025','https://guardians.siddhantkumar.in/'],['','Sham No Varunah','Poems for the Navy','sham-no-varunah/'],['','The Sky Remembers Their Names','Poems for the Air Force','the-sky-remembers-their-names/'],['','Between the Two Armies','Nonfiction','between-the-two-armies/'],['','Rover','A robot dog','projects/rover.html'],['in','124 build guides','IoT and AI','projects/'],['','Inspire Talent Hub','For students','https://inspiretalenthub.in/'],['','Peacock One','Business software','ventures/peacock-one.html'],['','Geo Terminal','Markets and geopolitics','ventures/geo-terminal.html'],['','Accolades','On record','index.html#accolades'],['in','27 letters','In full','index.html#letters'],['','Write to me','','index.html#contact']];
+const TOC=[['books','Guardians in the Gale','Poems, 2025','https://guardians.siddhantkumar.in/'],['','Sham No Varunah','Poems for the Navy','sham-no-varunah/'],['','The Sky Remembers Their Names','Poems for the Air Force','the-sky-remembers-their-names/'],['','Between the Two Armies','Nonfiction','between-the-two-armies/'],['','RescueWeaver','A rescue robot','projects/rescueweaver.html'],['in','124 build guides','IoT and AI','projects/'],['','Inspire Talent Hub','A national stage for students','index.html#inspire'],['','Peacock One','Business software','ventures/peacock-one.html'],['','Geo Terminal','Markets and geopolitics','ventures/geo-terminal.html'],['','Accolades','On record','index.html#accolades'],['in','27 letters','In full','index.html#letters'],['','Write to me','','index.html#contact']];
 function toc(){ const g=d.createElement('dialog'); g.className='toc'; g.setAttribute('aria-label','Contents');
   const link=h=>/^https?:/.test(h)?h:S.base+h.replace(/^index\.html#/,S.base.startsWith('file')?'index.html#':'#');
   g.innerHTML='<div class="toc-page"><div class="toc-top"><h2>Contents</h2><button type="button">Close</button></div><ol>'+TOC.map(t=>`<li><a class="${t[0]==='in'?'in':''}" href="${link(t[3])}">${t[1]}<span>${t[2]}</span></a></li>`).join('')+`</ol><div class="toc-side"><p>Siddhant Kumar. Poet, author, engineer and founder, from New Delhi.</p><p><a href="mailto:sid@siddhantkumar.in">sid@siddhantkumar.in</a></p></div></div>`;
