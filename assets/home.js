@@ -85,17 +85,17 @@ else{
   S.follow(()=>{ if(HOV.matches)return; vols.forEach((v,i)=>{ if(S.seen(v,200)){ const r=$('canvas',v).getBoundingClientRect(); vf[i].go(S.clamp((innerHeight*.86-r.top)/(innerHeight*.62))*(N-1)) } }) });
 }
 
-/* ================= RescueWeaver walks along its own build log, stops where the work has got to, and waves ================= */
-const walkway=$('.walkway'),bot=$('.bot'),wst=$('.walk-stage'),steps=$$('.steps li');
+/* ================= RescueWeaver walks along its own build log, waves, and the line runs on ahead to the next stage ================= */
+const walkway=$('.walkway'),bot=$('.bot'),wst=$('.walk-stage'),lab=$('.lab-copy'),steps=$$('.steps li');
 { const w=new S.Frames(bot,{dir:F+'walk/',n:24,w:900,h:676,keep:24}),l=new S.Frames(d.createElement('canvas'),{dir:F+'look/',n:24,w:900,h:676,keep:24});
   S.when(walkway,()=>{ w.start(); l.start() },'150% 0px');
-  const wide=()=>bot.clientWidth/innerWidth*100, spot=()=>{ const v=wide(); return S.tall()?(100-v)/2:55.5-v*.5 };        // it stops in the third column
-  if(S.reduce){ wst.style.setProperty('--d',spot()); steps[2].style.setProperty('--p',.5); w.want=0 }
+  const wide=()=>bot.clientWidth/innerWidth*100, spot=()=>{ const v=wide(); return S.tall()?(100-v)/2:Math.min(55.5-v*.5,lab.offsetLeft/innerWidth*100-1.2-v*.885) };        // it stops in the third column, with the raised paw clear of the words
+  if(S.reduce){ wst.style.setProperty('--d',spot()); w.want=0 }
   else{ let x=-60,mode='',t0=0; const c=bot.getContext('2d');
     S.follow((y,dt)=>{ if(!S.seen(walkway,80))return false; const p=S.pass(walkway),tl=S.tall(),v=wide(),end=spot(),want=S.lerp(-v-6,end,S.clamp((p-.02)/.72)); x=S.near(x,want,dt,.12);
       const cyc=v*.182,nose=x+v*.72;                                                                     // one full cycle of six legs covers cyc vw, so the feet hold the ground
       wst.style.setProperty('--d',x.toFixed(3));
-      steps.forEach((li,i)=>{ if(i<3){ const q=tl?S.clamp((p*1.36-i*.3)/.3):S.clamp((nose-i*25)/25); li.style.setProperty('--p',(i===2?Math.min(q,.5):q).toFixed(3)) } });
+      steps.forEach((li,i)=>{ if(i<3){ const q=tl?S.clamp((p*1.36-i*.3)/.3):S.clamp((nose-i*25)/25); li.style.setProperty('--p',(i===2?Math.max(q,S.ss(.60,.80,p)):q).toFixed(3)) } });
       const still=p>.73&&Math.abs(want-x)<.25;
       if(!still){ mode='walk'; l.want=0; w.at=-1; const f=((x/cyc)%1+1)%1*24; w.go(Math.floor(f)%24); return Math.abs(want-x)>.02 }
       if(mode!=='look'){ mode='look'; t0=performance.now() }
