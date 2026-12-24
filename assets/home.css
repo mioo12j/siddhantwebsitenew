@@ -29,11 +29,12 @@ body{background:var(--green)}
 .researcher .word{--wc:#f3e3bd}
 .dear .word{--wc:#f2b8a6;top:10.5vh}
 .dear .word span{display:block}
-.beat{--f:min(27vw,54vh)}.engineer,.founder{--f:min(20.8vw,33.2vh);--top:7.6vh}.researcher{--f:min(21.4vw,46vh)}.dear{--f:min(12.6vw,20.4vh)}.dear .word{--f:inherit}
+.beat{--f:min(27vw,54vh)}.engineer,.founder{--f:min(20.8vw,33.2vh);--top:max(7.6vh,3.4rem)}.researcher{--f:min(21.4vw,46vh)}.dear{--f:min(12.6vw,20.4vh)}.dear .word{--f:inherit}
 .dear .copy{top:calc(10.5vh + var(--f)*1.6 + 4vh)}
 .copy{position:absolute;z-index:3;left:var(--m);top:calc(10vh + var(--f)*.8 + 4vh);width:min(20.5vw,23rem);font-size:clamp(1.0625rem,1.42vw,1.5rem);line-height:1.36;font-weight:480;color:var(--cc,#f6eedf)}
 .copy p+p,.copy .links{margin-top:.9em}
 .copy .links li{margin:.32em 0}
+.poet .links .go{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .copy .links.row{display:flex;flex-wrap:wrap;gap:0 1.5em}
 .copy::before{content:"";position:absolute;z-index:-1;inset:-.9rem -1.3rem;background:var(--now,#0e2b2c);filter:blur(.8rem);opacity:0;transition:opacity .4s}
 .js:not(.still) :is(.poet,.dear) .copy.on::before{opacity:.94}
@@ -44,6 +45,9 @@ body{background:var(--green)}
 .js:not(.still) .copy.on>*:nth-child(2){transition-delay:.1s}
 .js:not(.still) .copy:not(.on){pointer-events:none;visibility:hidden;transition:visibility 0s .4s}
 .hero .copy{top:auto;bottom:7.5vh;width:min(22vw,20rem)}
+/* a low window: the words keep clear of the menu, and the lines keep clear of the tail of the g */
+@media(min-aspect-ratio:112/100) and (min-width:700px) and (max-height:460px){.copy{font-size:.9375rem;line-height:1.28}.copy p+p,.copy .links{margin-top:.55em}.copy .links li{margin:.08em 0}}
+@media(min-aspect-ratio:112/100) and (min-width:700px){.founder .copy{top:calc(var(--top) + var(--f)*.8 + 6.4vh)}.engineer .copy{top:calc(var(--top) + max(var(--f)*.8 + 6.4vh,var(--f)*1.01 + .8rem))}}
 .cue{position:relative;padding-left:1.9em;font-weight:600}
 html:not(.js) .cue,.still .cue{display:none}
 .cue::before{content:"";position:absolute;left:.4em;top:.1em;width:.85em;height:1.1em;background:currentColor;border-radius:1px;transform-origin:0 50%;animation:leafing 2.6s var(--ease) infinite}
@@ -222,6 +226,7 @@ html:not(.js) .leaf,.still .leaf{position:relative;min-height:max(100vh,34rem)}
 .walk-stage h2{position:absolute;left:0;right:0;text-align:center;top:9.5vh;font-size:min(16.9vw,46vh);line-height:.78;letter-spacing:-.035em;color:#ff7a2c;white-space:nowrap}
 .lab-copy{position:absolute;right:var(--m);top:calc(9.5vh + min(16.9vw,46vh)*.8 + 5vh);width:min(21vw,22rem);font-size:clamp(1.0625rem,1.35vw,1.4rem);line-height:1.4;z-index:2}
 .lab-copy p+p{margin-top:.8em}
+@media(min-width:700px) and (max-height:600px){.lab-copy{width:min(27vw,22rem);top:calc(9.5vh + min(16.9vw,46vh)*.8 + 2.6vh);line-height:1.34}}
 .ground{position:absolute;inset:auto 0 0;height:25vh;background:#efe7d8 url(grain.webp);background-blend-mode:multiply;color:var(--ink)}
 .steps{position:absolute;left:0;right:0;bottom:0;height:16.5vh;display:grid;grid-template-columns:repeat(4,1fr);z-index:2;color:var(--ink)}
 .steps li{padding:0 1vw 0 var(--m);position:relative}

@@ -25,6 +25,7 @@ main,.foot{position:relative;z-index:1}
 .will .enter{--up:clamp(14.1rem,28vh,15.8rem)}
 .will .enter h1 b{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - var(--up));color:var(--or);margin:0}
 .will .enter-copy{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - var(--up) + 4.4rem);margin:0}
+@media(min-width:900px) and (max-height:640px){.will .enter{--up:11.9rem}.will .enter-copy{top:calc(100svh - var(--up) + 2.9rem);line-height:1.36}}
 .follow{margin-top:.7rem;font-weight:650;color:var(--or)}
 .case{min-height:155svh;display:flex;align-items:center;padding:0 var(--m)}
 .case>div{width:min(30rem,33vw);margin-left:auto;position:relative}

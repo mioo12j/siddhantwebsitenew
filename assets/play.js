@@ -111,7 +111,13 @@ Act.prototype.strip2=function(n,x,y,own){ this.put(n,0,x,y,{own,k:1.06}) };
 
 function place(a,W,H,T,cx0){ const [w,h]=a.box; let gy=H*(T?.885:.872),k,cx=cx0; if(a.mid){ const up=T?0:62; k=Math.min((H-up)*(T?.965:.965)/h,(T?W*.985:(W-cx)*2-14)/w); gy=up+(H-up)*.5-(T?2:4) } else k=Math.min((gy-(T?8:58))/h,(T?W*.97:W*.615)/w); return {cx,gy,k} }
 
-if(stage){ const N=ACTS.length,Q=1.5,cv=$('canvas',stage),scr=$('.screen',stage),tx=$$('.seven',stage),q=$('.play-note',stage); let X=null,lx=-9,lt=0,sz=''; const size=()=>{ stage.style.height=tall()?'':(N*Q+1)*100+'vh'; stage.toggleAttribute('data-stage',!tall()) }; size(); addEventListener('resize',size);
+if(stage){ const N=ACTS.length,Q=1.5,cv=$('canvas',stage),scr=$('.screen',stage),tx=$$('.seven',stage),q=$('.play-note',stage); let X=null,lx=-9,lt=0,sz='';
+  /* the words of each question keep clear of the menu above and of the ground below: in a low window they first use the free width beside the picture, then move closer together */
+  const LOW=[.72,.83,.74,.80,.95,.865,.93],WIDE=[.46,.48,.352,.455,.41,.327,.37];
+  const words=()=>{ const H=innerHeight,rem=parseFloat(getComputedStyle(d.documentElement).fontSize); tx.forEach((e,j)=>{ const s=e.style,b=$('.seven-in',e); for(const k of ['width','padding-top','align-content','--f','--g'])s.removeProperty(k); if(tall()||!b)return;
+    const top=3.75*rem,low=LOW[j]*H-.5*rem; let h=b.offsetHeight; if(h>low-top){ s.width=(lerp(.325,WIDE[j],ss(1.6,1.9,innerWidth/H))*100).toFixed(1)+'vw'; h=b.offsetHeight } for(let q=1;h>low-top&&q<11;q++){ s.setProperty('--f',(1-.018*q).toFixed(3)); s.setProperty('--g',(1-.065*q).toFixed(2)); h=b.offsetHeight }
+    s.alignContent='start'; s.paddingTop=Math.max(top,Math.min(4.4*rem+(H*.83-4.4*rem-h)/2,low-h)).toFixed(1)+'px' }) };
+  const size=()=>{ stage.style.height=tall()?'':(N*Q+1)*100+'vh'; stage.toggleAttribute('data-stage',!tall()); words() }; size(); addEventListener('resize',size); if(d.fonts)d.fonts.ready.then(words);
   S.when(stage,()=>get('field'),'150% 0px');
   S.follow((y,dt)=>{ const r=stage.getBoundingClientRect(),vh=innerHeight,T=tall(); if(r.bottom<-40||r.top>vh+40)return false; let x;
     if(T){ const sb=scr.offsetHeight,Lh=sb+(vh-sb)*.86; x=N; const b=tx.map(e=>e.getBoundingClientRect()); if(Lh<b[0].top)x=(Lh-b[0].top)/b[0].height; else for(let i=0;i<N;i++){ const e=i<N-1?b[i+1].top:b[i].bottom; if(Lh<e){ x=i+(Lh-b[i].top)/(e-b[i].top); break } } }
