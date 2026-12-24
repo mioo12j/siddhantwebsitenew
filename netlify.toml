@@ -1,0 +1,4 @@
+# Netlify: the site is plain files from this folder. Nothing is built.
+# Links stay exactly as they are written (…/page.html), the same addresses as in the sitemap and the canonical tags.
+[build.processing.html]
+  pretty_urls = false
