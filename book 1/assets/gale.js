@@ -100,7 +100,7 @@ const PLACES=[
 
 {id:'drop',len:1.5,way:[-.8,-.6],tex:['chute0','chute1','transport','ridge0','ridge2','cloud1','cloud3'],
  draw(G,l){ const T=C.T,t=G.t,q=span(-.7,1.7,l),fog=hex('#a34f45'); G.hy=.42; G.cam.x=lerp(.06,-.08,q); G.air=hex('#1c0a18');
-  G.sky({c:SKY.dusk,e:[.90,.70,.50,.34],w:.03,drift:3.1+C.wind*.06,sun:{x:T?.12:.28,y:.30-.06*q,r:T?.11:.15,c:hex('#ffd9a0'),i:3},glow:{x:T?.12:.28,y:.30,r:.5,c:[.34,.14,.05],a:1}}); G.bits(2,60,{size:2.8,more:[.74,1.05],c:[1,.9,.85],a:.6});
+  G.sky({c:SKY.dusk,e:[.90,.70,T?.50:.452,T?.34:.32],w:.03,drift:3.1+C.wind*.06,sun:{x:T?.12:.28,y:.30-.06*q,r:T?.11:.15,c:hex('#ffd9a0'),i:3},glow:{x:T?.12:.28,y:.30,r:.5,c:[.34,.14,.05],a:1}}); G.bits(2,60,{size:2.8,more:[.74,1.05],c:[1,.9,.85],a:.6});
   G.put('transport',lerp(-.30,.55,q)*(T?.7:1.2),T?.60:.84,T?.055:.085,{p:.1,tint:[.42,.22,.32],haze:.25,fog:hex('#46203a')});
   const D=(n,x,y,h,s,i)=>{ const Y=y-(T?.30:0)-(l+.7)*s-.012*Math.sin(t*.7+i),k=h/(T?1.55:1); G.put(n,x*(T?.56:1)+.020*h*Math.sin(t*.6+i*1.9),Y,k,{ay:.9,p:h,r:.05*Math.sin(t*.55+i*1.4),tint:mix([.62,.42,.50],[1.05,.96,.94],clamp(h*1.4)),haze:clamp(.44-h*.8,0,1),fog,shadow:h>.3?[.012,-.012,5.5,.32]:null}) };
   D('chute1',-.55,1.04,.16,.09,1); D('chute0',-.18,.86,.13,.07,2); D('chute1',.10,1.10,.20,.12,3); D('chute0',.58,.98,.24,.14,4); G.strip('ridge0',.1,.05,.34,{w:2.4,p:.2,tint:[.52,.30,.40],fog,haze:.22,foot:.5,shadow:[0,.01,5,.3]}); D('chute0',-.62,1.26,.40,.30,5); G.strip('ridge2',.1,-.10,.32,{w:2.4,p:.5,tint:[.34,.17,.28],shadow:[0,.012,5,.35]});

@@ -1,5 +1,5 @@
 import lib; from lib import _M
-from book import *; from shapes import *; import spreadA, rover
+from book import *; from shapes import *; import spreadA, parts
 P=lambda c,t=.14,**k:paper(c,t,**k)
 WHITE='#fbf6ec'
 class Free:
@@ -68,7 +68,7 @@ def B(bk,items,free):
         if t<=0 or out>=1: return Matrix.Identity(4),False
         e=back(clamp(t),1.0); r=eo(clamp(t),2.4); return face_cam(0,lerp(1.2,1.72,r)-1.6*out,lerp(-.2,1.66,e)+.018*math.sin(T*9)+3.*out*out,(1-r)*3.4+.7*out,lerp(88,80,r)-20*out,lerp(.3,1,ss(0,.5,t))),True
     free.append(Free(minibook('armies',.88,.10),fn))
-# ---------------- C: Rover ----------------
+# ---------------- gears ----------------
 def gear(R,n,depth=.075,hub=.2,spokes=6):
     pts=[]
     for i in range(n):

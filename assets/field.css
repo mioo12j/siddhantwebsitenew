@@ -25,8 +25,8 @@ body.armies{--red2:#a81f1b;--nav:#143c6e;--och:#e3a535;--pap:#f3f1ec;background:
 .picks-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 5vw;align-items:end;padding:22vh var(--m) 12vh}
 .picks-in h2{font-size:clamp(4rem,13.4vw,15rem);line-height:.8;letter-spacing:-.045em}
 .picks-in p{font-size:clamp(1.1875rem,1.55vw,1.7rem);line-height:1.38;max-width:21em}
-.pick{--s:50%;--hq:clamp(13rem,31vh,19rem);position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:var(--hq) minmax(0,1fr) clamp(6.2rem,15.5vh,9rem);background:var(--pap) url(grain.webp);background-blend-mode:multiply;overflow:hidden;box-shadow:0 -1.2rem 2.4rem -1rem rgba(20,22,26,.28)}
-.pick h3{align-self:center;padding:clamp(2.4rem,6vh,4rem) var(--m) 0;font-size:clamp(2rem,4.1vw,4.7rem);line-height:1.07;max-width:19em}
+.pick{--s:50%;--hq:clamp(13rem,32vh,26rem);position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:var(--hq) minmax(0,1fr) clamp(6.2rem,15.5vh,9rem);background:var(--pap) url(grain.webp);background-blend-mode:multiply;overflow:hidden;box-shadow:0 -1.2rem 2.4rem -1rem rgba(20,22,26,.28)}
+.pick h3{align-self:center;padding:clamp(2.4rem,6vh,4rem) var(--m) 0;font-size:clamp(1.9rem,min(4.1vw,6.2vh),4.7rem);line-height:1.07;max-width:19em}
 .field{position:relative;overflow:hidden;background:var(--nav) url(grain.webp);background-blend-mode:multiply;transition:background-color .3s}
 .side{position:absolute;inset:0;color:#fbf6ea}
 .side.l{background:var(--red2) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,calc(var(--s) + 2.6%) 0,calc(var(--s) - 2.6%) 100%,0 100%);transition:clip-path .9s cubic-bezier(.3,1.25,.4,1);z-index:1}
@@ -153,8 +153,8 @@ html:not(.js) .ranks .l span,.still .ranks .l span{margin-left:auto}
   .js:not(.still) .asked span{--at:19vh;font-size:min(14vw,9.6svh);width:92vw}
   .picks-in{display:block;padding:15vh var(--m) 9vh}
   .picks-in h2{font-size:26vw;margin-bottom:.32em}
-  .pick{--hq:clamp(11.4rem,35svh,17rem);grid-template-rows:var(--hq) minmax(0,1fr) clamp(8rem,23svh,10.4rem)}
-  .pick h3{font-size:min(8.3vw,5svh);padding-top:clamp(1rem,3vh,2rem)}
+  .pick{--hq:clamp(11.4rem,35svh,21rem);grid-template-rows:var(--hq) minmax(0,1fr) clamp(8rem,23svh,10.4rem)}
+  .pick h3{font-size:min(8.3vw,4.7svh);padding-top:clamp(1rem,3vh,2rem)}
   .side button{font-size:min(12.4vw,7.6svh);word-spacing:100vw}
   .pick[data-c=l] .l button,.pick[data-c=r] .r button{font-size:min(6.4vw,4svh)}
   .pick[data-c=l]{--s:25%}.pick[data-c=r]{--s:75%}
@@ -206,7 +206,7 @@ html:not(.js) .asked,.still .asked{padding:4rem var(--m);font-size:clamp(2rem,5v
 html:not(.js) .pick{position:relative;height:auto;display:block;padding-bottom:3rem}
 html:not(.js) .field{display:grid;grid-template-columns:1fr 1fr;background:none;margin:1.5rem 0}
 html:not(.js) .side{position:relative;inset:auto;clip-path:none!important;padding:1.4rem var(--m)}html:not(.js) .side.r{background:var(--nav)}
-html:not(.js) .side button{position:static;width:auto!important;padding:0!important;font-size:2.4rem}html:not(.js) .reply{position:static;opacity:1;padding:1rem 0 0!important;font-size:1.125rem}
+html:not(.js) .side button{position:static;display:block;width:auto!important;padding:0!important;font-size:2.4rem;text-align:left}html:not(.js) .reply{position:static;opacity:1;padding:1rem 0 0!important;font-size:1.125rem}
 html:not(.js) .verdict::before{display:none}html:not(.js) .verdict :is(span,em){opacity:1}
 html:not(.js) .walked{display:none}
 html:not(.js) .lose .stage,.still .lose .stage{height:100vh;overflow:hidden}

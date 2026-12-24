@@ -82,7 +82,7 @@ def do(n):
     elif n=='figure':
         J=JS('armies'); fig=max(polys(unary_union(polys(evenodd(J['figure'],3.))).intersection(box(278,668,372,812))),key=lambda p:p.area); shot(n,stand([(aff.scale(aff.translate(fig,-324.5,-811.5),.0076,-.0076,origin=(0,0)),'#101114')]),620)
     elif n.startswith('arrow'):
-        r=n.endswith('r'); wood=plain('#3a2c22',.6); steel=plain('#9aa0a8',.3,1.); m=P('#c22a2a' if r else '#2b5088',.05); a=join([rover.cyl(.0062,.44,wood,'Y',(0,0,0),8,0,'sh'),card(Polygon([(0,.285),(.022,.215),(.006,.225),(-.006,.225),(-.022,.215)]),steel,.006,'hd',.001)]+[T_(card(Polygon([(.004,-.215),(.030,-.235),(.030,-.185),(.004,-.130)]),m,.003,'fl',.0005),Matrix.Rotation(q,4,'Y')) for q in (0.,2.1,4.2)]); a.matrix_world=Matrix.Translation((0,1.3,.6))@Matrix.Rotation(math.radians(-90 if r else 90),4,'Z')@Matrix.Rotation(.5,4,'Y')@Matrix.Scale(4.,4); shot(n,[a],900,az=0,el=14)
+        r=n.endswith('r'); wood=plain('#3a2c22',.6); steel=plain('#9aa0a8',.3,1.); m=P('#c22a2a' if r else '#2b5088',.05); a=join([parts.cyl(.0062,.44,wood,'Y',(0,0,0),8,0,'sh'),card(Polygon([(0,.285),(.022,.215),(.006,.225),(-.006,.225),(-.022,.215)]),steel,.006,'hd',.001)]+[T_(card(Polygon([(.004,-.215),(.030,-.235),(.030,-.185),(.004,-.130)]),m,.003,'fl',.0005),Matrix.Rotation(q,4,'Y')) for q in (0.,2.1,4.2)]); a.matrix_world=Matrix.Translation((0,1.3,.6))@Matrix.Rotation(math.radians(-90 if r else 90),4,'Z')@Matrix.Rotation(.5,4,'Y')@Matrix.Scale(4.,4); shot(n,[a],900,az=0,el=14)
     elif n=='soldier':
         J=JS('soldier'); s_=2.02/J['h']; shot(n,stand([(fromrings(l['r'],J['h'],s_,560),('#0b161b','#17343c','#2d5653','#667a50','#c0a25c','#fbdf98')[i],i*.024) for i,l in enumerate(J['layers'])],t=.0,th=.013),1500,az=-10,el=6)
     elif n.startswith('bank'):

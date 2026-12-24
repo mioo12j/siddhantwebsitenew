@@ -1,7 +1,7 @@
 """RescueWeaver, from the project's own CAD (docs/portfolio/site/model.json, millimetres, x forward). Every leg is driven by its real joints."""
 import base64
 from lib import *
-import rover
+import parts
 SRC=os.path.join(HERE,'../rw/RescueWeaver/docs/portfolio/site/model.json')
 LEGS=('FL','ML','RL','FR','MR','RR'); JO=dict(FL=(38,30),ML=(0,42),RL=(-38,30),FR=(38,-30),MR=(0,-42),RR=(-38,-30)); YAW0=dict(FL=50,ML=90,RL=130,FR=-50,MR=-90,RR=-130)
 COXA,HZ,FEM,TIB=40.,-15.25,42.,54.      # yaw axis to hip, hip height, thigh, shin to the tip of the foot
@@ -16,7 +16,7 @@ def data():
 def skip(n,flight,wires): return (not flight and n.startswith(FLIGHT)) or (not wires and n.startswith('w_')) or n=='w_six_volt_pca'
 def mat(c,printed,n):
     if n.startswith('prop_') and not n.startswith('prop_g'): return glass()
-    if printed: return rover.pla(COL.get(c,c),.55,.50)
+    if printed: return parts.pla(COL.get(c,c),.55,.50)
     if n.startswith('w_') or n.startswith('splice'): return plain(c,.5)
     if n=='battery': return plain('#f0c22e',.45)
     if n.startswith('boot'): return plain('#191b1f',.72,spec=.3)

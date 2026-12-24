@@ -26,11 +26,11 @@
 <link rel="preload" href="../assets/rw/robot.bin" as="fetch" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/rw.css">
-<script>(function(h){try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"noModule" in document.createElement("script")&&document.createElement("canvas").getContext("webgl2")){h.classList.add("will");setTimeout(function(){h.classList.contains("live")||h.classList.remove("will")},25000)}}catch(e){}})(document.documentElement)</script>
 <script src="../assets/site.js"></script>
+<script>(function(h){try{if(!SK.reduce&&"noModule" in document.createElement("script")&&document.createElement("canvas").getContext("webgl2")){h.classList.add("will");setTimeout(function(){h.classList.contains("live")||h.classList.remove("will")},25000)}}catch(e){}})(document.documentElement)</script>
 <script type="module" src="../assets/rw/rw.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"RescueWeaver: a six-legged robot that goes into the rubble first","description":"A low-cost, 3D-printed six-legged robot that walks over rubble, repairs its own faults and records every mission, designed to find people trapped in collapsed buildings and tunnels.","url":"https://siddhantkumar.in/projects/rescueweaver.html","image":"https://siddhantkumar.in/assets/rw/share.jpg","author":[{"@type":"Person","name":"Siddhant Kumar","url":"https://siddhantkumar.in/"},{"@type":"Person","name":"Shaunak"}],"datePublished":"2026-12-23","inLanguage":"en-IN","about":["Rescue robotics","Hexapod robot","Inverse kinematics","ESP32","3D printing"],"isPartOf":{"@type":"WebSite","name":"Siddhant Kumar","url":"https://siddhantkumar.in/"}}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"RescueWeaver: a six-legged robot that goes into the rubble first","description":"A low-cost, 3D-printed six-legged robot that walks over rubble, repairs its own faults and records every mission, designed to find people trapped in collapsed buildings and tunnels.","url":"https://siddhantkumar.in/projects/rescueweaver.html","image":"https://siddhantkumar.in/assets/rw/share.jpg","author":[{"@type":"Person","name":"Siddhant Kumar","url":"https://siddhantkumar.in/","@id":"https://siddhantkumar.in/#person"},{"@type":"Person","name":"Shaunak"}],"datePublished":"2026-12-23","inLanguage":"en-IN","about":["Rescue robotics","Hexapod robot","Inverse kinematics","ESP32","3D printing"],"isPartOf":{"@type":"WebSite","name":"Siddhant Kumar","url":"https://siddhantkumar.in/"},"@id":"https://siddhantkumar.in/projects/rescueweaver.html#article","mainEntityOfPage":"https://siddhantkumar.in/projects/rescueweaver.html","dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Siddhant Kumar","item":"https://siddhantkumar.in/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://siddhantkumar.in/projects/"},{"@type":"ListItem","position":3,"name":"RescueWeaver","item":"https://siddhantkumar.in/projects/rescueweaver.html"}]}]}
 </script>
 </head>
 <body class="rw">
@@ -44,7 +44,7 @@
 
 <main>
 
-<div class="act act-dark" data-bar="paper" data-stage>
+<div class="act act-dark" data-bar="paper">
   <header class="enter" data-stop="top">
     <h1><span class="on-wall">It goes in first</span> <b>RescueWeaver</b></h1>
     <div class="enter-copy">
@@ -77,7 +77,7 @@
   <p>This is the robot itself, straight from our own design files. Keep scrolling and it prints, comes apart and explains itself. Drag to turn it around.</p>
 </section>
 
-<div class="act act-print" data-bar="paper" data-stage>
+<div class="act act-print" data-bar="paper">
   <section class="part" data-stop><div><h3>Drawn in code</h3><p>Every part is a few lines of Python. Before we printed anything, a program tried 522 leg positions and looked for collisions and strain.</p></div></section>
   <section class="part" data-stop><div><h3>Printed in 30 parts</h3><p>Layer by layer, in orange and white plastic. Each one was checked with a vernier caliper before it was allowed near the others.</p></div></section>
   <section class="part" data-stop><div><h3>Taken apart</h3><p>Thirty printed parts, twenty servos, three small computers, seven laser sensors, one battery, and more wire than you’d think.</p></div><img class="rw-still" loading="lazy" src="../assets/rw/still-apart.webp" width="1600" height="1000" alt="RescueWeaver taken apart, every part floating in its place"></section>
@@ -93,7 +93,7 @@
 
 <section class="slab yellow" data-bar="ink"><h2>Seven ways to stand</h2><p>Rubble doesn’t come in one shape, so neither does the robot.</p></section>
 
-<section class="act act-stand" id="stances" data-bar="ink" data-stage aria-label="Stances">
+<section class="act act-stand" id="stances" data-bar="ink" aria-label="Stances">
   <div class="stand-copy">
     <p class="stance-num">Body 92 mm off the floor</p>
     <div class="stances" role="group" aria-label="Choose a stance"><button type="button" data-s="stand" aria-pressed="true" data-say="For walking. Three feet down while the other three move.">Stand</button><button type="button" data-s="high" aria-pressed="false" data-say="On tiptoe, to step over things.">High</button><button type="button" data-s="dozer" aria-pressed="false" data-say="Low and braced, so the plough can push.">Dozer</button><button type="button" data-s="narrow" aria-pressed="false" data-say="Legs drawn in, for a tight gap.">Narrow</button><button type="button" data-s="narrowest" aria-pressed="false" data-say="Middle legs folded away, for the tightest gap it can manage.">Narrowest</button><button type="button" data-s="crawl" aria-pressed="false" data-say="Flat to the floor, to get under a slab. It parks like this too.">Crawl</button><button type="button" data-s="flight" aria-pressed="false" data-say="Legs clear of the rotors and locked, as landing gear.">Flight</button></div>
@@ -152,7 +152,7 @@
 
 <section class="slab sky" data-bar="ink"><h2>Next, it flies</h2><p>Some things can’t be climbed.</p></section>
 
-<div class="act act-fly" id="flight" data-bar="ink" data-stage>
+<div class="act act-fly" id="flight" data-bar="ink">
   <section class="part" data-stop><div><h3>The flight module</h3><p>Four guarded rotors bolt on above the legs.</p></div></section>
   <section class="part" data-stop><div><h3>Bolted on</h3><p>The module is designed, and it has flown on a computer. The real one hasn’t left the ground yet.</p></div><img class="rw-still" loading="lazy" src="../assets/rw/still-fly.webp" width="1600" height="1000" alt="RescueWeaver with its flight module: four rotors inside guards above the legs"></section>
   <section class="part" data-stop><div><h3>45 centimetres up</h3><p>It takes off, stops at 45 centimetres and holds itself there. If the link drops or the battery runs low, it comes down by itself.</p></div></section>

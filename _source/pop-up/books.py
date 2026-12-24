@@ -18,11 +18,11 @@ def biplane(m,m2,dk):
     f=T_(card(Polygon([(.44,.03),(.41,.10),(.16,.125),(.08,.10),(-.5,.065),(-.54,.02),(-.12,-.055),(.38,-.055)]),m,.085,'bp',.012),YZ); o=[f]; wing=lambda c,sp:card(box(-sp,-c/2,sp,c/2).buffer(-.045,12).buffer(.045,12),m2,.012,'w')
     o+=[T_(wing(.21,.52),Matrix.Translation((0,.20,.185))),T_(wing(.20,.48),Matrix.Translation((0,.13,-.045))),T_(wing(.12,.18),Matrix.Translation((0,-.48,.06))),T_(card(Polygon([(-.38,.05),(-.46,.19),(-.555,.18),(-.56,.03)]),m2,.012,'fin'),YZ)]
     for x in (-.36,-.13,.13,.36):
-        for y in (.10,.24): o.append(rover.cyl(.0055,.23,dk,'Z',(x,y,.07),8,0,'st'))
-    for x in (-.10,.10): o.append(rover.cyl(.045,.02,dk,'X',(x,.24,-.155),20,.003,'wh')); o.append(rover.cyl(.005,.11,dk,'Z',(x*.8,.22,-.10),8,0,'lg'))
+        for y in (.10,.24): o.append(parts.cyl(.0055,.23,dk,'Z',(x,y,.07),8,0,'st'))
+    for x in (-.10,.10): o.append(parts.cyl(.045,.02,dk,'X',(x,.24,-.155),20,.003,'wh')); o.append(parts.cyl(.005,.11,dk,'Z',(x*.8,.22,-.10),8,0,'lg'))
     o.append(T_(card(box(-.15,-.013,.15,.013).buffer(.006),dk,.008,'prop'),Matrix.Translation((0,.455,.03))@Matrix.Rotation(math.pi/2,4,'X')@Matrix.Rotation(.5,4,'Z'))); return join(o)
 def heli(m,m2,dk):
-    b=T_(card(Polygon([(.42,-.02),(.40,.08),(.28,.17),(.02,.20),(-.18,.15),(-.30,.09),(-.88,.10),(-.98,.27),(-1.06,.26),(-1.02,.05),(-.34,-.06),(-.16,-.12),(.26,-.13)]).buffer(-.012).buffer(.012),m,.17,'he',.03),YZ); w=T_(card(Polygon([(.385,.075),(.275,.150),(.10,.150),(.10,.03),(.37,.02)]),m2,.178,'win',.02),YZ); s=[rover.cyl(.010,.34,dk,'Y',(x,.02,-.19),10,.002,'sk') for x in (-.12,.12)]; h=rover.cyl(.018,.09,dk,'Z',(0,.02,.23),14,.003,'hub'); body=join([b,w,h]+s)
+    b=T_(card(Polygon([(.42,-.02),(.40,.08),(.28,.17),(.02,.20),(-.18,.15),(-.30,.09),(-.88,.10),(-.98,.27),(-1.06,.26),(-1.02,.05),(-.34,-.06),(-.16,-.12),(.26,-.13)]).buffer(-.012).buffer(.012),m,.17,'he',.03),YZ); w=T_(card(Polygon([(.385,.075),(.275,.150),(.10,.150),(.10,.03),(.37,.02)]),m2,.178,'win',.02),YZ); s=[parts.cyl(.010,.34,dk,'Y',(x,.02,-.19),10,.002,'sk') for x in (-.12,.12)]; h=parts.cyl(.018,.09,dk,'Z',(0,.02,.23),14,.003,'hub'); body=join([b,w,h]+s)
     r=join([T_(card(box(.02,-.022,.62,.022),dk,.006,'bl'),Matrix.Rotation(i*math.pi/2,4,'Z')) for i in range(4)]); return body,r
 class Gull:
     def __init__(s,fn,m,sz): 
@@ -38,7 +38,7 @@ class BigFlag:
     def __init__(s,layer,w,h,L,x,y,lean): s.l=layer; s.sp=SP; s.p=card(box(-.017,-.1,.017,L),plain('#6d5236',.6),.03,'pole',.006); s.k=ballcap(.038,(0,L+.02,0)); s.f=spreadA.flagmesh(w,h,64,34); s.o=[s.p,s.k,s.f]; s.x,s.y,s.L,s.lean=x,y,L,lean; s.h=h
     def update(s,M,aL,aR):
         m=[ob for ob,sd in s.l.o if sd<0][0].matrix_world@Matrix.Translation((s.x,s.y,.09))@Matrix.Rotation(math.radians(s.lean),4,'Z'); k=max(ss(.35,.95,(aL-aR)/math.pi),.02); s.p.matrix_world=m@Matrix.Diagonal((1,k,1,1)); s.k.matrix_world=m@Matrix.Translation((0,s.L*(k-1),0)); w=max(ss(.60,1.,(aL-aR)/math.pi),.02); s.f.matrix_world=m@Matrix.Translation((.018,(s.L-s.h-.03)*k+s.h*(k-1)*0,0))@Matrix.Diagonal((w,k,w,1)); spreadA.flagwave(s.f,s.ph*.9,.085)
-def ballcap(r,loc): return rover.ball(r,foil('#d9a441',.3),loc,name='finial')
+def ballcap(r,loc): return parts.ball(r,foil('#d9a441',.3),loc,name='finial')
 def teardrop(x,y,L,h,bend=.10,n=26):
     t=np.linspace(0,1,n); w=h*2.1*np.sqrt(t)*(1-t)**.85; c=y+L*bend*t*t; X=x+L*t; return Polygon(list(zip(X,c+w))+list(zip(X[::-1],(c-w*.7)[::-1]))).buffer(0)
 def storm(w,h,seed,dip=.0,n=15):
@@ -148,7 +148,7 @@ def armies(bk,items,free):
     for y,k,push,cr,cn in ((2.60,1.06,0.,'#5f0f15','#101c33'),(2.24,.86,.34,'#861419','#182d50'),(1.88,.67,.68,'#ad2025','#24446f'),(1.54,.48,.98,'#d03530','#36609a')): items.append(VFold(SP,aff.translate(f(red,k),-push,0).intersection(box(-1.92,.004,-.02,3)),P(cr,.06),y,84,1,.011)); items.append(VFold(SP,aff.translate(f(nav,k),push,0).intersection(box(.02,.004,1.92,3)),P(cn,.06),y,84,1,.011))
     items.append(VFold(SP,Point(0,1.66).buffer(.52,96),foil('#e0a93f',.30),2.74,85,1,.012)); fig=max(polys(unary_union(polys(evenodd(J['figure'],3.))).intersection(box(278,668,372,812))),key=lambda p:p.area); items.append(VFold(SP,aff.scale(aff.translate(fig,-324.5,-811.5),.0076,-.0076,origin=(0,0)),P('#101114',.0),1.22,86,-1,.014))
     r=random.Random(21); wood=plain('#3a2c22',.6); steel=plain('#9aa0a8',.3,1.); mr,mn=P('#c22a2a',.05),P('#2b5088',.05)
-    def arrow(m): return join([rover.cyl(.0062,.44,wood,'Y',(0,0,0),8,0,'sh'),card(Polygon([(0,.285),(.022,.215),(.006,.225),(-.006,.225),(-.022,.215)]),steel,.006,'hd',.001)]+[T_(card(Polygon([(.004,-.215),(.030,-.235),(.030,-.185),(.004,-.130)]),m,.003,'fl',.0005),Matrix.Rotation(a,4,'Y')) for a in (0.,2.1,4.2)])
+    def arrow(m): return join([parts.cyl(.0062,.44,wood,'Y',(0,0,0),8,0,'sh'),card(Polygon([(0,.285),(.022,.215),(.006,.225),(-.006,.225),(-.022,.215)]),steel,.006,'hd',.001)]+[T_(card(Polygon([(.004,-.215),(.030,-.235),(.030,-.185),(.004,-.130)]),m,.003,'fl',.0005),Matrix.Rotation(a,4,'Y')) for a in (0.,2.1,4.2)])
     pro={1:arrow(mr),-1:arrow(mn)}
     for i in range(112):
         sd=1 if i%2 else -1; o=pro[sd] if i<2 else bpy.data.objects.new('arr',pro[sd].data)

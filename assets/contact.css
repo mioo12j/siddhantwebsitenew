@@ -67,8 +67,13 @@ html:not(.js) .note:has(+.posted:target),.desk.gone .note{display:none}
   .desk h1{font-size:min(37vw,24svh);line-height:.79;white-space:normal}
   .desk h1 span{display:block;width:max-content}
   .hello{max-width:none;padding-top:1.5rem;width:47%;font-size:1.125rem;line-height:1.42}
-  .box{left:auto;right:calc(var(--m)*-.2);top:calc(4.2rem + 1svh + min(37vw,24svh)*1.36);bottom:auto;height:auto;width:50vw}
+  .box{left:auto;right:calc(var(--m)*-.2);top:calc(5.8rem + 1svh + min(37vw,24svh)*1.36);bottom:auto;height:auto;width:50vw}
   .note{margin:2.4rem calc(var(--m)*-.45) 0;padding:1.3rem 1.25rem 1.5rem}
   .contact .line textarea{min-height:11.25rem}
   .posted{padding:3rem 0 5rem}
+}
+/* on a tablet the box stands beside the title, clear of the letter */
+@media(min-width:600px) and (max-width:899px){
+  .box{width:min(29vw,16rem,38svh);top:calc(4.2rem + 1svh + min(37vw,24svh)*1.08);right:calc(var(--m)*.4)}
+  .hello{width:56%}
 }

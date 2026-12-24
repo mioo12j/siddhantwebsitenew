@@ -1,6 +1,6 @@
 from lib import *
 from shapes import *
-W,H=float(os.environ.get('PW',2.2)),2.9; BW,BH,BT=float(os.environ.get('BWX',2.30)),3.02,.052; G=V((0,1,0)); DZ=.052; NL=5   # NL = leaves that sit between the boards
+W,H=float(os.environ.get('PW',2.2)),2.9; BW,BH,BT=float(os.environ.get('BWX',2.30)),3.02,.052; G=V((0,1,0)); DZ=.052; NL=int(os.environ.get('NLV',5))   # NL = leaves that sit between the boards
 class Ctx: pass
 def edir(a): return V((math.cos(a),0,math.sin(a)))
 LEFT=[None,0]   # [leaves turned so far, leaves on the left when this spread lies open]
@@ -66,13 +66,13 @@ class Book:
             dR=-(i-left+.5)*DZ if i>=left-1 else -.5*DZ; dL=-(left-i-.5)*DZ
             nrm=edir(a+math.pi/2); d=lerp(dR,-dL,t) if False else None
             depth=lerp((i-left+.5)*DZ,-(left-i-.5)*DZ,0)
-            off=-((i+.5)-left)*DZ   # signed along the leaf's own normal: negative on the right stack, positive once turned
+            ie=i-(1-getattr(s,'grow',1.))*(i>=6); off=-((ie+.5)-left)*DZ   # signed along the leaf's own normal: negative on the right stack, positive once turned
             M2=M@frame(edir(a),G,edir(a).cross(G),edir(a)*(W/2+.004)+nrm*off+G*(H/2)); s.leaves[i].matrix_world=M2
             for f in (1,-1):
                 if (i,f) in s.prints: s.prints[(i,f)].matrix_world=M@frame(edir(a),G,edir(a).cross(G),edir(a)*(W/2+.004)+nrm*(off+f*.0158)+G*(H/2))
         left=sum(x/math.pi for x in ang); a=ang[0]; nrm=edir(a+math.pi/2)
         of=((0)-left)*DZ; s.front.matrix_world=M@frame(edir(a),G,edir(a).cross(G),edir(a)*(BW/2+.02)+nrm*(-of+BT/2+.004)*(1)+G*(H/2)) if True else None
-        zb=-(n-left)*DZ-BT/2-.004; s.backb.matrix_world=M@frame(V((1,0,0)),G,V((0,0,1)).cross(V((0,0,0))) if False else V((0,0,1)),V((BW/2+.02,H/2,zb)))
+        zb=-(n-(1-getattr(s,'grow',1.))*(n>6)-left)*DZ-BT/2-.004; s.backb.matrix_world=M@frame(V((1,0,0)),G,V((0,0,1)).cross(V((0,0,0))) if False else V((0,0,1)),V((BW/2+.02,H/2,zb)))
         # spine board runs from the back board's hinge to the front board's hinge
         p0=V((-.01,0,zb)); p1=edir(a)*.0+nrm*(-of+BT/2+.004)+edir(a)*(-.01 if t<1 else 0); d=p1-p0; L=max(d.length,.05); x=d.normalized(); y=G; z=x.cross(y); mid=(p0+p1)/2
         bow=-z if z.dot(edir(a/2+0))>0 else z

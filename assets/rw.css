@@ -30,7 +30,7 @@ main,.foot{position:relative;z-index:1}
 .case h2{font-size:min(16vw,26vh);color:var(--or);margin-bottom:.2em}
 .case p{font-size:clamp(1.25rem,1.75vw,1.9rem);line-height:1.36}
 .case p+p{margin-top:.8em}
-.so h2{font-size:clamp(2.6rem,4.9vw,5.6rem);line-height:.9;margin-bottom:.45em;color:#f2ebdd;text-wrap:balance}
+.so h2{font-size:clamp(2.6rem,4.9vw,5.6rem);line-height:1.08;margin-bottom:.45em;color:#f2ebdd;text-wrap:balance}
 .so>div{width:min(38rem,45vw);margin-left:0}
 .so{min-height:140svh}
 html:not(.will) .case{min-height:0;padding-block:4rem}html:not(.will) .case>div{margin-left:0;width:auto;max-width:44rem}html:not(.will) .enter{min-height:0;padding-bottom:3rem}html:not(.will) .mark{display:none}
@@ -52,7 +52,7 @@ html:not(.will) .slab{min-height:0}
 html:not(.live) .act-print{background:#1c3f8c}
 .part{min-height:112svh;display:flex;align-items:center;padding:0 var(--m)}
 .part>div{width:min(27rem,28.5vw)}
-.part h3{font-size:clamp(3rem,6.4vw,7.6rem);line-height:.87;margin-bottom:.32em;text-wrap:balance}
+.part h3{font-size:clamp(3rem,6.4vw,7.6rem);line-height:.95;margin-bottom:.32em;text-wrap:balance}
 .part p{font-size:clamp(1.1875rem,1.5vw,1.65rem);line-height:1.4}
 html:not(.will) .part{min-height:0;display:block;padding-block:2.2rem}html:not(.will) .part>div{width:auto;max-width:40rem}
 .tags{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;display:none}
@@ -185,3 +185,5 @@ html:not(.live) .act-fly{background:#a5c9e6}
   .built h2,.known h2,.after h2,.sheet-sec h2{font-size:min(19vw,12svh)}
 }
 @media(min-width:700px) and (max-width:1100px) and (min-aspect-ratio:112/100){.phys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* without a script the diagrams cannot be drawn, so only their words stay */
+html:not(.js) .ph svg,html:not(.js) .ik-say{display:none}

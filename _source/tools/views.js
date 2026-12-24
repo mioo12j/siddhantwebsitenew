@@ -13,7 +13,7 @@ const fs = require('fs');
     p.on('pageerror', e => errs.add('PAGEERR ' + e.message));
     p.on('response', r => { if (r.status() >= 400 && !/\/frames\//.test(r.url())) errs.add(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')) });
     await p.goto(v.url || plan.url, { waitUntil: 'load' }); if (!v.nojs) await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
-    if (v.nojs || v.full) { await p.screenshot({ path: `${plan.out}-${v.n}-full.jpg`, type: 'jpeg', quality: 80, fullPage: true }); }
+    if (v.nojs || v.full) { const n = v.nojs ? 60 : await p.evaluate(() => Math.ceil(document.documentElement.scrollHeight / innerHeight)); for (let k = 0; k < n * 1.25; k++) { await p.mouse.wheel(0, v.h * .8).catch(() => {}); await p.waitForTimeout(v.nojs ? 45 : 90) } if (!v.nojs) await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500); await p.screenshot({ path: `${plan.out}-${v.n}-full.jpg`, type: 'jpeg', quality: 80, fullPage: true }); }
     let i = 0;
     if (!v.nojs) for (const at of v.at || []) {
       await p.evaluate(at => { let t; if (typeof at === 'number') t = at * innerHeight; else { const [s, o] = Array.isArray(at) ? at : [at, 0]; const e = document.querySelector(s); if (!e) throw new Error('no ' + s); t = e.getBoundingClientRect().top + scrollY + o * innerHeight } scrollTo({ top: t, behavior: 'instant' }) }, at);

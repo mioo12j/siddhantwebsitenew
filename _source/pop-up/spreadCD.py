@@ -1,7 +1,7 @@
 """The two remade openings: RescueWeaver coming out of a collapsed building, and the Inspire Talent Hub emblem."""
 import random
 from book import *
-import rover, rw
+import parts, rw
 from emblem import Emblem
 P=lambda c,t=.06: paper(c,t)
 CONC=('#bdb7ac','#aaa499','#959085','#7f7a71'); RUST='#8f4a2a'
@@ -90,7 +90,7 @@ def C(bk,items,free,R=None):
     rnd=random.Random(3); st=plain('#aab0b8',.24,1.); br=plain('#cfa04a',.28,1.)
     from spreads import Free
     def nut(r,m): g=Polygon([(r*math.cos(a*math.pi/3),r*math.sin(a*math.pi/3)) for a in range(6)]).difference(Point(0,0).buffer(r*.55,24)); return [card(g,m,r*.75,'nut',.006)]
-    def bolt(m): return [rover.cyl(.026,.20,m,'Z',(0,0,0),18,.004,'bolt'),rover.cyl(.050,.05,m,'Z',(0,0,.12),6,.005,'bhead')]
+    def bolt(m): return [parts.cyl(.026,.20,m,'Z',(0,0,0),18,.004,'bolt'),parts.cyl(.050,.05,m,'Z',(0,0,.12),6,.005,'bhead')]
     def grit(): w=rnd.uniform(.05,.15); return [rbox(w,w*.8,w*.6,.010,P(rnd.choice(CONC),.0),'grit',seg=1)]
     for i in range(26):
         o=nut(.06,st) if i%6==1 else bolt(br if i%4 else st) if i%6==4 else grit(); a=rnd.uniform(0,6.28); vx,vy,vz=math.cos(a)*rnd.uniform(.9,2.8),math.sin(a)*rnd.uniform(.5,2.0)-.45,rnd.uniform(3.2,5.6); t0=2.98+rnd.uniform(0,.12); ax=V((rnd.uniform(-1,1),rnd.uniform(-1,1),rnd.uniform(-1,1))).normalized(); w=rnd.uniform(6,16)*rnd.choice((-1,1))
