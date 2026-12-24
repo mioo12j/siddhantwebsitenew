@@ -14,22 +14,24 @@
 <meta property="og:title" content="Siddhant Kumar: poet, author, engineer, founder, researcher">
 <meta property="og:description" content="Hey, I’m Siddhant. Four books, a six-legged rescue robot, a national stage for students, and everything else so far.">
 <meta property="og:url" content="https://siddhantkumar.in/">
-<meta property="og:image" content="https://siddhantkumar.in/assets/og-image.png">
+<meta property="og:image" content="https://siddhantkumar.in/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A red clothbound book, Volume One, by Siddhant Kumar">
+<meta property="og:image:alt" content="A red pop-up book open on a paper sea, with mountains, jets and the Tricolour rising out of it">
 <meta property="og:locale" content="en_IN">
 <meta property="profile:first_name" content="Siddhant">
 <meta property="profile:last_name" content="Kumar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Siddhant Kumar: poet, author, engineer, founder, researcher">
 <meta name="twitter:description" content="Hey, I’m Siddhant. Four books, a six-legged rescue robot, a national stage for students, and everything else so far.">
-<meta name="twitter:image" content="https://siddhantkumar.in/assets/og-image.png">
+<meta name="twitter:image" content="https://siddhantkumar.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/frames/volume/0000.webp" as="fetch" crossorigin media="(min-aspect-ratio:1121/1000) and (min-width:700px)">
+<link rel="preload" href="assets/frames/volume-tall/0000.webp" as="fetch" crossorigin media="(max-aspect-ratio:112/100),(max-width:699px)">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 <script src="assets/site.js"></script>
@@ -68,7 +70,7 @@
    },
    "description": "The official page of Siddhant Kumar: the books, the six-legged rescue robot RescueWeaver, the ventures, the accolades and the letters people have written about the work.",
    "inLanguage": "en-IN",
-   "primaryImageOfPage": "https://siddhantkumar.in/assets/og-image.png",
+   "primaryImageOfPage": "https://siddhantkumar.in/assets/share.jpg",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -77,7 +79,7 @@
     ]
    },
    "dateCreated": "2026-07-25T16:20:00+05:30",
-   "dateModified": "2026-12-23"
+   "dateModified": "2026-12-24"
   },
   {
    "@type": "Person",
@@ -89,7 +91,7 @@
    ],
    "url": "https://siddhantkumar.in/",
    "email": "mailto:sid@siddhantkumar.in",
-   "image": "https://siddhantkumar.in/assets/og-image.png",
+   "image": "https://siddhantkumar.in/assets/share.jpg",
    "jobTitle": [
     "Poet",
     "Author",
@@ -98,8 +100,8 @@
     "Researcher",
     "Student"
    ],
-   "description": "Siddhant Kumar is an Indian poet, author, engineer, founder and researcher from New Delhi, and an India Book of Records 2027 record holder. He wrote the poetry collections 'Guardians in the Gale', 'Sham No Varunah' and 'The Sky Remembers Their Names', is building RescueWeaver, a 3D-printed six-legged rescue robot, and founded Inspire Talent Hub, Peacock One and Geo Terminal.",
-   "disambiguatingDescription": "The Siddhant Kumar who authored 'Guardians in the Gale' (2025), holds an India Book of Records 2027 record for it, studies at Tagore International School, Vasant Vihar in Delhi, founded Inspire Talent Hub, and builds Peacock One and Geo Terminal — distinct from other public figures who share the same name.",
+   "description": "Siddhant Kumar is an Indian poet, author, engineer, founder and researcher from New Delhi, and an India Book of Records 2027 record holder. He wrote the poetry collections 'Guardians in the Gale', 'Sham No Varunah' and 'The Sky Remembers Their Names' and the nonfiction book 'Between the Two Armies', is building RescueWeaver, a 3D-printed six-legged rescue robot, and founded Inspire Talent Hub, Peacock One and Geo Terminal.",
+   "disambiguatingDescription": "The Siddhant Kumar who authored 'Guardians in the Gale' (2025), holds an India Book of Records 2027 record for it, studies at Tagore International School, Vasant Vihar in Delhi, founded Inspire Talent Hub, and builds Peacock One and Geo Terminal. He is not one of the other public figures who share the name.",
    "gender": "Male",
    "nationality": {
     "@type": "Country",
@@ -518,6 +520,23 @@
    "genre": "Nonfiction / Philosophy",
    "inLanguage": "en",
    "description": "A draft nonfiction manuscript in 26 chapters and seven parts, exploring choice, courage, conscience, leadership and responsibility through epics, history and psychology."
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://siddhantkumar.in/projects/rescueweaver.html#robot",
+   "name": "RescueWeaver",
+   "url": "https://siddhantkumar.in/projects/rescueweaver.html",
+   "image": "https://siddhantkumar.in/assets/rw/share.jpg",
+   "description": "A 3D-printed six-legged rescue robot, designed to go into collapsed buildings before people do.",
+   "creator": [
+    {
+     "@id": "https://siddhantkumar.in/#person"
+    },
+    {
+     "@type": "Person",
+     "name": "Shaunak"
+    }
+   ]
   }
  ]
 }
@@ -622,7 +641,7 @@
     </div>
     <div data-in style="--i:2">
       <h2>The school motto</h2>
-      <p><span lang="sa">अहम् योग्यः अस्मि</span>: I am capable. It’s on the crest at Tagore International, Vasant Vihar. I took it literally.</p>
+      <p><span class="motto" lang="sa">अहम् योग्यः अस्मि</span>: I am capable. It’s on the crest at Tagore International, Vasant Vihar. I took it literally.</p>
     </div>
   </div>
 </section>

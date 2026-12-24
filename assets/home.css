@@ -1,3 +1,11 @@
+/* each book's title in that book's own typeface, cut down to the letters of the title (tools/title_fonts.py) */
+@font-face{font-family:GaleT;src:url(fonts/t-gale.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20-7E}
+@font-face{font-family:VarunahT;src:url(fonts/t-varunah.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20-7E}
+@font-face{font-family:SkyT;src:url(fonts/t-sky.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20-7E}
+@font-face{font-family:ArmiesT;src:url(fonts/t-armies.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20-7E}
+@font-face{font-family:ShamT;src:url(fonts/t-sham.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20,U+900-97F}
+@font-face{font-family:MottoT;src:url(fonts/t-motto.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+20,U+900-97F}
+.motto{font-family:MottoT,var(--hindi)!important}
 /* The home page: a pop-up book of the whole story so far, then the things themselves. */
 body{background:var(--green)}
 .home .bar-name{opacity:0;pointer-events:none}
@@ -65,7 +73,7 @@ html:not(.js) .word,.still .word{position:static;transform:none!important;opacit
 html:not(.js) .copy,.still .copy{position:static;width:auto;grid-column:1;padding-top:min(4.4vw,7vh)}
 html:not(.js) .copy::before,.still .copy::before{display:none}
 html:not(.js) .still-img,.still .still-img{display:block;grid-column:2;grid-row:2/4}
-.hero{--b:#0e2b2c}.poet{--b:#1b4d74}.author{--b:#e6dfd0}.engineer{--b:#f5b81f}.founder{--b:#f2b8a6}.researcher{--b:#2a7a71}.dear{--b:#a3201a}
+.hero{--b:#0e2b2c}.poet{--b:#1b4d74}.author{--b:#e6dfd0}.engineer{--b:#f5b81f}.founder{--b:#f2b8a6}.researcher{--b:#28756c}.dear{--b:#a3201a}
 @media(max-width:699px){html:not(.js) .hero .word span,.still .hero .word span{font-size:26.4vw}html:not(.js) .hero .word span+span,.still .hero .word span+span{font-size:34vw}html:not(.js) .beat,.still .beat{grid-template-columns:1fr}html:not(.js) .still-img,.still .still-img{grid-column:1;grid-row:auto;margin-top:1.5rem}}
 
 /* ================= about ================= */
@@ -116,7 +124,7 @@ html:not(.js) .still-img,.still .still-img{display:block;grid-column:2;grid-row:
 @media(max-aspect-ratio:112/100),(max-width:699px){
   .pad{perspective:6200px}
   .leaf{--fs:min(19.5vw,12.8svh);display:flex;flex-direction:column;padding-top:4.6rem}
-  .leaf h3{line-height:.82}
+  .leaf h3{line-height:.82}.launch h3{line-height:.98}
   .leaf .show{order:2;align-self:stretch;flex:1 1 0;min-height:0;margin:1.5rem 0 1.35rem;container-type:size;display:grid;place-items:center}
   .leaf-side{order:3;align-self:stretch;max-width:none;font-size:clamp(1rem,min(4.4vw,2.45svh),1.4rem);line-height:1.34}
   .leaf .big{font-size:clamp(1.4rem,min(6.6vw,3.8svh),2.4rem)}
@@ -190,10 +198,10 @@ html:not(.js) .leaf,.still .leaf{position:relative;min-height:max(100vh,34rem)}
 .vol-sub{margin-top:.45em;font-weight:600;line-height:1.25}
 .vol-more{margin-top:.7em;line-height:1.4}
 .vol-txt p:last-child{margin-top:.8em}
-.vol.gale{--vb:#2f4f5a;--vc:#f1ecdf}.vol.gale h3{font:800 clamp(2.2rem,3.35vw,4.4rem)/.84 Gale,var(--text);text-transform:uppercase;letter-spacing:-.01em;color:#7fd3ee}
-.vol.varunah{--vb:#f0e2c3;--vc:#14304f}.vol.varunah h3{font:400 clamp(1.8rem,2.5vw,3.2rem)/1 Varunah,serif}.vol.varunah h3 span{display:block;font:400 clamp(2.2rem,3.7vw,4.5rem)/1.05 var(--deva);color:#d4551c;margin-bottom:.05em}
-.vol.sky{--vb:#2b76b6;--vc:#fff}.vol.sky h3{font:800 clamp(1.35rem,1.98vw,2.6rem)/1 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
-.vol.armies{--vb:#fbfaf6;--vc:#1a1518}.vol.armies h3{font:500 clamp(1.9rem,3vw,3.6rem)/.95 Armies,serif;letter-spacing:-.02em}
+.vol.gale{--vb:#2f4f5a;--vc:#f1ecdf}.vol.gale h3{font:800 clamp(2.2rem,3.35vw,4.4rem)/.84 GaleT,Gale,var(--text);text-transform:uppercase;letter-spacing:-.01em;color:#7fd3ee}
+.vol.varunah{--vb:#f0e2c3;--vc:#14304f}.vol.varunah h3{font:400 clamp(1.8rem,2.5vw,3.2rem)/1 VarunahT,Varunah,serif}.vol.varunah h3 span{display:block;font:400 clamp(2.2rem,3.7vw,4.5rem)/1.05 ShamT,var(--deva);color:#d4551c;margin-bottom:.05em}
+.vol.sky{--vb:#2b76b6;--vc:#fff}.vol.sky h3{font:800 clamp(1.35rem,1.98vw,2.6rem)/1 SkyT,Sky,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.vol.armies{--vb:#fbfaf6;--vc:#1a1518}.vol.armies h3{font:500 clamp(1.9rem,3vw,3.6rem)/.95 ArmiesT,Armies,serif;letter-spacing:-.02em}
 @media(min-width:900px) and (hover:hover){
   .vol-more,.vol-txt p:last-child{opacity:0;max-height:0;margin-top:0;overflow:hidden;transition:opacity .25s,max-height .6s var(--ease),margin .6s var(--ease)}
   .vol.open .vol-more,.vol.open .vol-txt p:last-child{opacity:1;max-height:9rem;margin-top:.7em;transition:opacity .6s .25s,max-height .9s var(--ease),margin .9s var(--ease)}
@@ -228,7 +236,7 @@ html:not(.js) .leaf,.still .leaf{position:relative;min-height:max(100vh,34rem)}
 .bot{position:absolute;z-index:1;left:0;bottom:calc(var(--floor) - var(--bw)*.036);width:var(--bw);aspect-ratio:900/676;transform:translateX(calc(var(--d,-60)*1vw));will-change:transform}
 .bot-shadow{position:absolute;left:0;bottom:calc(var(--floor) - var(--bw)*.018);width:var(--bw);height:calc(var(--bw)*.13);transform:translateX(calc(var(--d,-60)*1vw)) scaleX(.86);background:radial-gradient(closest-side,rgba(40,20,0,.46),rgba(40,20,0,.2) 60%,transparent)}
 .guides{padding:clamp(4.5rem,13vh,9rem) var(--m) clamp(4.5rem,13vh,9rem);background:#efe7d8 url(grain.webp);background-blend-mode:multiply;color:var(--ink)}
-.guides h3{font-size:clamp(2.2rem,5vw,5.6rem);max-width:11em}
+.guides h3{font-size:clamp(2.2rem,5vw,5.6rem);line-height:1.02;max-width:11em}
 .wall{margin:clamp(2rem,6vh,4rem) 0 2rem;font:430 clamp(1.15rem,1.86vw,2.15rem)/1.36 var(--display);text-align:justify;hyphens:auto}
 .wall a{text-decoration:none;transition:color .2s,background-color .2s}
 .wall i{color:#c2410c;font-style:normal;padding:0 .22em}
@@ -269,7 +277,7 @@ html:not(.js) .walk-stage,.still .walk-stage{position:relative;min-height:80vh}
 .ith-stage::after{content:"";position:absolute;z-index:0;right:4vw;bottom:5vh;width:min(56vw,92vh);height:13vh;background:radial-gradient(closest-side,rgba(11,42,80,.34),rgba(11,42,80,.12) 60%,transparent)}
 .ith-stage canvas,.ith-copy{z-index:1}
 .ith-copy{position:absolute;left:var(--m);top:0;bottom:0;width:min(34vw,34rem);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(5rem,13vh,8rem) 0 clamp(2rem,8vh,5rem)}
-.ith h2{font-size:min(9.6vw,19vh);line-height:.8;letter-spacing:-.03em}
+.ith h2{font-size:min(9.6vw,19vh);line-height:.93;letter-spacing:-.03em}
 .ith h2 span{display:block;white-space:nowrap}
 .ith-beats{display:grid;font-size:clamp(1.125rem,1.45vw,1.55rem);line-height:1.4;font-weight:480}
 .ith-b{grid-area:1/1;align-self:end}
@@ -301,7 +309,7 @@ html:not(.js) .silk,.silk.flat{background:url(silk.webp) 50%/cover}
 .gen-photo{width:min(100%,17.2rem)}
 .gen-photo img{width:100%;border:.45rem solid #f3e3bf;outline:1.5px solid var(--zari);outline-offset:.4rem;box-shadow:0 1.6rem 3rem rgba(0,0,0,.45)}
 .gen-photo figcaption{font-size:1rem;margin-top:1.1rem;opacity:.85}
-.gen-name h3{font-size:clamp(2.7rem,6.2vw,7.4rem);line-height:.86;letter-spacing:-.022em}
+.gen-name h3{font-size:clamp(2.7rem,6.2vw,7.4rem);line-height:.97;letter-spacing:-.022em}
 .gen-name p{font:440 clamp(1.4rem,2vw,2.2rem)/1.2 var(--display);color:var(--zari);margin-top:.7em}
 .gen-posts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 2.4vw;margin-top:clamp(3rem,9vh,5.5rem)}
 .gen-posts li{border-top:1.5px solid var(--zari);padding-top:.8rem;font-size:clamp(1.0625rem,1.3vw,1.4rem);line-height:1.32}
@@ -337,7 +345,7 @@ html:not(.js) .silk,.silk.flat{background:url(silk.webp) 50%/cover}
   .ith-stage canvas{right:auto;left:50%;width:min(116vw,64svh);bottom:auto;top:min(27svh,54vw);transform:translateX(-50%)}
   .ith-stage::after{right:8vw;left:8vw;width:auto;height:7svh;bottom:auto;top:calc(min(27svh,54vw) + min(116vw,64svh)*.84*.86)}
   .ith-copy{right:var(--m);width:auto;padding:4.3rem 0 max(1.5rem,3.6svh)}
-  .ith h2{font-size:min(19.4vw,12svh);line-height:.8;text-align:center}
+  .ith h2{font-size:min(19.4vw,12svh);line-height:.94;text-align:center}
   .ith h2 span{display:inline}.ith h2 span:first-child{display:block}
   .ith-beats{font-size:clamp(1.0625rem,min(4.5vw,2.6svh),1.6rem);line-height:1.33}
   .ith-b.big{font-size:clamp(1.7rem,min(8vw,4.6svh),3rem);text-align:center;justify-self:center}

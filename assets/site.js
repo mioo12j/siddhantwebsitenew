@@ -35,16 +35,20 @@ S.when=(el,fn,margin='0px',once=true)=>{ const o=new IntersectionObserver(es=>{ 
 S.Frames=class{
   constructor(cv,o){ this.cv=cv; this.c=cv.getContext('2d'); this.dir=o.dir; this.n=o.n; this.step=o.step||1; this.keep=o.keep||20; this.want=0; this.at=-1; this.way=1; this.blobs=[]; this.maps=new Map(); this.busy=new Set(); this.on=false; this.first=o.first; cv.width=o.w; cv.height=o.h }
   url(i){ return this.dir+String(i*this.step).padStart(4,'0')+'.webp' }
-  start(){ if(this.on)return this; this.on=true; const lv=i=>{ if(!i)return 0; for(let s=32,k=1;s>=1;s>>=1,k++) if(i%s===0)return k; return 9 }; this.q=Array.from({length:this.n},(_,i)=>i).sort((a,b)=>lv(a)-lv(b)||a-b); for(let k=0;k<6;k++)this.pull(); return this }
-  async pull(){ while(this.q.length){ let b=0,bs=1e9; const m=Math.min(this.q.length,28); for(let k=0;k<m;k++){ const s=Math.abs(this.q[k]-this.want)+k*2; if(s<bs){bs=s;b=k} } const i=this.q.splice(b,1)[0];
-      try{ const r=await fetch(this.url(i)); if(r.ok){ this.blobs[i]=await r.blob(); if(Math.abs(i-this.want)<this.keep/2||this.at<0)this.decode() } }catch(e){} } }
+  start(){ if(this.on)return this; this.on=true; const c=navigator.connection||{}; this.thin=!!c.saveData||/2g|3g/.test(c.effectiveType||''); this.got=new Uint8Array(this.n); this.jobs=0; this.wake(); return this }
+  /* what to fetch next: the picture being looked at, a loose set across the whole book, then everything a little ahead of the reader.
+     Pages nobody scrolls to are never downloaded. */
+  next(){ const w=this.want,far=this.thin?16:this.went?52:26,L=this.went&&!this.thin?4:8; let b=-1,bs=1e9;
+    for(let i=0;i<this.n;i++){ if(this.got[i])continue; const d=(i-w)*this.way,q=d<0?-d*2:d; const s=q<=10?q:i%L===0||i===this.n-1?12+q*.05:q<=far?30+q+(i%2?8:0):1e9; if(s<bs){ bs=s; b=i } } return b }
+  wake(){ while(this.jobs<(this.at<0?3:6)){ const i=this.next(); if(i<0)return; this.got[i]=1; this.jobs++; this.pull(i) } }
+  async pull(i,again){ try{ const r=await fetch(this.url(i),{priority:this.at<0&&i===this.want?'high':'low'}); if(!r.ok)throw 0; this.blobs[i]=await r.blob(); if(Math.abs(i-this.want)<this.keep/2||this.at<0)this.decode() }catch(e){ if(!again)setTimeout(()=>this.pull(i,1),1500) } if(!again){ this.jobs--; this.wake() } }
   near(i){ for(let k=0;k<this.n;k++){ if(this.blobs[i-k])return i-k; if(this.blobs[i+k])return i+k } return -1 }
   decode(){ const a=[this.near(this.want)]; for(const k of [0,1,2,-1,3,4,-2,5,6,-3,7,8])a.push(this.want+k*this.way);
     for(const i of a){ if(this.busy.size>3)break; if(i<0||i>=this.n||!this.blobs[i]||this.maps.has(i)||this.busy.has(i))continue; this.busy.add(i);
       this.open(this.blobs[i]).then(m=>{ this.maps.set(i,m); this.trim(); this.paint() }).catch(()=>{}).finally(()=>{ this.busy.delete(i); if(this.maps.size<this.keep)this.decode() }) } }
   open(b){ if(self.createImageBitmap)return createImageBitmap(b); const m=new Image(); m.src=URL.createObjectURL(b); return m.decode().then(()=>m) }
   trim(){ while(this.maps.size>this.keep){ let f=-1,fd=-1; for(const k of this.maps.keys()){ const q=Math.abs(k-this.want); if(q>fd){fd=q;f=k} } const m=this.maps.get(f); this.maps.delete(f); m.close&&m.close() } }
-  go(x){ const i=S.clamp(Math.round(x),0,this.n-1); if(i!==this.want){ this.way=i>this.want?1:-1; this.want=i } if(this.on){ this.decode(); this.paint() } }
+  go(x){ const i=S.clamp(Math.round(x),0,this.n-1); if(i!==this.want){ this.way=i>this.want?1:-1; this.want=i; if(i>1)this.went=true } if(this.on){ this.decode(); this.paint(); this.wake() } }
   paint(){ let b=-1,bd=1e9; for(const k of this.maps.keys()){ const q=Math.abs(k-this.want); if(q<bd){bd=q;b=k} } if(b<0||b===this.at)return; this.at=b; const {cv,c}=this; c.clearRect(0,0,cv.width,cv.height); c.drawImage(this.maps.get(b),0,0,cv.width,cv.height); if(this.first){ const f=this.first; this.first=null; f() } }
 };
 /* play a run of frames in time rather than by scroll */
@@ -72,12 +76,12 @@ function toc(){ const g=d.createElement('dialog'); g.className='toc'; g.setAttri
 /* ---- the motion switch ---- */
 function motion(){ const mk=(tag,text,cls)=>{ const e=d.createElement(tag); if(cls)e.className=cls; e.textContent=text; return e },flip=()=>{ try{ localStorage.setItem('motion',S.reduce?'on':'off') }catch(e){} scrollTo({top:0,behavior:'instant'}); location.reload() };
   const end=d.querySelector('.foot-end'); if(end){ const b=mk('button',S.reduce?'Turn motion on':'Turn motion off'); b.type='button'; b.onclick=flip; end.append(b) }
-  if(!S.reduce||wish==='off')return; const slip=mk('div','','slip'),b=mk('button','Play the full show','go'); b.type='button'; b.onclick=flip; slip.append(mk('p',calm?'Motion is switched off on this device, so this is the quiet version.':'This browser is saving data, so this is the quiet version.'),b); const bar=d.querySelector('.bar'); bar?bar.after(slip):d.body.prepend(slip); S.follow(y=>{ slip.hidden=y>innerHeight*.5; return false }) }
+  if(!S.reduce||wish==='off'||d.querySelector('main .doc'))return; const slip=mk('div','','slip'),b=mk('button','Play the full show','go'); b.type='button'; b.onclick=flip; slip.setAttribute('role','region'); slip.setAttribute('aria-label','Motion'); slip.append(mk('p',calm?'Motion is switched off on this device, so this is the quiet version.':'This browser is saving data, so this is the quiet version.'),b); const bar=d.querySelector('.bar'); bar?bar.after(slip):d.body.prepend(slip); S.follow(y=>{ slip.hidden=y>innerHeight*.5; return false }) }
 
 /* over a full-screen scene (data-stage) the bar is clear. Anywhere else it leaves while you read down and returns as a strip when you scroll back up. */
 function boot(){ toc(); motion(); S.arrive(); const bar=d.querySelector('.bar'),bars=[...d.querySelectorAll('[data-bar]')]; if(!bar||!bars.length)return; let was=scrollY,run=0;
   S.follow(y=>{ const dy=y-was; was=y; let at=null; for(let i=bars.length-1;i>=0;i--){ const r=bars[i].getBoundingClientRect(); if(r.top<=34&&r.bottom>34){ at=bars[i]; break } } if(!at)at=bars[0];
-    const v=at.dataset.bar,calm=root.classList.contains('still'); if(v!=='own')S.bar(v); else if(calm)S.bar(at.dataset.calm||'paper'); run=dy*run>0?run+dy:dy; const clear=!calm&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight*.9||y<24;
+    const v=at.dataset.bar,calm=root.classList.contains('still'); if(v!=='own')S.bar(v); else if(calm)S.bar(at.dataset.calm||'paper'); run=dy*run>0?run+dy:dy; const clear=!calm&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight-22||y<24;
     if(clear)bar.classList.remove('up','strip'); else if(run>6&&!(bar.contains(d.activeElement)&&d.activeElement.matches(':focus-visible')))bar.classList.add('up'); else if(run<-14||run>6){ bar.classList.remove('up'); bar.classList.add('strip') } }) }
 d.readyState==='loading'?d.addEventListener('DOMContentLoaded',boot):boot();
 })();
