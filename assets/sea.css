@@ -64,9 +64,9 @@ body.sea{background:#f0e2c3;color:#14263a;font-size:1.1875rem}
 .black-copy h3{font-size:clamp(1.9rem,3.3vw,3.6rem);line-height:1;margin-bottom:.55em}
 .black-copy p+p{margin-top:.7em}
 html:not(.js) .khukri,.still .khukri{height:auto}
-html:not(.js) .black,.still .black{position:relative;height:auto;padding:30vh 0 20vh}
-html:not(.js) .black canvas{display:none}
-html:not(.js) .black-copy{position:relative}
+html:not(.js) .black,.still .black{position:relative;height:auto;padding:26vh 0 24vh}
+.still .black canvas{position:static;display:block;height:min(62vh,30rem)}html:not(.js) .black canvas{display:none}
+html:not(.js) .black-copy,.still .black-copy{position:static;padding:2rem var(--m) 0;max-width:calc(33rem + var(--m))}
 
 /* ---- the sea bed ---- */
 .bed-top{height:min(46vw,64vh);margin-top:6vh}
@@ -114,14 +114,17 @@ html:not(.js) .black-copy{position:relative}
   .khukri{margin-top:2vh}.black-copy{right:var(--m);max-width:none}
   .bed-top{height:78vw}.anchor{left:26vw;width:52vw;bottom:9%}.sand{--tw:900px}
   .pair,.ask{grid-template-columns:1fr}
-  .verse p{font-size:6.5vw;line-height:1.16;letter-spacing:-.01em}
+  .verse p{font-size:calc((100vw - 2*var(--m))/14.6);line-height:1.2;letter-spacing:-.01em}
 }
 
 /* ---- standing still ---- */
+html:not(.js) .sea .bar{color:#14263a}
 html:not(.js) .sail,.still .sail{height:auto!important}
 html:not(.js) .title,.still .title,html:not(.js) .leg,.still .leg{position:relative;inset:auto;padding:0 var(--m)}
 html:not(.js) .title,.still .title{padding-top:6rem;padding-bottom:2rem}
 html:not(.js) .title>*,.still .title>*,html:not(.js) .title .sa,.still .title .sa,html:not(.js) .title .en,.still .title .en,html:not(.js) .leg>*,.still .leg>*{position:static;transform:none;opacity:1;max-width:none;width:auto;white-space:normal}
+html:not(.js) .descent .line-in,.still .descent .line-in{padding-top:14vh}
+html:not(.js) .title .title-copy,.still .title .title-copy{padding-top:1rem}
 html:not(.js) .leg,.still .leg{padding-block:3rem;max-width:64rem;margin:0 auto}
 html:not(.js) .leg p,.still .leg p{max-width:34em;margin:1rem 0 2rem}
 html:not(.js) .leg .ship,.still .leg .ship{width:min(100%,34rem)}html:not(.js) .leg .buoy,.still .leg .buoy{width:11rem}

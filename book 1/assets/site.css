@@ -66,6 +66,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .bar nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}
 .bar nav a:hover,.bar nav a[aria-current]{background-size:100% 2px}
 .bar.up{transform:translateY(-120%)}
+.bar.gone:not(:focus-within){transform:translateY(-120%)}
+html:not(.js) .bar{position:absolute}html:not(.js) .bar button{display:none}
 .bar.strip{background:var(--card);color:var(--ink);padding-bottom:.75rem;box-shadow:0 .2rem 1.2rem rgba(20,10,0,.16)}
 .bar.strip .bar-name{opacity:1!important;pointer-events:auto!important}
 @media(max-width:860px){.bar nav{display:none}}
@@ -98,7 +100,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .foot li{margin:.28rem 0}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
 .foot-end{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:clamp(2.5rem,8vh,5rem);font-size:1rem;opacity:.8}
-.foot-end p{margin-right:auto}
+.foot-end p{margin-right:auto}.foot-end button{font:inherit;color:inherit;padding:0}.foot-end button:hover{text-decoration:underline}
 @media(max-width:560px){.foot-end p{flex:0 0 100%}}
 
 /* ---- the letter you can write to me ---- */
@@ -124,5 +126,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
+.still *,.still *::before,.still *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){html:not(.js) *{animation-duration:.01ms!important;transition-duration:.01ms!important}@view-transition{navigation:none}}
+/* a slip at the foot of the first screen, only when the device has asked for less motion */
+.slip{position:fixed;inset:auto 0 0;z-index:49;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1.6rem;padding:.85rem var(--m) calc(.95rem + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);font-size:1.0625rem;line-height:1.35;box-shadow:0 -.2rem 1.2rem rgba(20,10,0,.16)}
+.slip[hidden]{display:none}.slip .go{font-size:inherit}
 @media print{.bar,.toc,canvas{display:none!important}body{background:#fff}}

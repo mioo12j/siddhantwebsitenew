@@ -4,7 +4,10 @@
 const d=document,root=d.documentElement,S=window.SK={};
 const me=d.currentScript;
 S.base=me?me.src.replace(/assets\/site\.js.*$/,''):'./'; S.home=me&&me.dataset.home||S.base;
-S.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+/* the device can ask for less motion, or for less data. The visitor can overrule it with the switch at the foot of the page, and the browser remembers. */
+let wish=null; try{ wish=localStorage.getItem('motion') }catch(e){}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,saving=!!(navigator.connection&&navigator.connection.saveData);
+S.reduce=wish==='on'?false:wish==='off'||calm||saving;
 const TALL=matchMedia('(max-aspect-ratio:112/100),(max-width:699px)'); S.tall=()=>TALL.matches;
 S.clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 S.lerp=(a,b,t)=>a+(b-a)*t;
@@ -66,10 +69,15 @@ function toc(){ const g=d.createElement('dialog'); g.className='toc'; g.setAttri
   g.querySelector('button').onclick=shut; g.addEventListener('cancel',e=>{e.preventDefault();shut()}); g.addEventListener('click',e=>{ if(e.target.closest('a'))g.close() });
   d.querySelectorAll('[data-toc]').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); g.showModal() })) }
 
+/* ---- the motion switch ---- */
+function motion(){ const mk=(tag,text,cls)=>{ const e=d.createElement(tag); if(cls)e.className=cls; e.textContent=text; return e },flip=()=>{ try{ localStorage.setItem('motion',S.reduce?'on':'off') }catch(e){} scrollTo({top:0,behavior:'instant'}); location.reload() };
+  const end=d.querySelector('.foot-end'); if(end){ const b=mk('button',S.reduce?'Turn motion on':'Turn motion off'); b.type='button'; b.onclick=flip; end.append(b) }
+  if(!S.reduce||wish==='off')return; const slip=mk('div','','slip'),b=mk('button','Play the full show','go'); b.type='button'; b.onclick=flip; slip.append(mk('p',calm?'Motion is switched off on this device, so this is the quiet version.':'This browser is saving data, so this is the quiet version.'),b); const bar=d.querySelector('.bar'); bar?bar.after(slip):d.body.prepend(slip); S.follow(y=>{ slip.hidden=y>innerHeight*.5; return false }) }
+
 /* over a full-screen scene (data-stage) the bar is clear. Anywhere else it leaves while you read down and returns as a strip when you scroll back up. */
-function boot(){ toc(); S.arrive(); const bar=d.querySelector('.bar'),bars=[...d.querySelectorAll('[data-bar]')]; if(!bar||!bars.length)return; let was=scrollY,run=0;
+function boot(){ toc(); motion(); S.arrive(); const bar=d.querySelector('.bar'),bars=[...d.querySelectorAll('[data-bar]')]; if(!bar||!bars.length)return; let was=scrollY,run=0;
   S.follow(y=>{ const dy=y-was; was=y; let at=null; for(let i=bars.length-1;i>=0;i--){ const r=bars[i].getBoundingClientRect(); if(r.top<=34&&r.bottom>34){ at=bars[i]; break } } if(!at)at=bars[0];
-    const v=at.dataset.bar; if(v!=='own')S.bar(v); run=dy*run>0?run+dy:dy; const clear=!S.reduce&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight*.9||y<24;
+    const v=at.dataset.bar; if(v!=='own')S.bar(v); else if(S.reduce)S.bar(at.dataset.calm||'paper'); run=dy*run>0?run+dy:dy; const clear=!S.reduce&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight*.9||y<24;
     if(clear)bar.classList.remove('up','strip'); else if(run>6&&!(bar.contains(d.activeElement)&&d.activeElement.matches(':focus-visible')))bar.classList.add('up'); else if(run<-14||run>6){ bar.classList.remove('up'); bar.classList.add('strip') } }) }
 d.readyState==='loading'?d.addEventListener('DOMContentLoaded',boot):boot();
 })();

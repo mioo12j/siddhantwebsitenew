@@ -41,18 +41,22 @@ if(sail&&!S.reduce){
     under.style.opacity=ss(9.35,10.05,x).toFixed(3) })
 }
 
+/* on a phone the anchor's rope comes down right through the menu, so the menu makes way */
+if(!S.reduce){ const sail=$('.sail'),bar=$('.bar'); if(sail&&bar)S.follow(()=>{ const r=sail.getBoundingClientRect(); bar.classList.toggle('gone',tall()&&-r.top>innerHeight*9.05&&r.bottom>40); return false }) }
+
 /* ================= the rope ================= */
 const des=$('.descent'),cv=$('.rope');
 if(des&&cv){
-  const rope=S.pic('sea/rope.webp'),knots=S.pic('sea/knots.webp'),KW=291,KH=408,RW=69,RH=466; let ks=[],end=0,ax=0,vel=0,py=scrollY,amp=0,tm=0;
-  const lay=()=>{ const o=des.getBoundingClientRect().top; ks=$$('.knot',des).map((e,i)=>{ const h=$('h3',e).getBoundingClientRect(),r=e.getBoundingClientRect(); return {y:(tall()?h.top+h.height*.5:r.top+r.height*.5)-o,k:(i*7+((i*i)%5))%5,f:i%3===1} }); const a=$('.anchor',des).getBoundingClientRect(); end=a.top-o+a.height*.07; ax=a.left+a.width*(tall()?.44:.455)-cv.getBoundingClientRect().left };
+  const rope=S.pic('sea/rope.webp'),knots=S.pic('sea/knots.webp'),KW=291,KH=408,RW=69,RH=466; let ks=[],end=0,ax=0,vel=0,py=scrollY,amp=0,tm=0,g0=1e9,g1=1e9;
+  const lay=()=>{ const o=des.getBoundingClientRect().top; ks=$$('.knot',des).map((e,i)=>{ const h=$('h3',e).getBoundingClientRect(),r=e.getBoundingClientRect(); return {y:(tall()?h.top+h.height*.5:r.top+r.height*.5)-o,k:(i*7+((i*i)%5))%5,f:i%3===1} }); const a=$('.anchor',des).getBoundingClientRect(),g=$('.khukri',des).getBoundingClientRect(); /* on a phone the rope would cross the words of this section, so it stops before it and starts again after it */ g0=tall()?g.top-o+innerHeight*.26:1e9; g1=tall()?g.bottom-o:1e9; end=a.top-o+a.height*.07; ax=a.left+a.width*(tall()?.44:.455)-cv.getBoundingClientRect().left };
   lay(); addEventListener('resize',lay); addEventListener('load',lay); d.fonts&&d.fonts.ready.then(lay); S.when(des,lay,'600px');
   S.follow((y,dt)=>{ const r=des.getBoundingClientRect(); if(r.bottom<-40||r.top>innerHeight+40){ py=y; return false }
     const {c,w,h}=S.fit(cv,2),T=tall(),sc=(T?23:30)/RW,tile=RH*sc,cx=T?w*.155:w/2,box=cv.getBoundingClientRect(),off=box.top-r.top; if(!S.reduce)tm+=dt/1000;
     vel=lerp(vel,clamp((y-py)/dt*16,-60,60),.12); py=y; amp=lerp(amp,Math.abs(vel),.06);
     const A=(T?3.4:8)+amp*(T?.10:.30),sway=q=>{ const calm=ss(0,h*.7,q)*(1-ss(end-h*.6,end-40,q)); return calm*A*(Math.sin(q*.0041+tm*.62)*.62+Math.sin(q*.0017-tm*.37)*.8)+(ax-cx)*ss(end-(T?300:240),end,q) };
     c.clearRect(0,0,w,h); if(!rope.complete||!knots.complete||!rope.naturalWidth)return true;
-    const st=7,y0=Math.max(0,-off); for(let q=y0;q<h&&q+off<end;q+=st){ const Y=q+off,sy=(Y%tile)/sc,n=Math.min(st+.8,h-q,end-Y),sh=n/sc; const x=cx+sway(Y)-RW*sc/2; if(sy+sh<=RH)c.drawImage(rope,0,sy,RW,sh,x,q,RW*sc,n); else{ const a=RH-sy; c.drawImage(rope,0,sy,RW,a,x,q,RW*sc,a*sc); c.drawImage(rope,0,0,RW,sh-a,x,q+a*sc,RW*sc,n-a*sc) } }
+    const st=7,y0=Math.max(0,-off); for(let q=y0;q<h&&q+off<end;q+=st){ const Y=q+off; if(Y>g0&&Y<g1)continue; const sy=(Y%tile)/sc,n=Math.min(st+.8,h-q,end-Y),sh=n/sc; const x=cx+sway(Y)-RW*sc/2; if(sy+sh<=RH)c.drawImage(rope,0,sy,RW,sh,x,q,RW*sc,n); else{ const a=RH-sy; c.drawImage(rope,0,sy,RW,a,x,q,RW*sc,a*sc); c.drawImage(rope,0,0,RW,sh-a,x,q+a*sc,RW*sc,n-a*sc) } }
+    if(g1<1e8&&g1-off<h&&g1-off+h*.14>0){ const a=g1-off,g=c.createLinearGradient(0,a,0,a+h*.14); g.addColorStop(0,'#000'); g.addColorStop(1,'transparent'); c.globalCompositeOperation='destination-out'; c.fillStyle=g; c.fillRect(0,a-8,w,h*.14+8); c.globalCompositeOperation='source-over' }
     const kw=KW*sc*1.10,kh=KH*sc*1.10; for(const k of ks){ const q=k.y-off; if(q<-kh||q>h+kh)continue; const x=cx+sway(k.y),tw=(sway(k.y+30)-sway(k.y-30))/60; c.save(); c.translate(x,q); c.rotate(-Math.atan(tw)); if(k.f)c.scale(-1,1); c.drawImage(knots,k.k*KW,0,KW,KH,-kw/2,-kh/2,kw,kh); c.restore() }
     return !S.reduce });
   if(!S.reduce){ const io=new IntersectionObserver(es=>{ for(const e of es)if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } },{rootMargin:'0px 0px -14% 0px'}); $$('.knot').forEach(e=>io.observe(e)) }
@@ -62,7 +66,7 @@ if(des&&cv){
 const kh=$('.khukri'),lc=kh&&$('canvas',kh);
 if(kh){
   let pts=[],key=''; const N=194;
-  const spread=(w,h,T)=>{ let s=1947; const R=()=>(s=(s*16807)%2147483647)/2147483647,top=h*.09,bot=T?h*.56:h*.94,a=[]; const ok=(x,y)=>y>top&&y<bot&&x>w*.03&&x<w*.97&&(T||!(x<w*.03+Math.min(600,w*.46)&&y>h*.44)); let area=0; for(let i=0;i<4000;i++)if(ok(R()*w,R()*h))area++; let g=Math.sqrt(area/4000*w*h/N)*.86; for(let k=0;a.length<N&&k<90000;k++){ const x=R()*w,y=R()*h; if(!ok(x,y))continue; let c=true; for(const p of a)if((p.x-x)**2+(p.y-y)**2<g*g){ c=false; break } if(c)a.push({x,y,o:R(),f:R()*6.28}); else if(k%700===699)g*=.965 } a.sort((p,q)=>p.o-q.o); return a };
+  const spread=(w,h,T)=>{ let s=1947; const R=()=>(s=(s*16807)%2147483647)/2147483647,top=h*(S.reduce?.03:.09),bot=S.reduce?h*.97:T?h*.56:h*.94,a=[]; const ok=(x,y)=>y>top&&y<bot&&x>w*.03&&x<w*.97&&(S.reduce||T||!(x<w*.03+Math.min(600,w*.46)&&y>h*.44)); let area=0; for(let i=0;i<4000;i++)if(ok(R()*w,R()*h))area++; let g=Math.sqrt(area/4000*w*h/N)*.86; for(let k=0;a.length<N&&k<90000;k++){ const x=R()*w,y=R()*h; if(!ok(x,y))continue; let c=true; for(const p of a)if((p.x-x)**2+(p.y-y)**2<g*g){ c=false; break } if(c)a.push({x,y,o:R(),f:R()*6.28}); else if(k%700===699)g*=.965 } a.sort((p,q)=>p.o-q.o); return a };
   S.follow((y,dt)=>{ const r=kh.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return false; const {c,w,h}=S.fit(lc,2),T=tall(),k=w+'x'+h; if(k!==key){ key=k; pts=spread(w,h,T) }
     const p=S.reduce?1:clamp((-r.top+innerHeight*.10)/(r.height-innerHeight*1.35)),t=S.reduce?0:performance.now()/1000,lit=p*(N+6); c.clearRect(0,0,w,h); c.globalCompositeOperation='lighter';
     for(let i=0;i<pts.length;i++){ const on=clamp(lit-i,0,1); if(!on)break; const q=pts[i],x=q.x+Math.sin(t*.4+q.f)*1.6,yy=q.y+Math.sin(t*.7+q.f*2)*1.8,fl=.86+.14*Math.sin(t*2.1+q.f*3),R=T?12:20; const g=c.createRadialGradient(x,yy,0,x,yy,R); g.addColorStop(0,`rgba(255,226,170,${(on*.95).toFixed(3)})`); g.addColorStop(.13,`rgba(255,196,110,${(on*.62*fl).toFixed(3)})`); g.addColorStop(.42,`rgba(226,120,50,${(on*.17*fl).toFixed(3)})`); g.addColorStop(1,'rgba(180,70,20,0)'); c.fillStyle=g; c.fillRect(x-R,yy-R,R*2,R*2); c.fillStyle=`rgba(255,244,220,${on})`; c.beginPath(); c.arc(x,yy,T?1.4:2.1,0,6.3); c.fill();
