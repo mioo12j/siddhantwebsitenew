@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RescueWeaver: a six-legged robot that goes into the rubble first</title>
+<meta name="description" content="RescueWeaver is a 3D-printed six-legged rescue robot by Siddhant Kumar and Shaunak. See it in live 3D, take it apart, drive it over rubble, and try to break it.">
+<meta name="author" content="Siddhant Kumar">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0908">
+<link rel="canonical" href="https://siddhantkumar.in/projects/rescueweaver.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Siddhant Kumar">
+<meta property="og:title" content="RescueWeaver: it goes in first">
+<meta property="og:description" content="A six-legged robot for collapsed buildings. See it in live 3D, take it apart, drive it over rubble, and try to break it.">
+<meta property="og:url" content="https://siddhantkumar.in/projects/rescueweaver.html">
+<meta property="og:image" content="https://siddhantkumar.in/assets/rw/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RescueWeaver, an orange and white six-legged robot, lights up the words It goes in first on a broken concrete wall">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/rw.css">
+<script src="../assets/site.js"></script>
+<script>(function(h){try{if(!SK.reduce&&"noModule" in document.createElement("script")&&SK.gpu()){h.classList.add("will");var m=document.createElement("script");m.type="module";m.src="../assets/rw/rw.js";document.head.appendChild(m);var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="../assets/rw/robot.bin";document.head.appendChild(l);setTimeout(function(){h.classList.contains("live")||h.classList.remove("will")},25000)}}catch(e){}})(document.documentElement)</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"RescueWeaver: a six-legged robot that goes into the rubble first","description":"A low-cost, 3D-printed six-legged robot that walks over rubble, repairs its own faults and records every mission, designed to find people trapped in collapsed buildings and tunnels.","url":"https://siddhantkumar.in/projects/rescueweaver.html","image":"https://siddhantkumar.in/assets/rw/share.jpg","author":[{"@type":"Person","name":"Siddhant Kumar","url":"https://siddhantkumar.in/","@id":"https://siddhantkumar.in/#person"},{"@type":"Person","name":"Shaunak"}],"datePublished":"2026-12-23","inLanguage":"en-IN","about":["Rescue robotics","Hexapod robot","Inverse kinematics","ESP32","3D printing"],"isPartOf":{"@type":"WebSite","name":"Siddhant Kumar","url":"https://siddhantkumar.in/"},"@id":"https://siddhantkumar.in/projects/rescueweaver.html#article","mainEntityOfPage":"https://siddhantkumar.in/projects/rescueweaver.html","dateModified":"2026-12-24"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Siddhant Kumar","item":"https://siddhantkumar.in/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://siddhantkumar.in/projects/"},{"@type":"ListItem","position":3,"name":"RescueWeaver","item":"https://siddhantkumar.in/projects/rescueweaver.html"}]}]}
+</script>
+</head>
+<body class="rw">
+<a class="skip" href="#physics">Skip the moving part</a>
+<header class="bar">
+  <a class="bar-name" href="../">Siddhant Kumar</a>
+  <nav aria-label="On this page"><a href="#inside">Inside</a><a href="#stances">Stances</a><a href="#drive">Drive it</a><a href="#physics">Physics</a><a href="#built">Build log</a></nav>
+  <button type="button" data-toc>Contents</button>
+</header>
+<canvas id="live" aria-hidden="true"></canvas>
+
+<main>
+
+<div class="act act-dark" data-bar="paper">
+  <header class="enter" data-stop="top">
+    <h1><span class="on-wall">It goes in first</span> <b>RescueWeaver</b></h1>
+    <div class="enter-copy">
+      <p>A six-legged robot for collapsed buildings, made to go in before any rescuer has to, find a way through, and show them what it sees.</p>
+      <p class="follow">Scroll to follow it in</p>
+    </div>
+    <img class="rw-still" src="../assets/rw/still-dark.webp" width="1360" height="850" alt="RescueWeaver walks through a collapsed building on six orange and white legs, its headlight on the broken concrete ahead.">
+  </header>
+  <i class="mark" data-stop="end" aria-hidden="true"></i>
+  <article class="case" data-stop>
+    <div><h2 class="on-wall">Day 10</h2>
+    <p>Silkyara, Uttarakhand, November 2023. A road tunnel caves in with 41 workers behind the rubble. It takes until the tenth day for anyone outside to see their faces, when a camera is finally pushed through a pipe.</p><p>All 41 come out alive, on day seventeen.</p></div>
+  </article>
+  <article class="case" data-stop>
+    <div><h2 class="on-wall">Day 17</h2>
+    <p>SLBC tunnel, Telangana, February 2025. Eight workers are buried in mud. Robots join the search after about seventeen days.</p></div>
+  </article>
+  <article class="case" data-stop>
+    <div><h2 class="on-wall">27 hours</h2>
+    <p>Satya Niketan, New Delhi, September 2026. A student hostel comes down during basement repairs. Searching and clearing the rubble takes 27 hours.</p><p>Eleven students are rescued. Seven people die.</p></div>
+  </article>
+  <section class="case so" data-stop>
+    <div><h2>Each time, nobody could see inside soon enough.</h2>
+    <p>Wheels stall on broken concrete. Drones get lost in the dark. Professional rescue robots cost several lakh rupees. So we gave ours legs, and built it from parts a school can afford.</p></div>
+  </section>
+</div>
+
+<section class="slab blue" id="inside" data-bar="paper">
+  <h2>Every part has a job</h2>
+  <p>This is the robot itself, straight from our own design files. Keep scrolling and it prints, comes apart and explains itself. Drag to turn it around.</p>
+</section>
+
+<div class="act act-print" data-bar="paper">
+  <section class="part" data-stop><div><h3>Drawn in code</h3><p>Every part is a few lines of Python. Before we printed anything, a program tried 522 leg positions and looked for collisions and strain.</p></div></section>
+  <section class="part" data-stop><div><h3>Printed in 30 parts</h3><p>Layer by layer, in orange and white plastic. Each one was checked with a vernier caliper before it was allowed near the others.</p></div></section>
+  <section class="part" data-stop><div><h3>Taken apart</h3><p>Thirty printed parts, twenty servos, three small computers, seven laser sensors, one battery, and more wire than you’d think.</p></div><img class="rw-still" loading="lazy" src="../assets/rw/still-apart.webp" width="1600" height="1000" alt="RescueWeaver taken apart, every part floating in its place"></section>
+  <section class="part" data-stop><div><h3>Legs</h3><p>Eighteen servos, three to a leg. Tell it where a foot should land and it works out the angle of every joint. Three feet are always on the ground.</p></div></section>
+  <section class="part" data-stop><div><h3>Eyes</h3><p>A camera and a headlight up front. Seven laser sensors around the body, timing light to tell how far away everything is, including the floor it’s about to step on.</p></div></section>
+  <section class="part" data-stop><div><h3>Brain</h3><p>An ESP32 the size of a matchbox does the walking, the sensing and the deciding. A second one is there to fly it, and a third runs the camera.</p></div></section>
+  <section class="part" data-stop><div><h3>Voice</h3><p>A microphone, so someone inside can be heard. A speaker, so they know they have been. It can call out in 14 languages.</p></div></section>
+  <section class="part" data-stop><div><h3>Power</h3><p>One small battery behind a 15 amp fuse. At 10.2 volts it warns the operator. At 9.6 it lies down and switches itself off.</p></div></section>
+  <section class="part" data-stop><div><h3>Hands</h3><p>A plough to test whatever is in the way, and two front legs that can rake rubble aside. On its back, a hopper for dropping small supplies.</p></div></section>
+  <section class="part" data-stop><div><h3>Back together</h3><p>All of it costs about ₹24,000 to ₹29,000.</p></div></section>
+  <div class="tags" aria-hidden="true"><span class="tag" data-group="legs" data-part="yaw_servo_FR" data-to="-7,-6" data-tall="-4,-3.4">Swing</span><span class="tag" data-group="legs" data-part="hip_servo_FR" data-to="7,-5" data-tall="4,-2.4">Lift</span><span class="tag" data-group="legs" data-part="knee_servo_FR" data-to="6,1.5" data-tall="3,2">Knee</span><span class="tag" data-group="eyes" data-part="camera_xiao" data-to="-6,-4" data-tall="-3,-4">Camera</span><span class="tag" data-group="eyes" data-part="headlight" data-to="5,-3" data-tall="1.5,-4">Headlight</span><span class="tag" data-group="eyes" data-part="vl53l5cx" data-to="5,2" data-tall="1.5,3">Laser sensor</span><span class="tag" data-group="eyes" data-part="tof_down" data-to="6,3" data-tall="2,3">Floor sensor</span><span class="tag" data-group="brain" data-part="pca9685" data-to="-6,-4" data-tall="-3,-4">Servo driver</span><span class="tag" data-group="brain" data-part="brain_esp32" data-to="6,-4" data-tall="2,-4">The brain</span><span class="tag" data-group="brain" data-part="mpu6050" data-to="6,3" data-tall="3,4">Gyroscope</span><span class="tag" data-group="voice" data-part="speaker" data-to="-6,-4" data-tall="-3,-4">Speaker</span><span class="tag" data-group="voice" data-part="microphone" data-to="6,-4" data-tall="3,-4">Microphone</span><span class="tag" data-group="voice" data-part="amplifier" data-to="6,4" data-tall="3,4">Amplifier</span><span class="tag" data-group="power" data-part="battery" data-to="7,3" data-tall="4,4">Battery</span><span class="tag" data-group="power" data-part="ubec_6v" data-to="7,-3" data-tall="2.4,-1.4">6 volts for legs</span><span class="tag" data-group="power" data-part="buck_5v" data-to="-7,-4" data-tall="4,-1">5 volts for boards</span><span class="tag" data-group="hands" data-part="plow" data-to="6,3" data-tall="3,4">Plough</span><span class="tag" data-group="hands" data-part="dropbox" data-to="-6,-3" data-tall="-2,-4">Hopper</span></div>
+</div>
+
+<section class="slab yellow" data-bar="ink"><h2>Seven ways to stand</h2><p>Rubble doesn’t come in one shape, so neither does the robot.</p></section>
+
+<section class="act act-stand" id="stances" data-bar="ink" aria-label="Stances">
+  <div class="stand-copy">
+    <p class="stance-num">Body 92 mm off the floor</p>
+    <div class="stances" role="group" aria-label="Choose a stance"><button type="button" data-s="stand" aria-pressed="true" data-say="For walking. Three feet down while the other three move.">Stand</button><button type="button" data-s="high" aria-pressed="false" data-say="On tiptoe, to step over things.">High</button><button type="button" data-s="dozer" aria-pressed="false" data-say="Low and braced, so the plough can push.">Dozer</button><button type="button" data-s="narrow" aria-pressed="false" data-say="Legs drawn in, for a tight gap.">Narrow</button><button type="button" data-s="narrowest" aria-pressed="false" data-say="Middle legs folded away, for the tightest gap it can manage.">Narrowest</button><button type="button" data-s="crawl" aria-pressed="false" data-say="Flat to the floor, to get under a slab. It parks like this too.">Crawl</button><button type="button" data-s="flight" aria-pressed="false" data-say="Legs clear of the rotors and locked, as landing gear.">Flight</button></div>
+    <p class="stance-say">For walking. Three feet down while the other three move.</p>
+  </div>
+  <img class="rw-still" loading="lazy" src="../assets/rw/still-stand.webp" width="1600" height="1000" alt="RescueWeaver standing on all six legs">
+</section>
+
+<section class="slab sand" data-bar="ink"><h2>Your turn</h2><p>Drive it, or leave it alone and it will explore by itself and tell you why it does everything it does. These are the robot’s own exploring rules, simplified to run in a browser.</p></section>
+
+<section class="act act-play" id="drive" data-bar="ink" data-stage aria-label="Drive the robot">
+  <div class="play-side">
+    <ol class="log" aria-label="What the robot is thinking"><li>Drive it, or let it explore.</li></ol>
+    <p class="modes"><button type="button" data-auto aria-pressed="true">Explore by itself</button> <button type="button" data-reset>Start again</button> <span class="volt">11.6 V</span></p>
+    <div class="breaks"><h3>Now try to break it</h3><p class="only-wide">It checks itself 50 times a second and knows 32 kinds of fault. When it can fix one, it does.</p>
+      <p class="btns"><button type="button" data-break="dip">Cut the leg power</button> <button type="button" data-break="head">Blind its head</button> <button type="button" data-break="flat">Drain the battery</button> <button type="button" data-break="drop">Drop supplies</button></p></div>
+  </div>
+  <div class="pad"><div class="pad-stick" role="img" aria-label="Drag to drive. On a keyboard, use W, A, S and D."><i></i></div></div>
+  <img class="rw-still" loading="lazy" src="../assets/rw/still-play.webp" width="1600" height="1000" alt="RescueWeaver exploring a floor of broken concrete, its laser lines showing the distances it measures">
+</section>
+
+<section class="sheet-sec" id="physics" data-bar="paper">
+  <h2>The physics on one sheet</h2>
+  <div class="phys">
+    <figure class="ph ph-ik"><svg viewBox="0 0 320 240" role="img" aria-label="A leg with a thigh and a shin. Drag the foot and the knee bends to reach it."><g class="ik"></g></svg><figcaption><h3>Where to bend the knee</h3><p class="f">cos θ = (L₁² + L₂² − d²) ÷ 2L₁L₂</p><p>The law of cosines turns a point on the floor into a knee angle. <b class="ik-say">Drag the foot.</b></p></figcaption></figure>
+    <figure class="ph ph-tri"><svg viewBox="0 0 320 240" role="img" aria-label="Seen from above: three feet make a triangle, and the robot's weight stays inside it"><g class="tri"></g></svg><figcaption><h3>Three feet down</h3><p class="f">A stool, not a bicycle</p><p>Three feet make a triangle. As long as the weight stays inside it, the robot can freeze mid-step and not fall over.</p></figcaption></figure>
+    <figure class="ph ph-tof"><svg viewBox="0 0 320 240" role="img" aria-label="A pulse of light leaves the sensor, hits a wall and returns"><g class="tof"></g></svg><figcaption><h3>Measuring with light</h3><p class="f">d = (c × t) ÷ 2</p><p>A pulse of light goes out and comes back. From a wall 30 cm away, that takes two billionths of a second.</p></figcaption></figure>
+    <figure class="ph ph-tau"><svg viewBox="0 0 320 240" role="img" aria-label="A short leg and a long leg carrying the same weight. The long one needs more torque."><g class="tau"></g></svg><figcaption><h3>Why the legs are short</h3><p class="f">τ = F × r</p><p>Twice the leg, twice the effort at the hip. Each leg is as long as a small servo can comfortably hold, and no longer.</p></figcaption></figure>
+    <figure class="ph ph-pid"><svg viewBox="0 0 320 240" role="img" aria-label="A tilt that swings, shrinks and settles to level"><g class="pid"></g></svg><figcaption><h3>Finding level again</h3><p class="f">Tilt, correct, check, repeat</p><p>A gyroscope feels the tilt, the controller corrects the motors, and the error dies away. This one is for flying.</p></figcaption></figure>
+    <figure class="ph ph-new"><svg viewBox="0 0 320 240" role="img" aria-label="Rotors push air down and the air pushes the robot up"><g class="new"></g></svg><figcaption><h3>Pushing air down</h3><p class="f">Newton’s third law</p><p>The rotors push the air down. The air pushes the robot up. That’s the entire trick.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="built" id="built" data-bar="ink">
+  <h2>How it’s being built</h2>
+  <ol>
+    <li class="done"><b>Design</b> <span>Every part modelled in Python, 522 leg positions checked.</span> <em>Done</em></li>
+    <li class="done"><b>Print</b> <span>30 parts in PLA, each one measured.</span> <em>Done</em></li>
+    <li class="done"><b>Program</b> <span>Three boards, one console, 32 kinds of fault it can name.</span> <em>Done</em></li>
+    <li class="now"><b>Assemble</b> <span>Power first, measured before anything is plugged in. Then servos, legs, sensors.</span> <em>Now</em></li>
+    <li><b>Calibrate</b> <span>Every joint set to 90 degrees, one degree at a time, against a set square.</span> <em>Next</em></li>
+    <li><b>Test</b> <span>Standing, walking, edges, voice. Flying comes last, outdoors, behind guards.</span> <em>Next</em></li>
+  </ol>
+</section>
+
+<section class="known" data-bar="paper">
+  <h2>What we know so far</h2>
+  <p class="known-note">Everything here comes from calculations, and from running the robot’s real program on a computer model of it. Physical trials begin when assembly ends.</p>
+  <dl>
+    <div><dt>169 of 169</dt><dd>checks passed by the complete program</dd></div>
+    <div><dt>128 mm</dt><dd>to spare when it stopped before a table edge</dd></div>
+    <div><dt>63 times</dt><dd>we broke something on purpose. It named the right fault and recovered by itself.</dd></div>
+    <div><dt>20 seconds</dt><dd>of hovering, within 0.6 degrees of level</dd></div>
+  </dl>
+</section>
+
+<section class="slab sky" data-bar="ink"><h2>Next, it flies</h2><p>Some things can’t be climbed.</p></section>
+
+<div class="act act-fly" id="flight" data-bar="ink">
+  <section class="part" data-stop><div><h3>The flight module</h3><p>Four guarded rotors bolt on above the legs.</p></div></section>
+  <section class="part" data-stop><div><h3>Bolted on</h3><p>The module is designed, and it has flown on a computer. The real one hasn’t left the ground yet.</p></div><img class="rw-still" loading="lazy" src="../assets/rw/still-fly.webp" width="1600" height="1000" alt="RescueWeaver with its flight module: four rotors inside guards above the legs"></section>
+  <section class="part" data-stop><div><h3>45 centimetres up</h3><p>It takes off, stops at 45 centimetres and holds itself there. If the link drops or the battery runs low, it comes down by itself.</p></div></section>
+</div>
+
+<section class="after" data-bar="paper">
+  <div class="after-a"><h2>And after that</h2><p>A thermal camera. Face detection. A gas sensor. A longer link for deep tunnels. And more than one robot, searching together.</p>
+  <p>RescueWeaver is by Siddhant Kumar and Shaunak, for the CBSE Science Exhibition 2026–27.</p>
+  <p class="go-row"><a class="go" href="../index.html#contact">Ask us about it</a> <a class="go" href="./">See the other builds</a></p></div>
+  <details class="refs"><summary>Sources</summary><ol><li>RNA Media, “Delhi hostel collapse: 7 dead, 5 officials suspended”, 7 September 2026</li><li>IndiaBlooms, “Delhi hostel collapse: death toll rises to 6”, 7 September 2026</li><li>PBS NewsHour, “Indian rescuers free trapped workers after 17 days stuck in a collapsed tunnel”, 28 November 2023</li><li>The Tribune, “Rescuers release first video of workers trapped in collapsed Uttarakhand tunnel”, 21 November 2023</li><li>The Tribune, “Telangana tunnel collapse: robots join search operation”, March 2025</li><li>Telangana Today, “SLBC tunnel rescue efforts get robotic support”, March 2025</li><li>R. R. Murphy, Disaster Robotics, MIT Press, 2014</li><li>U. Saranli et al., “RHex: A Simple and Highly Mobile Hexapod Robot”, International Journal of Robotics Research 20(7), 2001</li><li>NCERT, Physics, Class XI and Science, Class X</li></ol></details>
+</section>
+
+</main>
+{{foot}}
+<script src="../assets/rw/sheet.js" defer></script>
+</body>
+</html>

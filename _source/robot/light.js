@@ -1,0 +1,5 @@
+// A small photo studio made of glowing panels; gives plastic its highlights. No image files.
+import {Scene,Mesh,BoxGeometry,PlaneGeometry,MeshBasicMaterial,BackSide,DoubleSide,Color,PMREMGenerator} from 'three';
+export function studio(r,{room='#8a8f99',top=9,key=16,fill=5,floor='#6b6a68'}={}){ const s=new Scene(),add=(w,h,x,y,z,v,c='#ffffff')=>{ const m=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({color:new Color(c).multiplyScalar(v),side:DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m) };
+  s.add(new Mesh(new BoxGeometry(20,20,20),new MeshBasicMaterial({color:new Color(room).multiplyScalar(.55),side:BackSide}))); const f=new Mesh(new PlaneGeometry(20,20),new MeshBasicMaterial({color:new Color(floor).multiplyScalar(.8)})); f.position.z=-6; s.add(f);
+  add(9,9,0,0,9,top); add(6,8,8,-6,4,key,'#fff1dd'); add(5,8,-8,5,3,fill,'#d9e6ff'); add(2.2,9,-3,-9,3,fill*1.6); add(3,7,3,9,4,fill*1.2,'#e6eeff'); const p=new PMREMGenerator(r),t=p.fromScene(s,.035).texture; p.dispose(); return t }

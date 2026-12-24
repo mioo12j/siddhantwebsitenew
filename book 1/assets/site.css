@@ -1,0 +1,135 @@
+/* siddhantkumar.in
+   One book, many pages. This file holds what every page shares: type, the bar at the top, the contents page, the footer. */
+
+@font-face{font-family:Volume;src:url(fonts/display.woff2) format("woff2");font-weight:300 650;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026,U+20B9,U+2190-2212}
+@font-face{font-family:Volume;src:url(fonts/display-i.woff2) format("woff2");font-weight:300 650;font-style:italic;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026,U+20B9,U+2190-2212}
+@font-face{font-family:Volume;src:url(fonts/display-x.woff2) format("woff2");font-weight:300 650;font-display:swap;unicode-range:U+0100-016F,U+1E00-1EFF}
+@font-face{font-family:Volume;src:url(fonts/display-xi.woff2) format("woff2");font-weight:300 650;font-style:italic;font-display:swap;unicode-range:U+0100-016F,U+1E00-1EFF}
+@font-face{font-family:Reading;src:url(fonts/text.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026,U+20B9,U+2190-2212}
+@font-face{font-family:Reading;src:url(fonts/text-i.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026,U+20B9,U+2190-2212}
+@font-face{font-family:Reading;src:url(fonts/text-xi.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0100-016F,U+1E00-1EFF}
+@font-face{font-family:Reading;src:url(fonts/text-x.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-016F,U+1E00-1EFF}
+@font-face{font-family:Rozha;src:url(fonts/rozha-d.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:Tiro;src:url(fonts/tiro-d.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+0964-0965,U+200C-200D,U+25CC}
+/* the books each keep their own face */
+@font-face{font-family:Gale;src:url(fonts/sofia.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Gale;src:url(fonts/sofia-i.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Varunah;src:url(fonts/caslon.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Varunah;src:url(fonts/caslon-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Varunah;src:url(fonts/caslon-b.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/jost.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Sky;src:url(fonts/jost-i.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:Armies;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Armies;src:url(fonts/bodoni-i.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+:root{
+  --ink:#16191d; --paper:#efe7d8; --card:#f9f4e9;
+  --green:#0e2b2c; --sea:#1b4d74; --cream:#e6dfd0; --orange:#ee6a1f; --pink:#f2b8a6; --red:#a3201a; --blueprint:#1f3a96; --peacock:#0d4f43; --navy:#0f2c48; --gold:#e3a72f;
+  --display:Volume,Didot,"Bodoni 72","Playfair Display",Georgia,serif;
+  --text:Reading,"Gill Sans","Gill Sans MT",Optima,Candara,"Segoe UI",sans-serif;
+  --deva:Rozha,Volume,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --hindi:Tiro,Reading,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --m:clamp(1.25rem,4.2vw,5rem);
+  --ease:cubic-bezier(.19,.8,.22,1);
+  --bar:var(--paper);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;hanging-punctuation:first last}
+body{font:400 1.1875rem/1.5 var(--text);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;font-optical-sizing:auto;text-wrap:pretty}
+img,canvas,svg,video{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.18em}
+h1,h2,h3{font-family:var(--display);font-weight:430;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
+ul,ol{padding:0;list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--orange);color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[lang=hi],[lang=sa]{font-family:var(--hindi)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:var(--m);top:-6rem;z-index:100;background:var(--ink);color:#fff;padding:.8rem 1.1rem}
+.skip:focus{top:1rem}
+
+/* a link that has somewhere to go */
+.go{display:inline-block;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:.12em;transition:background-size .5s var(--ease)}
+.go:hover{background-size:0 2px;background-position:100% 100%}
+.go:not(:last-child){margin-right:1.4em}
+
+/* ---- the bar ---- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:baseline;gap:clamp(1rem,2.4vw,2.6rem);padding:1.05rem var(--m) 0;color:var(--bar);transition:color .5s,transform .6s var(--ease);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar-name{font:460 1.5rem/1 var(--display);text-decoration:none;margin-right:auto;transition:opacity .4s}
+.bar nav{display:flex;gap:clamp(1rem,2vw,2.2rem)}
+.bar nav a,.bar button{font-size:1.0625rem;font-weight:600;text-decoration:none;line-height:1.2;padding:.3rem 0}
+.bar nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.bar nav a:hover,.bar nav a[aria-current]{background-size:100% 2px}
+.bar.up{transform:translateY(-120%)}
+.bar.gone:not(:focus-within){transform:translateY(-120%)}
+html:not(.js) .bar{position:absolute}html:not(.js) .bar button{display:none}
+.bar.strip{background:var(--card);color:var(--ink);padding-bottom:.75rem;box-shadow:0 .2rem 1.2rem rgba(20,10,0,.16)}
+.bar.strip .bar-name{opacity:1!important;pointer-events:auto!important}
+@media(max-width:860px){.bar nav{display:none}}
+
+/* ---- the contents page ---- */
+.toc{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:#f6e3c5;overflow:hidden;perspective:1800px}
+.toc::backdrop{background:rgba(10,20,20,.55)}
+.toc-page{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--red);padding:1.05rem var(--m) 3rem;transform-origin:50% 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:4vw;align-content:start}
+.toc[open] .toc-page{animation:unfold .85s var(--ease)}
+.toc.shut .toc-page{animation:foldup .35s ease-in forwards}
+@keyframes unfold{from{transform:rotateX(-82deg);filter:brightness(.45)}}
+@keyframes foldup{to{transform:rotateX(-88deg);filter:brightness(.4)}}
+.toc-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(1.4rem,5vh,3.4rem)}
+.toc-top h2{font-size:1.5rem;line-height:1}
+.toc-top button{font-size:1.0625rem;font-weight:600;padding:.3rem 0}
+.toc ol a{display:flex;align-items:baseline;gap:.5em;text-decoration:none;font:430 clamp(1.75rem,min(3.9vw,5.6vh),3.9rem)/1.12 var(--display);padding:.07em 0;transition:padding .4s var(--ease),color .2s}
+.toc ol a::before{content:"";order:1;flex:1;border-bottom:2px dotted currentColor;opacity:.45;transform:translateY(-.22em)}
+.toc ol a span{order:2;font:500 1.0625rem/1 var(--text);opacity:.85;text-align:right}
+.toc ol a:hover,.toc ol a:focus-visible{padding-left:.35em;color:#fff}
+.toc ol .in{font-size:clamp(1.2rem,min(2.1vw,3.2vh),2.1rem);padding-left:1.1em}
+.toc ol .in:hover,.toc ol .in:focus-visible{padding-left:1.5em}
+.toc-side{display:flex;flex-direction:column;justify-content:flex-end;gap:1rem;font-size:1.125rem}
+.toc-side p{max-width:26ch}
+@media(max-width:860px){.toc-page{grid-template-columns:1fr}.toc-side{margin-top:2.2rem}.toc ol a span{font-size:.95rem}}
+
+/* ---- footer ---- */
+.foot{background:var(--foot,var(--green));color:var(--foot-ink,#efe7d8);padding:clamp(3rem,9vh,6rem) var(--m) 2rem}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11.5rem,42vw),1fr));gap:2.2rem clamp(1.2rem,3vw,3rem)}
+.foot h2{font:600 1.0625rem/1.3 var(--text);letter-spacing:0;margin-bottom:.6rem;opacity:.84}
+.foot li{margin:.28rem 0}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot-end{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:clamp(2.5rem,8vh,5rem);font-size:1rem;opacity:.9}
+.foot-end p{margin-right:auto}.foot-end button{font:inherit;color:inherit;padding:0}.foot-end button:hover{text-decoration:underline}
+@media(max-width:560px){.foot-end p{flex:0 0 100%}}
+
+/* ---- the letter you can write to me ---- */
+.note{background:#f8f3e6;color:var(--ink);padding:clamp(1.5rem,3.4vw,3.4rem);box-shadow:0 1.6rem 3.4rem rgba(0,0,0,.35);font-size:1.1875rem}
+.line{display:grid;grid-template-columns:auto 1fr;gap:.6em;align-items:baseline;border-bottom:1.5px solid #bdb29b;padding:.25em 0}
+.line label{font:440 1.5rem/1.3 var(--display)}
+.line input,.line textarea{width:100%;background:none;border:0;padding:.45em 0;outline-offset:2px;border-radius:0}
+.line input::placeholder{color:#7b7261;opacity:1}
+.line.tall{display:block;border:0;padding-top:1.1em}
+.line textarea{resize:vertical;min-height:10.2em;line-height:2.25rem;padding:0;background:repeating-linear-gradient(transparent 0 calc(2.25rem - 1.5px),#d8cfba calc(2.25rem - 1.5px) 2.25rem) local}
+.send{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin-top:1.4rem;font-size:1rem}
+.send button{background:var(--red);color:#fff;font-weight:650;font-size:1.125rem;padding:.8em 1.4em;transition:background .25s,transform .4s var(--ease)}
+.send button:hover{background:#7f1510;transform:rotate(-1.2deg)}
+.send p{flex:1 1 12rem;color:#5b5344}
+
+/* ---- things that arrive ---- */
+.js:not(.still) [data-in]{opacity:0;transform:translateY(1.6rem);transition:opacity .8s,transform 1s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.js:not(.still) [data-in].in{opacity:1;transform:none}
+/* a sheet that folds up from the page */
+.pop{perspective:1500px}
+.js:not(.still) .pop>*{transform:rotateX(-86deg);transform-origin:50% 100%;opacity:0;transition:transform 1.25s cubic-bezier(.2,1.35,.35,1),opacity .2s;transition-delay:calc(var(--i,0)*110ms)}
+.js:not(.still) .pop.in>*{transform:none;opacity:1}
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+.still *,.still *::before,.still *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){html:not(.js) *{animation-duration:.01ms!important;transition-duration:.01ms!important}@view-transition{navigation:none}}
+/* a slip at the foot of the first screen, only when the device has asked for less motion */
+.slip{position:fixed;inset:auto 0 0;z-index:49;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1.6rem;padding:.85rem var(--m) calc(.95rem + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);font-size:1.0625rem;line-height:1.35;box-shadow:0 -.2rem 1.2rem rgba(20,10,0,.16)}
+.slip[hidden]{display:none}.slip .go{font-size:inherit}
+@media print{.bar,.toc,canvas{display:none!important}body{background:#fff}}

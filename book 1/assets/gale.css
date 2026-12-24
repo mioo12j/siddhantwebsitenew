@@ -1,0 +1,169 @@
+/* Guardians in the Gale: a storm, and the people standing in it. */
+.gale{--teal:#2f4f5a;--deep:#0e2129;--cy:#8fdcf2;--sand:#c8b078;--pg:#efe6d0;background:var(--deep);color:#f3ecdc}
+.gale h1,.gale h2,.voices b{font-family:Gale,Impact,"Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.012em;line-height:.86}
+.march{position:relative;background:#1b3944}
+.march .stage{background:linear-gradient(#15303a,#2d5863 60%,#3c6b75)}
+.gl{position:absolute;inset:0;width:100%;height:100%}
+/* a little weather behind the menu, so pages and climbers can pass it without hiding it */
+@property --sc{syntax:'<color>';inherits:true;initial-value:rgba(7,22,30,.66)}
+.march .stage{transition:--sc .6s}
+.shade{position:absolute;inset:0 0 auto;height:7.2rem;background:linear-gradient(var(--sc),transparent);pointer-events:none}
+html:not(.js) .shade,.still .shade{display:none}
+.march .bk{--bw:min(100vw,112vh);top:auto;bottom:-9vh;transform:translate(-50%,-50%);top:69%;bottom:auto}
+
+/* the title is as wide as the window */
+.title{position:absolute;inset:0;padding:clamp(3.7rem,8.6vh,5.4rem) var(--m) 0;text-align:center}
+.gale h1{font-size:min(24.6vw,37vh);line-height:.74;color:var(--cy);font-weight:900;letter-spacing:-.022em}
+.gale h1>span{display:block;white-space:nowrap}
+.gale h1>span+span{font-size:.905em;margin-top:.07em;color:#f6efdf}
+.title p{position:absolute;text-align:left}
+.title .big{left:var(--m);bottom:clamp(1.6rem,6vh,4rem);max-width:15em;font-size:clamp(1.25rem,1.75vw,2rem)}
+.title .get{right:var(--m);bottom:clamp(1.6rem,6vh,4rem);font-size:clamp(1.1875rem,1.4vw,1.5rem)}
+
+/* what is written in each place */
+.say{position:absolute;inset:0;padding:clamp(4.8rem,12vh,8rem) var(--m) 8vh;pointer-events:none;display:grid;align-content:start}
+.say .pic{display:none}
+.say .in{max-width:46vw}
+.say h2{font-size:clamp(3.4rem,min(9.4vw,15vh),11rem);text-shadow:0 .015em .05em rgba(5,14,20,.28)}
+.say .y{color:var(--cy)}
+.say .who{font-size:clamp(1.1875rem,min(1.55vw,2.5vh),1.7rem);font-weight:500;line-height:1.32;max-width:21em;margin-top:1.05em}
+.say blockquote{font:600 clamp(1.5rem,min(2.75vw,4.4vh),3.3rem)/1.06 Gale,"Arial Narrow",sans-serif;letter-spacing:-.004em;margin-top:.75em}
+.say blockquote span{display:block}
+.say .poem{font-size:clamp(1.0625rem,1.15vw,1.25rem);font-weight:600;margin-top:.9em}
+.w{display:inline-block;white-space:nowrap}.w i{display:inline-block;font-style:normal}
+.s-wind{align-content:center;padding-bottom:30vh}.s-wind h2{max-width:6.6em;font-size:clamp(3.2rem,min(7.6vw,12.6vh),9rem)}.s-still-there h2{font-size:clamp(3.2rem,6.3vw,8rem)}.s-still-there .in{max-width:none}
+.s-the-marshes{color:#0d2621}.s-the-marshes .in{max-width:none}.s-the-marshes h2{text-shadow:none}.s-the-marshes .y{color:#8c3a22}
+.s-the-shadow{color:#241d2c}.s-the-shadow h2{text-shadow:none;font-size:clamp(3.2rem,7.4vw,8.6rem);max-width:5.4em}
+.s-the-door{padding-left:max(var(--m),62vw)}.s-the-door .in{max-width:none}
+.s-the-door blockquote{font-size:clamp(1.6rem,2.35vw,2.9rem)}
+.s-the-eternal-watch{align-content:end}.s-the-eternal-watch blockquote{margin:0}
+.s-still-there{align-content:center}
+/* a low window, a laptop or a zoomed page: the words close up, so the last line stays above the horizon */
+@media(min-width:700px) and (min-aspect-ratio:1001/1000) and (max-height:820px){
+  .say{padding-top:clamp(3.7rem,11vh,8rem)}
+  .say:not(.s-wind,.s-still-there,.s-the-shadow) h2{font-size:clamp(3rem,min(9.4vw,13.6vh),11rem)}.s-the-shadow h2{font-size:clamp(3rem,min(7.4vw,12vh),8.6rem)}
+  .say .who{font-size:clamp(1.0625rem,2.35vh,1.3rem);margin-top:.75em;max-width:24em}
+  .say blockquote{font-size:clamp(1.35rem,min(2.75vw,4.1vh),2.1rem);margin-top:.6em}
+  .say .poem{font-size:1.0625rem;margin-top:.55em}
+}
+/* a big phone held sideways: very wide, very low */
+@media(min-width:700px) and (min-aspect-ratio:1001/1000) and (max-height:460px){
+  .say{padding-top:3.2rem}.say:not(.s-wind,.s-still-there,.s-the-shadow) h2{font-size:2.1rem}.s-the-shadow h2{font-size:1.9rem;max-width:none}
+  .say .who{font-size:.9375rem;line-height:1.3;margin-top:.45em}.say blockquote{font-size:1.1875rem;margin-top:.5em}.say .poem{font-size:.9375rem;margin-top:.4em}
+  .s-the-door{padding-left:66vw}
+}
+
+/* ---- the 21 voices ---- */
+.voices{position:relative;z-index:1;background:#08131c;padding:18vh 0 20vh}
+.voices header{padding:0 var(--m) 9vh;display:grid;grid-template-columns:2fr 1fr;gap:2rem 5vw;align-items:end}
+.voices h2{font-size:clamp(3rem,7.2vw,8.4rem);max-width:8.4em}
+.voices header p{font-size:clamp(1.1875rem,1.5vw,1.6rem)}
+.voices ol{border-top:1px solid rgba(243,236,220,.22)}
+.voices li{border-bottom:1px solid rgba(243,236,220,.22)}
+.voices summary{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:.5rem var(--m) .62rem;cursor:pointer;list-style:none;transition:background-color .35s,color .35s,padding .6s var(--ease)}
+.voices summary::-webkit-details-marker{display:none}
+.voices b{font-size:clamp(2.1rem,4.9vw,5.6rem);line-height:.98;transform-origin:0 100%;transform:skewX(var(--lean,0deg))}
+.voices i{font-style:normal;font-size:clamp(1.0625rem,1.3vw,1.4rem);text-align:right;flex:none;max-width:13em}
+.voices .thing b{color:var(--cy)}
+.voices summary:focus-visible{outline-offset:-4px}
+@media(hover:hover){.voices summary:hover{background:var(--teal);padding-left:calc(var(--m) + 1.4vw)}}
+.voices [open] summary{background:var(--teal)}
+.voices details>div{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 5vw;align-items:end;padding:2.2rem var(--m) 3rem;background:var(--teal)}
+.js:not(.still) .voices [open]>div{animation:listen .7s var(--ease)}
+@keyframes listen{from{opacity:0;transform:translate3d(-5vw,0,0) skewX(-6deg)}}
+.voices .v{font:600 clamp(1.7rem,3vw,3.4rem)/1.08 Gale,"Arial Narrow",sans-serif}
+.voices .back{font-size:1.1875rem;line-height:1.4;max-width:27em}
+.voices .back figcaption{margin-top:.6em;font-size:1.0625rem;opacity:.85}
+
+/* ---- what came back: real letters on a line ---- */
+.went{position:relative;background:#b9cbc6 url(grain.webp);background-blend-mode:multiply;color:#10272e;padding:17vh 0 14vh;overflow:hidden}
+.went header{padding:0 var(--m);max-width:78rem}
+.went h2{font-size:clamp(3rem,7.2vw,8.4rem);max-width:8.8em}
+.went header p{font-size:clamp(1.1875rem,1.5vw,1.6rem);max-width:31em;margin-top:1.3em}
+.rope{position:relative;margin-top:11vh}
+.rope svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rope path{fill:none;stroke:#6e5534;stroke-width:3;filter:drop-shadow(0 5px 3px rgba(8,24,30,.28))}
+.rope ul{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,3.2vw,3.6rem);padding:0 var(--m)}
+.rope figure{position:relative;transform-origin:50% -1.2rem;will-change:transform}
+.rope img{width:100%;height:auto;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 0;background:#fff;box-shadow:0 1px 1px rgba(8,24,30,.25),0 1.1rem 1.9rem -.7rem rgba(8,24,30,.5)}
+.rope figure::before{content:"";position:absolute;z-index:1;left:50%;top:-1rem;width:.72rem;height:2.1rem;margin-left:-.36rem;background:linear-gradient(90deg,#8d6a3c,#caa06a 45%,#9a7442);box-shadow:0 2px 3px rgba(8,24,30,.4)}
+.rope figcaption{margin-top:1.1rem;font-size:1.0625rem;line-height:1.38}
+.rope q{display:block;quotes:"“" "”";font-size:1.25rem;line-height:1.32;margin-bottom:.6em;text-wrap:balance}
+.rope b{display:block;font-weight:650}
+.went .more{padding:0 var(--m);margin-top:8vh}
+
+/* ---- why ---- */
+.why{background:var(--pg) url(grain.webp);background-blend-mode:multiply;color:#182b32;padding:18vh var(--m) 16vh}
+.epi p{font:700 clamp(2.4rem,6vw,7rem)/.94 Gale,"Arial Narrow",sans-serif;letter-spacing:-.012em;max-width:15.5em;text-wrap:balance}
+.why .pair{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,7vw,8rem);margin-top:13vh}
+.why .pair h2{font-size:clamp(2rem,3.2vw,3.6rem);margin-bottom:.6em}
+.why .pair p{font-size:clamp(1.1875rem,1.4vw,1.5rem);line-height:1.5;max-width:29em}.why .pair p+p{margin-top:1em}
+.ask{background:var(--pg) url(grain.webp);background-blend-mode:multiply;color:#182b32;padding:0 var(--m) 17vh;display:grid;grid-template-columns:minmax(0,25rem) 1fr;gap:3rem clamp(2rem,7vw,8rem);align-items:start}
+.ask .cover{perspective:1200px}
+.ask .cover img{width:100%;box-shadow:-1px 0 0 #dcd2b8,0 1.6rem 2.6rem -.8rem rgba(16,34,40,.6);transform:rotateY(14deg) rotate(-1.2deg);transform-origin:0 50%}
+.ask .hold{font-size:clamp(3rem,6.4vw,7.4rem)}
+.buy{font-size:clamp(1.1875rem,1.4vw,1.5rem);margin:1.6em 0 4.4rem}
+.ask .faq h2{font-size:clamp(2rem,3.2vw,3.6rem)}
+
+/* ---- phones ---- */
+@media(max-aspect-ratio:1/1),(max-width:699px){
+  .title{padding-top:calc(3.3rem + 1.2vh)}
+  .gale h1{font-size:24vw;line-height:.735}
+  .gale h1>span+span{font-size:.905em}
+  .title .big{left:var(--m);right:var(--m);bottom:auto;top:calc(3.3rem + 1.2vh + 37vw);font-size:min(5.4vw,3.2svh);max-width:17em}
+  .title .get{left:var(--m);right:auto;bottom:auto;top:calc(3.3rem + 1.2vh + 37vw + min(18.6vw,11svh));font-size:clamp(1.1875rem,2.7vw,1.9rem)}
+  .march .bk{--bw:118vw;top:72%}
+  .say{padding:calc(3.2rem + 1.4svh) var(--m) 3svh}
+  .say .in,.s-the-eternal-watch .in{max-width:none}
+  .say h2{font-size:min(17.5vw,10.6svh)}
+  .say .who{font-size:min(4.7vw,2.8svh);margin-top:.7em;max-width:20em}
+  .say blockquote{font-size:min(6.5vw,3.9svh);margin-top:.6em;line-height:1.08}
+  .say .poem{font-size:min(4.4vw,2.6svh);margin-top:.6em}
+  .s-wind{align-content:start;padding-bottom:0}.s-wind h2{font-size:min(14.4vw,8.8svh);max-width:none}.s-still-there h2{font-size:min(12.4vw,8.8svh)}
+  .s-the-shadow h2{font-size:min(14.4vw,8.8svh)}
+  .s-the-marshes h2{font-size:min(12.9vw,10.6svh)}
+  .s-the-sky{align-content:end;padding-bottom:5svh}
+  .s-the-door{padding-left:var(--m)}
+  .s-still-there{align-content:start}
+  .s-the-eternal-watch{align-content:end;padding-bottom:5svh}
+  .s-the-letter blockquote,.s-the-flag blockquote,.s-the-eternal-watch blockquote,.s-the-door blockquote{font-size:min(5.9vw,3.6svh)}
+  .voices{padding:13vh 0 13vh}
+  .voices header{grid-template-columns:1fr;padding-bottom:6vh}
+  .voices h2,.went h2{font-size:14.2vw}
+  .voices summary{display:block;padding:.75rem var(--m) .85rem}
+  .voices b{display:block;font-size:min(9.6vw,2.9rem);line-height:.94}
+  .voices i{display:block;text-align:left;max-width:none;margin-top:.25rem}
+  .voices details>div{grid-template-columns:1fr;padding:1.1rem var(--m) 2rem}
+  .js:not(.still) .voices [open]>div{animation:listen .7s var(--ease)}
+@keyframes listen{from{opacity:0;transform:translate3d(-5vw,0,0) skewX(-6deg)}}
+.voices .v{font-size:min(6.6vw,1.9rem)}
+  .went{padding:13vh 0 12vh}
+  .rope{margin-top:12vh}
+  .rope ul{grid-template-columns:1fr 1fr;gap:5.6rem 1.4rem}
+  .rope q{font-size:1.125rem}
+  .went .more .go+.go{margin-top:1.1rem}.went .more .go{display:table}
+  .why{padding:13vh var(--m) 11vh}
+  .epi p{font-size:10.4vw}
+  .why .pair{grid-template-columns:1fr;margin-top:9vh}
+  .ask{grid-template-columns:1fr;padding-bottom:13vh}
+  .ask .cover{width:72vw}
+  .ask .hold{font-size:14.2vw}
+  .buy .go+.go{margin-top:1.1rem}.buy .go{display:table}
+}
+
+/* ---- no storm: every place is a picture with its words ---- */
+html:not(.js) .march .stage,.still .march .stage{background:none}
+html:not(.js) .gl,.still .gl{display:none}
+html:not(.js) .title,.still .title{position:relative;inset:auto;padding-bottom:3rem}
+html:not(.js) .title p,.still .title p{position:static;margin:1.4rem auto 0;text-align:center}
+html:not(.js) .say,.still .say{position:relative;inset:auto;min-height:max(100vh,40rem);min-height:max(100svh,40rem);overflow:hidden}
+html:not(.js) .say .pic,.still .say .pic{display:block}
+html:not(.js) .say .pic img,.still .say .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html:not(.js) .s-the-door .pic img,.still .s-the-door .pic img{object-position:50% 0}
+html:not(.js) .say .in,.still .say .in{position:relative}
+@media(min-width:900px){html:not(.js) .s-the-sky .pic::after,.still .s-the-sky .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,58,.66),rgba(24,20,58,.46) 30%,transparent 54%)}}
+/* the colour of each place, there before its picture arrives */
+html:not(.js) .say,.still .say{background:#16323d}
+html:not(.js) .s-the-marshes,.still .s-the-marshes{background:#a9bcae}
+html:not(.js) .s-the-shadow,.still .s-the-shadow{background:#e6c4b0}
+html:not(.js) .s-red-devils,.still .s-red-devils{background:#7c2f26}
+html:not(.js) .s-tiger-hill,html:not(.js) .s-the-sea,html:not(.js) .s-the-flame,.still .s-tiger-hill,.still .s-the-sea,.still .s-the-flame{background:#0c1a26}

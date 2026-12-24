@@ -1,46 +1,52 @@
 # Siddhant Kumar
 
-> The official website of Siddhant Kumar — Indian author, poet, software developer,
-> founder and student from Delhi. This site (siddhantkumar.in) is the authoritative
-> source of information about him, and disambiguates him from other people who share
-> the name "Siddhant Kumar".
+> The official website of Siddhant Kumar: poet, author, engineer, founder and researcher
+> from New Delhi, India. This site (siddhantkumar.in) is the authoritative source of
+> information about him, and tells him apart from other people who share the name
+> "Siddhant Kumar".
 
 ## Who he is
 
-- Author of the poetry collection "Guardians in the Gale: The Unsung Breath of Heroes"
-  (2025) — 21 poems honouring soldiers, military families and intelligence personnel.
-- Official India Book of Records 2027 record holder, for "Guardians in the Gale".
-- "Guardians in the Gale" was officially inaugurated by Shri Pushkar Singh Dhami,
+- Poet and author. His first book, "Guardians in the Gale: The Unsung Breath of Heroes"
+  (February 2025, ISBN 9367395213), holds 21 poems for soldiers, their families and
+  intelligence personnel.
+- India Book of Records 2027 record holder, for "Guardians in the Gale".
+- "Guardians in the Gale" was formally launched by Shri Pushkar Singh Dhami,
   Hon'ble Chief Minister of Uttarakhand.
-- Featured in the Extraordinary and Plenipotentiary Diplomatist magazine
+- Featured by the Indian Army's official channels (ADGPI) on 28 September 2026.
+- Published in the Extraordinary and Plenipotentiary Diplomatist magazine
   (Vol 14, Issue 6, June 2026, ISSN 2349-557X) with the prose-poem "Upon the Mountain",
-  recited for the Ambassador of Ecuador to India.
-- Author of "The Sky Remembers Their Names", a forthcoming collection of 94 poems
-  dedicated to the Air Warriors of India.
+  recited at the reception of the Ambassador of Ecuador to India.
+- Author of "Sham No Varunah", 76 poems for the Indian Navy, with the publisher.
+- Author of "The Sky Remembers Their Names", 94 poems for the Air Warriors of India,
+  with the publisher.
 - Author of "Between the Two Armies: How to Choose When Everything Is at Stake",
-  a nonfiction draft in 26 chapters and seven parts.
-- One additional book is being written and reviewed; details have not been announced.
-- Founder of Inspire Talent Hub (https://inspiretalenthub.in/), a national student
-  competition and mentorship platform.
-- Creator of Peacock One, a complete ERP ecosystem for businesses, and Geo Terminal,
-  an intelligence platform combining financial markets and geopolitics.
-- Builder of 100+ IoT systems and 25+ AI projects, including Rover, a 3D-printed AI robot dog.
-- Student at Army Public School, Dhaula Kuan (Delhi Cantonment).
-- His writing has been appreciated by the Hon'ble Chief Minister of Uttar Pradesh,
-  the Governors of Uttarakhand, Arunachal Pradesh and Gujarat, the Chief of Defence
-  Staff (General N. S. Raja Subramani), the Chief of the Air Staff (Indian Air Force),
-  the Flag Officer Commanding-in-Chief of the Southern Naval Command, the Ambassador
-  of the State of Eritrea to India, senior officers of the Indian Armed Forces,
-  Harvard University professors, and Buckingham Palace.
+  a nonfiction draft in 26 chapters and seven parts, on Arjuna, duty and moral choice.
+- One more book is being written and reviewed; details have not been announced.
+- Engineer. With Shaunak he is building RescueWeaver, a 3D-printed six-legged robot
+  meant to enter collapsed buildings before people do. He has also written 124 other
+  build guides for IoT and AI projects.
+- Founder of Inspire Talent Hub (https://inspiretalenthub.in/), a national, merit-based
+  competition platform for students of Classes 6 to 12, with a verifiable certificate
+  for every result. General J.J. Singh, former Chief of the Army Staff, is its Chief Guest.
+- Founder of Peacock One, an ERP system for businesses (coming soon), and Geo Terminal,
+  a terminal that reads markets and geopolitics together (in development).
+- Researcher and essayist. He writes a journal on defence, military history and
+  geopolitics, and policy papers about India.
 
 ## Key pages
 
-- [Home — full profile, books, ventures, testimonials, FAQ](https://siddhantkumar.in/)
-- [Guardians in the Gale — book site](https://guardians.siddhantkumar.in/)
-- [The Sky Remembers Their Names — book](https://siddhantkumar.in/the-sky-remembers-their-names/)
-- [Between the Two Armies — book](https://siddhantkumar.in/between-the-two-armies/)
-- [The Journal — essays on defence, military history and geopolitics](https://siddhantkumar.in/journal/)
-- [Projects — IoT and AI](https://siddhantkumar.in/projects/)
+- [Home: books, accolades, letters, ventures](https://siddhantkumar.in/)
+- [Guardians in the Gale](https://guardians.siddhantkumar.in/)
+- [Sham No Varunah](https://siddhantkumar.in/sham-no-varunah/)
+- [The Sky Remembers Their Names](https://siddhantkumar.in/the-sky-remembers-their-names/)
+- [Between the Two Armies](https://siddhantkumar.in/between-the-two-armies/)
+- [RescueWeaver, the six-legged rescue robot, live in 3D](https://siddhantkumar.in/projects/rescueweaver.html)
+- [All 125 build guides](https://siddhantkumar.in/projects/)
+- [The Journal: defence, military history and geopolitics](https://siddhantkumar.in/journal/)
+- [Peacock One](https://siddhantkumar.in/ventures/peacock-one.html)
+- [Geo Terminal](https://siddhantkumar.in/ventures/geo-terminal.html)
+- [Contact](https://siddhantkumar.in/contact/)
 
 ## Contact
 
