@@ -44,6 +44,8 @@ html:not(.will) .case{min-height:0;padding-block:4rem}html:not(.will) .case>div{
 .sand{background:#d8cebb;color:#1d1811}
 .sky{background:#a5c9e6;color:#0c2136}
 html:not(.will) .slab{min-height:0}
+/* the sheet has a soft lower edge, so it never slices the robot standing behind it */
+.live .slab{position:relative}.live .slab::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:min(9rem,22svh);background:inherit;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
 
 /* ---- the drawing ---- */
 .act-print{color:#f4f7ff;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -56,7 +58,7 @@ html:not(.will) .part{min-height:0;display:block;padding-block:2.2rem}html:not(.
 .tags{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;display:none}
 .live .tags{display:block}
 .tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s;font-size:1.0625rem;line-height:1}
-.tag b{position:absolute;font-weight:650;white-space:nowrap;transform:translateY(-52%)}
+.tag b{position:absolute;font-weight:650;white-space:nowrap;transform:translateY(-52%);background:rgba(28,63,140,.84);box-shadow:0 0 0 .24em rgba(28,63,140,.84)}
 .tag svg{position:absolute;overflow:visible;max-width:none}.tag path{fill:none;stroke:currentColor;stroke-width:1.6}.tag circle{fill:currentColor}
 .tag.on{opacity:1}
 
@@ -65,8 +67,8 @@ html:not(.will) .part{min-height:0;display:block;padding-block:2.2rem}html:not(.
 html:not(.live) .act-stand{background:#f5b81f}html:not(.will) .act-stand{min-height:0;display:block;padding-block:3rem}
 .stand-copy{width:min(36rem,42vw)}
 .stances{display:flex;flex-direction:column;align-items:flex-start}
-.stances button{font:850 clamp(2.4rem,min(5.4vw,9.4vh),6rem)/.86 var(--st);text-transform:uppercase;color:rgba(27,20,7,.34);transition:color .25s,transform .5s var(--ease)}
-.stances button:hover{color:rgba(27,20,7,.7)}
+.stances button{font:850 clamp(2.4rem,min(5.4vw,9.4vh),6rem)/.86 var(--st);text-transform:uppercase;color:rgba(27,20,7,.6);transition:color .25s,transform .5s var(--ease)}
+.stances button:hover{color:rgba(27,20,7,.84)}
 .stances [aria-pressed=true]{color:#1b1407;transform:translateX(.12em)}
 .stance-num{font-weight:650;margin-bottom:.8rem;font-variant-numeric:tabular-nums lining-nums}
 .stance-say{margin-top:1rem;font-size:clamp(1.25rem,1.6vw,1.8rem);line-height:1.34;max-width:19em;min-height:2.8em}
@@ -149,14 +151,17 @@ html:not(.live) .act-fly{background:#a5c9e6}
   .case{min-height:150svh}
   .case>div{width:auto;margin:0}
   .will .case>div{transform:translateY(27svh)}
-  .will .case>div::before{content:"";position:absolute;z-index:-1;inset:-5rem calc(var(--m)*-1) -40svh;background:linear-gradient(transparent,rgba(10,9,8,.88) 5rem,rgba(10,9,8,.96))}
+  .will .case>div::before{content:"";position:absolute;z-index:-1;inset:-5rem calc(var(--m)*-1) -46svh;background:linear-gradient(transparent,rgba(10,9,8,.88) 5rem,rgba(10,9,8,.96) calc(100% - 26svh),transparent)}
   .case p{font-size:clamp(1.125rem,min(4.9vw,2.9svh),1.7rem);line-height:1.34}
   .so h2{font-size:min(10.6vw,6.2svh);margin-bottom:.35em}.will .so>div{transform:translateY(21svh)}
-  .will .act-print .part>div{position:relative}.will .act-print .part>div::before{content:"";position:absolute;z-index:-1;inset:-3.5rem calc(var(--m)*-1) -40svh;background:linear-gradient(transparent,rgba(28,63,140,.86) 4.5rem,#1c3f8c 9rem)}
+  .will .act-print .part>div,.will .act-fly .part>div,.live .stand-copy{position:relative}
+  .will .act-print .part>div::before,.will .act-fly .part>div::before,.live .stand-copy::before{content:"";position:absolute;z-index:-1;inset:-3.5rem calc(var(--m)*-1) -46svh;background:linear-gradient(transparent,rgba(28,63,140,.86) 4.5rem,#1c3f8c 9rem,#1c3f8c calc(100% - 26svh),transparent)}
+  .will .act-fly .part>div::before{background:linear-gradient(transparent,rgba(165,201,230,.88) 4.5rem,#a5c9e6 9rem,#a5c9e6 calc(100% - 26svh),transparent)}
+  .live .stand-copy::before{inset:-3.5rem calc(var(--m)*-1) -3.4svh;background:linear-gradient(transparent,rgba(245,184,31,.9) 3.5rem,#f5b81f 5rem)}
   .slab h2{font-size:min(25.5vw,15svh);line-height:.86}
   .slab p{font-size:clamp(1.1875rem,5vw,1.7rem)}
   .part{min-height:118svh}
-  .part>div{width:auto}
+  .part>div{width:100%}
   .will .part>div{transform:translateY(29svh)}
   .part h3{font-size:min(14vw,8.6svh);margin-bottom:.22em}
   .part p{font-size:clamp(1.0625rem,min(4.6vw,2.7svh),1.6rem);line-height:1.34}

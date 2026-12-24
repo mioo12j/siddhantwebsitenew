@@ -1,7 +1,7 @@
 /* The Sky Remembers Their Names: one day in the sky, from first light to 94 stars. */
-body.sky{background:#2c7cc0;color:#fff;font-size:1.1875rem}
+body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .sky h1,.sky h2,.sky h3{font-family:Sky,"Jost",Futura,"Century Gothic",sans-serif;font-weight:800}
-.sky .stage{background:#2c7cc0}
+.sky .stage{background:#246eac}
 .air,.ink{position:absolute;left:0;top:0;width:100%;height:100%}
 .sky .stage>:not(.air){z-index:1}
 
@@ -26,7 +26,8 @@ body.sky{background:#2c7cc0;color:#fff;font-size:1.1875rem}
 .ground h2{position:absolute;left:var(--m);top:clamp(4.6rem,11vh,7rem);font-size:clamp(2.6rem,6.3vw,7rem);line-height:.88;letter-spacing:-.035em;max-width:8em}
 .ground>p{position:absolute;right:var(--m);top:clamp(4.8rem,11.5vh,7.2rem);width:min(25rem,30vw);font-size:clamp(1.125rem,1.35vw,1.45rem);line-height:1.42}
 .js:not(.still) .ground h2,.js:not(.still) .ground>p{opacity:0;will-change:opacity,transform}
-.js:not(.still) .ground>p{color:#071b3a;font-weight:560}
+@media(min-width:900px){.js:not(.still) .ground>p{color:#071b3a;font-weight:560}}
+.bar>*,.bar nav a{transition:color .4s,background-size .4s}.bar.lit:not(.strip) :is(.bar-name,nav a,button){color:var(--c,inherit)}
 .js:not(.still) .tar{position:absolute;left:50%;top:0;width:0;height:0}
 .js:not(.still) .tar li{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;text-align:center;font:800 100px/.86 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#f6f1e2;visibility:hidden;will-change:transform;backface-visibility:hidden}
 
@@ -45,7 +46,7 @@ body.sky{background:#2c7cc0;color:#fff;font-size:1.1875rem}
 .marble p,.crew p{font:800 clamp(2.2rem,6vw,6.6rem)/.94 Sky,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:13.5em}
 
 /* ---- the board ---- */
-.century{background:#2c7cc0}
+.century{background:#246eac}
 .century h2{position:absolute;left:var(--m);top:clamp(4.4rem,10.5vh,6.6rem);font-size:clamp(1.9rem,3.1vw,3.4rem);letter-spacing:-.03em;line-height:1}
 .tp{position:absolute;left:0;top:0;width:min(46vw,80vh);max-width:none;will-change:transform;transform:translateX(-120vw)}
 .board{position:absolute;left:50%;top:var(--by,24vh);width:var(--bw,80vw);transform:translateX(-50%);will-change:transform;background:linear-gradient(#1d2126,#0f1215);box-shadow:0 .1rem 0 #3a4048 inset,0 2.2rem 3.4rem -.6rem rgba(6,20,50,.5)}
@@ -110,6 +111,7 @@ body.sky{background:#2c7cc0;color:#fff;font-size:1.1875rem}
   .sky .bk{--bw:134vw;left:50%;top:54%}
   .first h2{top:44%;font-size:41vw}
   .first p{right:var(--m);bottom:calc(1.5rem + env(safe-area-inset-bottom));max-width:none;font-size:1.25rem}
+  .js:not(.still) .first p{color:#081f42}
   .bi{width:46vw}
   .ground h2{top:calc(3.7rem + 1svh);right:var(--m);font-size:min(12.6vw,8.4svh);max-width:none}
   .ground>p{left:var(--m);right:var(--m);width:auto;top:calc(3.7rem + 1svh + min(12.6vw,8.4svh)*1.92);font-size:1.0625rem;line-height:1.38}
@@ -143,7 +145,7 @@ html:not(.js) :is(.title,.first,.ground,.names,.dates,.marble,.crew,.century h2)
 html:not(.js) .fly .title,.still .fly .title{padding-top:6.2rem}
 html:not(.js) .stage>.still-bk,.still .stage>.still-bk{display:block;width:min(100%,62rem);height:auto;margin:0 auto}
 /* the rings of the sky, standing still */
-html:not(.js) .fly>.stage,.still .fly>.stage{--r:min(6.4rem,13vw);background:radial-gradient(circle at 50% min(44rem,20rem + 34vw),#fff6dd 0 calc(var(--r)*.9),#ffe3ad calc(var(--r)*.9 + 1px) calc(var(--r)*1.7),#ffcb99 calc(var(--r)*1.7 + 1px) calc(var(--r)*2.5),#ecdcc6 calc(var(--r)*2.5 + 1px) calc(var(--r)*3.3),#b5d3e5 calc(var(--r)*3.3 + 1px) calc(var(--r)*4.2),#5296d0 calc(var(--r)*4.2 + 1px) calc(var(--r)*5.4),#3b87c8 calc(var(--r)*5.4 + 1px) calc(var(--r)*7),#2c7cc0 calc(var(--r)*7 + 1px))}
+html:not(.js) .fly>.stage,.still .fly>.stage{--r:min(6.4rem,13vw);background:radial-gradient(circle at 50% min(44rem,20rem + 34vw),#fff6dd 0 calc(var(--r)*.9),#ffe3ad calc(var(--r)*.9 + 1px) calc(var(--r)*1.7),#ffcb99 calc(var(--r)*1.7 + 1px) calc(var(--r)*2.5),#ecdcc6 calc(var(--r)*2.5 + 1px) calc(var(--r)*3.3),#b5d3e5 calc(var(--r)*3.3 + 1px) calc(var(--r)*4.2),#4489c6 calc(var(--r)*4.2 + 1px) calc(var(--r)*5.4),#3079b8 calc(var(--r)*5.4 + 1px) calc(var(--r)*7),#246eac calc(var(--r)*7 + 1px))}
 html:not(.js) .ground>p,.still .ground>p{margin-bottom:1.6rem}
 html:not(.js) :is(.title .big,.first p,.ground>p),.still :is(.title .big,.first p,.ground>p){max-width:34em;margin-top:1rem}
 html:not(.js) .first h2,.still .first h2{font-size:min(40vw,18rem)}

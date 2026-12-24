@@ -4,6 +4,11 @@
 .march{position:relative;background:#1b3944}
 .march .stage{background:linear-gradient(#15303a,#2d5863 60%,#3c6b75)}
 .gl{position:absolute;inset:0;width:100%;height:100%}
+/* a little weather behind the menu, so pages and climbers can pass it without hiding it */
+@property --sc{syntax:'<color>';inherits:true;initial-value:rgba(7,22,30,.66)}
+.march .stage{transition:--sc .6s}
+.shade{position:absolute;inset:0 0 auto;height:7.2rem;background:linear-gradient(var(--sc),transparent);pointer-events:none}
+html:not(.js) .shade,.still .shade{display:none}
 .march .bk{--bw:min(100vw,112vh);top:auto;bottom:-9vh;transform:translate(-50%,-50%);top:69%;bottom:auto}
 
 /* the title is as wide as the window */
@@ -26,7 +31,7 @@
 .say blockquote span{display:block}
 .say .poem{font-size:clamp(1.0625rem,1.15vw,1.25rem);font-weight:600;margin-top:.9em}
 .w{display:inline-block;white-space:nowrap}.w i{display:inline-block;font-style:normal}
-.s-wind{align-content:center}.s-wind h2{max-width:6.6em;font-size:clamp(3.4rem,7.6vw,9rem)}.s-still-there h2{font-size:clamp(3.2rem,6.3vw,8rem)}.s-still-there .in{max-width:none}
+.s-wind{align-content:center;padding-bottom:20vh}.s-wind h2{max-width:6.6em;font-size:clamp(3.4rem,7.6vw,9rem)}.s-still-there h2{font-size:clamp(3.2rem,6.3vw,8rem)}.s-still-there .in{max-width:none}
 .s-the-marshes{color:#0d2621}.s-the-marshes .in{max-width:none}.s-the-marshes h2{text-shadow:none}.s-the-marshes .y{color:#8c3a22}
 .s-the-shadow{color:#241d2c}.s-the-shadow h2{text-shadow:none;font-size:clamp(3.2rem,7.4vw,8.6rem);max-width:5.4em}
 .s-the-door{padding-left:max(var(--m),62vw)}.s-the-door .in{max-width:none}
@@ -99,7 +104,7 @@
   .say .who{font-size:min(4.7vw,2.8svh);margin-top:.7em;max-width:20em}
   .say blockquote{font-size:min(6.5vw,3.9svh);margin-top:.6em;line-height:1.08}
   .say .poem{font-size:min(4.4vw,2.6svh);margin-top:.6em}
-  .s-wind{align-content:start}.s-wind h2{font-size:min(14.4vw,8.8svh);max-width:none}.s-still-there h2{font-size:min(12.4vw,8.8svh)}
+  .s-wind{align-content:start;padding-bottom:0}.s-wind h2{font-size:min(14.4vw,8.8svh);max-width:none}.s-still-there h2{font-size:min(12.4vw,8.8svh)}
   .s-the-shadow h2{font-size:min(14.4vw,8.8svh)}
   .s-the-marshes h2{font-size:min(12.9vw,10.6svh)}
   .s-the-sky{align-content:end;padding-bottom:5svh}

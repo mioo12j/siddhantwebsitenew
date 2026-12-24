@@ -31,7 +31,7 @@ body.sea{background:#f0e2c3;color:#14263a;font-size:1.1875rem}
 .dhow{width:min(33vw,58vh)}.buoy{width:min(17vw,31vh)}.carrier{width:min(62vw,108vh)}.plan{width:calc(min(62vw,108vh)*1.0857)}.destroyer{width:min(56vw,100vh)}
 .drop{position:absolute;z-index:10;left:50%;top:0;width:min(17rem,38vw);transform:translate(-50%,-130vh);will-change:transform}
 .drop::before{content:"";position:absolute;left:50%;bottom:calc(100% - 1.2rem);width:var(--rw,30px);height:300vh;margin-left:calc(var(--rw,30px)*-.5);background:url(sea/rope.webp) 0 100%/100% auto repeat-y}
-.letgo{position:absolute;z-index:4;left:var(--m);top:15vh;font:400 clamp(3rem,8.2vw,9rem)/.86 Varunah,serif;letter-spacing:-.022em;opacity:0}
+.letgo{position:absolute;z-index:4;left:var(--m);top:15vh;max-width:4.5em;font:400 clamp(3rem,7.6vw,8.6rem)/.86 Varunah,serif;letter-spacing:-.022em;opacity:0}
 
 /* ---- the rope ---- */
 .descent{--x:50%;position:relative;z-index:1;color:#eaf3ee;background:linear-gradient(#0f5f6e,#0c4d60 9%,#093a50 24%,#06293e 40%,#030f1b 47%,#04182a 53%,#041c2f 68%,#031322 86%,#020a14);padding-top:18vh}
@@ -84,7 +84,7 @@ html:not(.js) .black-copy,.still .black-copy{position:static;padding:2rem var(--
 .ask{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);gap:4rem 7vw;align-items:start;margin-top:clamp(3.8rem,13vh,8rem)}
 .cover{perspective:1600px}
 .cover img{width:min(23rem,62vw);box-shadow:.5rem .4rem 0 -1px #f7efdc,.9rem .7rem 0 -1px #cdbb95,1.6rem 2rem 2.6rem rgba(70,45,10,.38);transform:rotateY(14deg) rotate(-1.4deg);transform-origin:0 50%}
-.sea .foot{--foot:#2f6f9f}
+.sea .foot{--foot:#1e567f}
 
 @media(max-width:899px){
   .bk{--bw:132vw;left:50%;top:52%}

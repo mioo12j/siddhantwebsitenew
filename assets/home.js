@@ -30,14 +30,14 @@ if(!S.reduce){
   if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; if(S.seen(stage))S.kick() },{passive:true});
   const set=(e,k,v)=>e.style.setProperty(k,v);
   S.follow((y,dt)=>{
-    const r=life.getBoundingClientRect(); bar.classList.toggle('on',r.top<-innerHeight*.35);
+    const r=life.getBoundingClientRect(); bar.classList.toggle('on',T>.5||r.bottom<0);
     if(r.bottom<-50){ bar.classList.remove('gone'); return false }
     const want=clock(S.clamp(-r.top/(r.height-innerHeight))); T=S.near(T,want,dt,.16); px=S.near(px,mx,dt,.06); py=S.near(py,my,dt,.06);
     fr.go(frameAt(T));
     const [x,yy,s]=S.keys(keys,T); set(stage,'--x',(x-px*.9).toFixed(3)); set(stage,'--y',(yy-py*.9).toFixed(3)); set(stage,'--s',s.toFixed(4));
     set(stage,'--sh',S.keys([[0,.42],[.9,1],[END,1]],T)[0].toFixed(3)); set(stage,'--so',S.keys([[0,.75],[2.6,.75],[3,.34],[3.9,.34],[4.4,.5],[END,.5]],T)[0].toFixed(3));
     const c=S.tint(TINT,T); if(c!==colour){ colour=c; set(life,'--now',c) }
-    if(r.bottom>40){ S.bar(T>2.72&&T<6.55?'ink':'paper'); bar.classList.toggle('gone',!tall.matches&&T>8.27) } else bar.classList.remove('gone');
+    if(r.bottom>40){ S.bar(T>2.72&&T<6.55?'ink':'paper'); bar.classList.toggle('gone',T>.09&&T<.6||!tall.matches&&T>8.27) } else bar.classList.remove('gone');
     hero.style.transform=(tall.matches?'':'translateX(-50%) ')+`translate3d(${(px*1.6).toFixed(2)}vw,${(-S.ss(.08,.62,T)*34).toFixed(2)}vh,0)`; hero.style.opacity=1-S.ss(.34,.62,T);
     for(const [e,[a,b,m,n]] of words){ const up=S.ss(a,b,T),dn=S.ss(m,n,T),o=S.clamp(up*4)*(1-S.clamp(dn*1.4)); e.style.opacity=o.toFixed(3); if(o>0){ const over=Math.sin(up*Math.PI)*8*(up>.6?1:0); e.style.transform=`perspective(1400px) translate3d(${(px*1.1).toFixed(2)}vw,${((1-up)*9-dn*7).toFixed(2)}vh,0) rotateX(${((up-1)*82+over-dn*-64).toFixed(2)}deg)` } }
     for(const [e,a,b] of copies)e.classList.toggle('on',T>a&&T<b);
@@ -58,9 +58,9 @@ if(!S.reduce){ let p=0; const n=leaves.length-1;
   S.follow((y,dt)=>{ if(!S.seen(acc,innerHeight*.6)){ return false }
     const want=S.pass(acc)*n; p=S.near(p,want,dt,.18);
     leaves.forEach((l,i)=>{ const f=S.clamp((p-i-.38)/.62), e=f*f*(3-2*f), on=S.clamp((p-i+.62)/.62);        // f: this page lifting. on: this page being uncovered
-      l.style.transform=f>0?`rotateX(${(e*112).toFixed(2)}deg)`:''; l.style.visibility=(f>=1||p<i-1)?'hidden':''; l.style.setProperty('--dim',(i===0?0:(1-on)*.55+e*.22).toFixed(3));
+      l.style.transform=f>0?`rotateX(${(e*112).toFixed(2)}deg)`:''; l.style.visibility=(f>=1||p<i-1)?'hidden':''; l.style.setProperty('--dim',(i===0?0:(1-on)*.55+e*.22).toFixed(3)); l.style.setProperty('--fd',(1-S.ss(.04,.25,e)).toFixed(3));
       const s=i===0?1:S.ss(.30,1,on); l.style.setProperty('--up',((s-1)*88).toFixed(1)+'deg') });
-    const top=Math.min(n,Math.floor(p+.45)); if(acc.getBoundingClientRect().top<=34&&acc.getBoundingClientRect().bottom>34)S.bar(leaves[top].dataset.ink);
+    const top=Math.min(n,Math.floor(p+.19)); if(acc.getBoundingClientRect().top<=34&&acc.getBoundingClientRect().bottom>34)S.bar(leaves[top].dataset.ink);
     pad.style.setProperty('--under',p>n-.7?'#efe7d8':'#111'); return Math.abs(p-want)>.0005 });
 }
 

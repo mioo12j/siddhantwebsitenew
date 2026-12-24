@@ -9,7 +9,7 @@
 .next b{font-weight:inherit;transition:transform .7s var(--ease);transform-origin:0 60%;text-wrap:balance}
 .next i{font-style:normal;font-size:clamp(1.125rem,1.5vw,1.6rem)}
 @media(hover:hover){.next:hover b{transform:translateX(.18em)}}.next:focus-visible b{transform:translateX(.18em)}
-.sky-next{--nb:#4a97d3}.sky-next b{font:800 clamp(2.5rem,7.6vw,8.6rem)/.92 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.03em;max-width:9.4em}
+.sky-next{--nb:#2f79b6}.sky-next b{font:800 clamp(2.5rem,7.6vw,8.6rem)/.92 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.03em;max-width:9.4em}
 .arm-next{--nb:#f3f1ec;--nc:#14161a}.arm-next b{font:500 clamp(2.9rem,8.4vw,9.4rem)/.9 Armies,serif;letter-spacing:-.03em;max-width:8em}
 .sea-next{--nb:#0f5f6e}.sea-next b{font:400 clamp(3.2rem,10vw,11rem)/.88 Varunah,serif;letter-spacing:-.02em}
 .gale-next{--nb:#2f4f5a;--nc:#f1ecdf}.gale-next b{font:800 clamp(3.4rem,11.4vw,12.6rem)/.82 Gale,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#7fd3ee;max-width:7em}

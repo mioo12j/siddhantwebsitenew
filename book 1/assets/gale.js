@@ -23,7 +23,7 @@ const SEQ={door:seq('door',20,SMALL?600:1440,900),fold:seq('fold',34,SMALL?760:1
 
 function grass(G,l,up,front,o={}){ const w=C.wind,T=C.T,k=T?.8:1,y=lerp(-.42,0,up); const B=(i,y0,h,p)=>G.strip('bank'+i,w*p+i*.37,y+y0*k,h*k,{base:.965,w:T?h*k*8:Math.max(2.1,h*8),tint:o.tint,haze:o.haze,fog:o.fog,p:.2+p*.2,shadow:[0,.012,4.6,.42]});
   if(!front){ B(0,.17,.28,.16); B(1,.10,.25,.26); B(2,.03,.24,.40) } else { B(3,-.05,.25,.75); B(4,-.10,.22,1.15); B(5,-.13,.19,1.7) } }
-function pages(G,n,o={}){ for(let i=0;i<n;i++){ const near=rnd(i+9),a=G.a+.9,x=frac(rnd(i)+C.wind*(.16+.34*near))*a-a/2,y=.12+.86*rnd(i+31)+.07*Math.sin(G.t*.9+i*2)+(o.y||0),h=lerp(.09,C.T?.20:.30,near*near)*(o.k||1),s=C.wind*(1.2+rnd(i+5)*1.4)+i*1.7; if((near>.55)!==!!o.front)continue; G.leaf('#'+(i%4),x,y,h,Math.sin(s*1.1)*1.0,s*.9,Math.sin(s*.7+i)*.9,1.1+.5*Math.sin(s),s*1.3,{p:0,a:o.a??1,tint:o.tint}) } }
+function pages(G,n,o={}){ for(let i=0;i<n;i++){ const near=rnd(i+9),a=G.a+.9,x=frac(rnd(i)+C.wind*(.16+.34*near))*a-a/2,y=(C.T?.05+.53*rnd(i+31):.12+.86*rnd(i+31))+.07*Math.sin(G.t*.9+i*2)+(o.y||0),h=lerp(.09,C.T?.20:.30,near*near)*(o.k||1),dim=C.T?ss(.56,.66,y):ss(.02,-.12,x)*(1-ss(.26,.36,Math.abs(y-.5))),s=C.wind*(1.2+rnd(i+5)*1.4)+i*1.7; if((near>.55)!==!!o.front)continue; G.leaf('#'+(i%4),x,y,h,Math.sin(s*1.1)*1.0,s*.9,Math.sin(s*.7+i)*.9,1.1+.5*Math.sin(s),s*1.3,{p:0,a:o.a??1,tint:dim>0?mix(o.tint||[1,1,1],[.34,.44,.47],dim):o.tint}) } } /* a sheet that passes behind the words goes into the shade, so the words stay readable */
 function rain(G,n,o={}){ const g=C.gust; G.bits(1,n,{move:[C.wind*.55,C.rain],dir:[-.30-g*.55,1],size:o.size||1.7,len:26+34*g,c:o.c||[.74,.88,.92],a:o.a??.5}) }
 
 const PLACES=[
@@ -55,7 +55,7 @@ const PLACES=[
   G.strip('reeds0',.3,-.05,T?.24:.27,{p:1.5,sway:[.018+.02*C.gust,t*1.5,9],tint:[.62,.76,.66],w:T?1.9:2.3}); G.strip('reeds1',-.4,-.11,T?.32:.38,{p:1.9,sway:[.028+.03*C.gust,t*1.3,7],tint:[.34,.47,.41],w:T?2.1:2.4}); rain(G,170,{c:[.24,.36,.33],a:.42}) }},
 
 {id:'climb',len:3.4,way:[.2,-1],tex:['cliff','ridge0','ridge1','cornice','drift1','climb0','climb1','climb2','top0','top1','top2','flag'],
- draw(G,l){ const T=C.T,t=G.t,top=T?1.845:1.775,cy=lerp(0,.52,span(-.6,1.25,l))+(top-.52)*ss(.95,2.3,l),d1=ss(1.6,2.5,l),X=T?0:G.a*.25,sky=mix(SKY.climb,SKY.first,d1); G.hy=.5; G.cam.y=cy; G.air=hex('#03070e');
+ draw(G,l){ const T=C.T,t=G.t,top=T?1.845:1.775,cy=lerp(T?.10:0,.52,span(-.6,1.25,l))+(top-.52)*ss(.95,2.3,l),d1=ss(1.6,2.5,l),X=T?0:G.a*.25,sky=mix(SKY.climb,SKY.first,d1); G.hy=.5; G.cam.y=cy; G.air=hex('#03070e');
   const F=(per,sd,x,y)=>{ const f=frac(t/per+sd); return {x,y,v:(f<.03?f/.03:Math.exp(-(f-.03)*9))*(1-d1)} },A=F(3.1,.1,T?-.2:-.35,1.02),B=F(4.7,.55,T?.24:.55,.95),f=A.v>B.v?A:B;
   G.sky({c:sky,e:[.98-cy*.05,.74-cy*.05,.54-cy*.04,.40-cy*.03],w:.03,drift:2,glow:d1>0?{x:T?.18:.52,y:.42,r:.5,c:[.55,.30,.12],a:d1}:{x:f.x,y:f.y,r:.55,c:[.42,.17,.05],a:f.v},sun:{x:T?.20:.56,y:lerp(.20,.47,ss(1.9,3.3,l)),r:T?.075:.10,c:hex('#fff0cf'),i:2,a:d1}});
   G.bits(2,220,{size:3.4,more:[.18,1.06],c:[.86,.93,1],a:.95*(1-d1)});
@@ -63,7 +63,7 @@ const PLACES=[
   G.light={c:[1.5*f.v,.72*f.v,.26*f.v],x:f.x,y:f.y,r:.9,p:0};
   for(let i=0;i<7;i++){ const e=frac(t*(.42+.1*rnd(i))+rnd(i+40)),on=frac(t*.09+rnd(i+70))<.5; if(!on||d1>.4)continue; const x0=(T?.36:.80)-rnd(i+3)*.35,y0=1.08,x1=(T?-.40:-.85)+rnd(i+13)*.5,y1=.25+rnd(i+23)*.45,x=lerp(x0,x1,e),y=lerp(y0,y1,e),dx=(x1-x0)*.07,dy=(y1-y0)*.07; G.line(x,y,x-dx,y-dy,.0035,[1,.62,.25],hump(0,1,e,.12),{p:0,solid:0,soft:.7}); G.glow(x,y,.03,[1,.5,.15],.5*hump(0,1,e,.12),0) }
   const nt=mix([.38,.50,.66],[.92,.90,.95],d1),far=[sky[6],sky[7],sky[8]]; if(!T)G.put('cliff',X-G.a*.74,-.60,2.50,{flip:true,crop:[0,.24,1,1],tint:mix([.26,.35,.48],[.80,.79,.88],d1),fog:far,haze:.12}); G.put('cliff',X,-.78,2.72,{crop:[0,.24,1,1],tint:nt,fog:far,haze:.06});
-  const men=[['climb0',X-(T?.10:.18),T?.08:.16,.42],['climb1',X+(T?.09:.15),T?.56:.68,.44],['climb2',X-(T?.05:.10),T?1.30:1.20,.42]],mt=mix([.70,.82,1],[1,1,1],d1);
+  const men=[['climb0',X-(T?.10:.18),T?.14:.16,.42],['climb1',X+(T?.09:.15),T?.50:.68,.44],['climb2',X-(T?.05:.10),T?1.30:1.20,.42]],mt=mix([.70,.82,1],[1,1,1],d1);
   men.forEach(([n,x,y,h],i)=>{ const go=(l*.5+i*.31)*2.2,hop=(Math.floor(go)+ss(.15,.7,frac(go)))*.030,Y=y+hop-.03,sw=.004*Math.sin(t*1.2+i); G.line(x+.02+sw,Y+h*.82,x+.05*(i-1),1.90,.0042,mix([.66,.52,.34],[.95,.75,.5],d1)); G.line(x+.02+sw,Y+h*.45,x+.03+sw*3,Y-.55,.0042,mix([.5,.4,.28],[.9,.7,.45],d1),.9); G.put(n,x,Y,h*(T?.86:1),{tint:mt,shadow:[.016,-.012,5,.5],r:.02*Math.sin(go*PI)}) });
   G.light={c:[0,0,0],x:0,y:0,r:1}; /* the top, and what lies on the snow there */
   const dn=ss(1.3,2.2,l),st=mix([.48,.60,.78],[1,.97,.95],d1),gy=2.075,bl=[.13,.17,.33]; G.strip('drift1',.2,1.84,.30,{tint:mix([.40,.52,.70],[.93,.88,.90],d1),w:2.6,shadow:[0,.014,5,.4]});
@@ -155,25 +155,26 @@ if(!G)d.documentElement.classList.add('still','flat');
 
 /* ---- words arrive on the wind and leave on it ---- */
 const letters=e=>{ const s=e.textContent; e.setAttribute('aria-label',s.replace(/\s+/g,' ').trim()); const L=[]; const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=d.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w)return; if(/^\s+$/.test(w)){ f.append(' '); return } const g=d.createElement('span'); g.className='w'; g.setAttribute('aria-hidden','true'); [...w].forEach(ch=>{ const i=d.createElement('i'); i.textContent=ch; g.append(i); L.push({e:i,a:rnd(L.length+s.length),b:rnd(L.length*3+7)}) }); f.append(g) }); c.replaceWith(f) } else if(c.nodeType===1&&c.tagName!=='BR')walk(c) }) }; walk(e); return L };
-const blow=(L,i,o,W)=>{ const n=L.length; L.forEach((q,k)=>{ const f=k/n,a=clamp(i*1.7-f*.45-q.a*.25),z=clamp(o*1.7-(1-f)*.45-q.a*.25),u=1-ss(0,1,a),v=z*z; q.e.style.opacity=(ss(0,.5,a)*(1-ss(.35,1,z))).toFixed(3); q.e.style.transform=u||v?`translate3d(${(-u*W*.22*(.6+q.a)+v*W*.75*(.6+q.a)).toFixed(1)}px,${((q.b-.5)*u*90-v*(60+260*q.b)).toFixed(1)}px,0) rotate(${(-u*50*(q.b-.2)+v*260*(q.b-.35)).toFixed(1)}deg)`:'' }) };
+const room=(L,st)=>L.forEach(q=>{ let y=0,e=q.e; while(e&&e!==st){ y+=e.offsetTop; e=e.offsetParent } q.up=Math.max(0,y-54) });
+const blow=(L,i,o,W)=>{ const n=L.length; L.forEach((q,k)=>{ const f=k/n,a=clamp(i*1.7-f*.45-q.a*.25),z=clamp(o*1.7-(1-f)*.45-q.a*.25),u=1-ss(0,1,a),v=z*z; q.e.style.opacity=(ss(0,.5,a)*(1-ss(.35,1,z))).toFixed(3); q.e.style.transform=u||v?`translate3d(${(-u*W*.22*(.6+q.a)+v*W*.75*(.6+q.a)).toFixed(1)}px,${((q.b-.5)*u*Math.min(90,q.up*2)-v*Math.min(60+260*q.b,q.up)).toFixed(1)}px,0) rotate(${(-u*50*(q.b-.2)+v*260*(q.b-.35)).toFixed(1)}deg)`:'' }) };
 
 if(G){ G.gen=1; if(d.fonts&&d.fonts.load)Promise.all(['800 54px Gale','400 24px Reading','italic 400 41px Varunah'].map(f=>d.fonts.load(f,'A'))).then(sheets,sheets); else sheets();
   const cv=$('.gl',march),stage=$('.stage',march),bk=$('.bk',march),book=S.book(bk,'gale',79),ttl=$('.title',march),tl=$$('h1>span',ttl).map(e=>letters(e)),sub=$$('p',ttl); $('h1',ttl).setAttribute('aria-label','Guardians in the Gale');
   const says=PLACES.flatMap(p=>p.say.map(e=>({p,e,h:$$('h2',e).map(letters).flat(),r:$$('.who,blockquote span,.poem,.note',e),a:+(e.dataset.from||0),b:+(e.dataset.to||p.len+.05),v:-1})));
-  const top=$('.bar',d); let X0=null,vs=0,Qd=1,slow=0,key='',goal=-1; const cap=SMALL?1.75:1.5;
+  const top=$('.bar',d); let sized='',day=null; let X0=null,vs=0,Qd=1,slow=0,key='',goal=-1; const cap=SMALL?1.75:1.5;
   C.hold=0; C.holdR=0; const LEN=end+.25;
   const near=x=>{ const s=new Set(['grain']); PLACES.forEach((p,i)=>{ if(x>p.a-1.9-(i?0:3)&&x<p.b+TURN+1.4){ p.tex.forEach(n=>{ s.add(n); G.tex(n) }); if(p.seq&&!p.on){ p.on=true; SEQ[p.seq].start() } } }); return s };
   const paint=(p,l)=>{ G.cam.x=G.cam.y=G.cam.z=0; G.sea=null; G.light={c:[0,0,0],x:0,y:0,r:1}; p.draw(G,l); G.grain() };
   const T9=()=>{ C.T=G.a<1.02; if(goal!==+C.T){ goal=+C.T; G.goals(STARS.map(p=>[...starAt(p),2.1,1])) } };
-  S.pin(march,LEN,(x,t,dt)=>{ if(G.dead)return; const w=cv.clientWidth,h=cv.clientHeight,Q=Math.min(devicePixelRatio||1,cap)*Qd; G.size(w,h,Q); T9(); const s=Math.min(dt,50)/1000;
+  S.pin(march,LEN,(x,t,dt)=>{ if(G.dead)return; const w=cv.clientWidth,h=cv.clientHeight,Q=Math.min(devicePixelRatio||1,cap)*Qd; G.size(w,h,Q); T9(); if(sized!==w+'x'+h+(d.fonts?d.fonts.status:'')){ sized=w+'x'+h+(d.fonts?d.fonts.status:''); tl.forEach(L=>room(L,stage)); says.forEach(y=>{ room(y.h,stage); y.v=-1 }) } const s=Math.min(dt,50)/1000;
     vs=S.lerp(vs,X0===null?0:Math.abs(x-X0)/Math.max(s,.004),Math.min(1,s*6)); X0=x; const W=x>LAST.a-TURN?1-ss(LAST.a-.25,LAST.a+.55,x):1,g=clamp(vs*.55); C.gust=S.lerp(C.gust,g,Math.min(1,s*5)); C.ts=W; const run=s*(1+C.gust*7); C.wind+=run*.26; C.rain+=run*1.25; C.snow+=run*.085; if(W>0||!C.hold){ C.hold=C.wind; C.holdR=C.rain } if(x>LAST.a-TURN){ C.wHold=(C.wHold??C.wind)+run*.26*W; C.rHold=(C.rHold??C.rain)+run*1.25*W; C.hold=C.wHold; C.holdR=C.rHold }
     G.t=t; const keep=near(x); if(Math.random()<.02)G.keep(keep); G.feed(1);
     let i=PLACES.length-1; while(i>0&&x<PLACES[i].a-TURN)i--; const p=PLACES[i],q=PLACES[i-1],tn=q&&x<p.a?span(p.a-TURN,p.a,x):0;
     if(tn>0&&tn<1){ const k=q.id+G.W+'x'+G.H+G.ver; if(k!==key){ G.keepPage(()=>paint(q,q.len)); key=G.busy()?'':q.id+G.W+'x'+G.H+G.ver } G.begin(); paint(p,x-p.a); G.turn(ss(0,1,tn)*.35+tn*.65,q.way,t) } else{ G.begin(); paint(p,x-p.a); if(tn<=0)key='' }
     /* the opening: the title, and the book */
     const o=span(.55,1.75,x); tl.forEach((L,k)=>blow(L,1,clamp(o*1.25-k*.12),w)); sub.forEach((e,k)=>{ const v=1-ss(.30+k*.05,.70+k*.05,x); e.style.opacity=v.toFixed(3); e.style.transform=v<1?`translate3d(${((1-v)*w*.10).toFixed(1)}px,0,0)`:''; e.style.visibility=v>0?'':'hidden' }); if(x<OPEN+.4){ book(span(.0,1.70,x)*78); const z=ss(1.62,2.35,x); bk.style.opacity=(1-ss(.35,.95,z)).toFixed(3); bk.style.transform=`translate(-50%,-50%) translate3d(0,${(z*h*.10+(C.T?.02:.25)*h*(1-ss(0,1.05,x))).toFixed(1)}px,0) scale(${(1+z*1.5).toFixed(4)})`; bk.style.visibility=z<1?'visible':'hidden' } else bk.style.visibility='hidden';
-    for(const y of says){ const l=x-y.p.a,a=ss(y.a-.42,y.a+.14,l),b=ss(y.b-.34,y.b,l),k=a*2-b; if(Math.abs(k-y.v)<1e-4&&y.w===w)continue; y.v=k; y.w=w; blow(y.h,a,b,w); y.r.forEach((e,j)=>{ const u=clamp(a*1.6-.25-j*.07,0,1),z=clamp(b*1.5-j*.05,0,1); e.style.opacity=(ss(0,1,u)*(1-ss(0,.8,z))).toFixed(3); e.style.transform=u<1||z>0?`translate3d(${(-(1-u)*(1-u)*w*.05+z*z*w*.16).toFixed(1)}px,0,0)`:'' }) }
-    const nowp=tn>0&&tn<.5?q:p; if(top)top.style.opacity=tn>0&&tn<1?(1-ss(.02,.14,tn)*(1-ss(.74,.94,tn))).toFixed(3):''; S.bar(nowp.id==='east'||(nowp.id==='climb'&&x-nowp.a>2.3)?'ink':'paper');
+    for(const y of says){ const l=x-y.p.a,a=ss(y.a-.26,y.a+.20,l),b=ss(y.b-.36,y.b-.05,l),k=a*2-b; if(Math.abs(k-y.v)<1e-4&&y.w===w)continue; y.v=k; y.w=w; blow(y.h,a,b,w); y.r.forEach((e,j)=>{ const u=clamp(a*1.6-.25-j*.07,0,1),z=clamp(b*2-j*.04,0,1); e.style.opacity=(ss(0,1,u)*(1-ss(0,.7,z))).toFixed(3); e.style.transform=u<1||z>0?`translate3d(${(-(1-u)*(1-u)*w*.05+z*z*w*.16).toFixed(1)}px,0,0)`:'' }) }
+    const nowp=tn>0&&tn<.5?q:p; if(top)top.style.opacity=tn>0&&tn<1?(1-ss(.02,.14,tn)*(1-ss(.74,.94,tn))).toFixed(3):''; const lit=nowp.id==='east'||(nowp.id==='climb'&&x-nowp.a>2.3); S.bar(lit?'ink':'paper'); if(lit!==day){ day=lit; stage.style.setProperty('--sc',lit?'rgba(240,231,212,.6)':'rgba(7,22,30,.66)') }
     if(!window.__shot){ slow=dt>30?slow+1:Math.max(0,slow-.25); if(slow>45&&Qd>.6){ Qd*=.8; slow=0 } } },.14);
   G.at=(id,l)=>PLACES.find(p=>p.id===id).a+l; if(window.__shot)window.__gale={G,PLACES,OPEN,TURN,LEN,C,SEQ} }
 

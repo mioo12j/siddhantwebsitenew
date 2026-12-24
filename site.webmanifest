@@ -1,19 +1,17 @@
 {
-  "name": "Siddhant Kumar — Author, Poet & Developer",
+  "id": "/",
+  "name": "Siddhant Kumar: poet, author, engineer, founder, researcher",
   "short_name": "Siddhant Kumar",
-  "description": "The official site of Siddhant Kumar — author of Guardians in the Gale, poet, and developer.",
+  "description": "Poems, books, robots and a few big questions. The official website of Siddhant Kumar, as a pop-up book.",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
-  "background_color": "#0a0f1e",
-  "theme_color": "#0a0f1e",
+  "display": "browser",
+  "background_color": "#0e2b2c",
+  "theme_color": "#0e2b2c",
   "lang": "en-IN",
   "icons": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0f1e'/><text x='50' y='70' text-anchor='middle' font-family='serif' font-size='56' font-weight='700' fill='%23c9a84c'>SK</text></svg>",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

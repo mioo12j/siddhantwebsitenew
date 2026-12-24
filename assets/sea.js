@@ -36,13 +36,13 @@ if(sail&&!S.reduce){
         l.ship.style.opacity=bu.toFixed(3); l.ship.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) perspective(1400px) rotateX(${((1-bu)*46).toFixed(2)}deg) rotate(${(roll*la).toFixed(2)}deg)`; return }
       l.ship.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${roll.toFixed(2)}deg)` });
     /* let go the anchor */
-    const ld=Math.min(ss(9.0,9.25,x),1-ss(9.55,9.8,x)); letgo.style.opacity=ld.toFixed(3); letgo.style.transform=`translate3d(0,${(-dive*.35).toFixed(1)}px,0)`;
+    const ld=Math.min(ss(9.0,9.25,x),1-(T?ss(9.55,9.8,x):ss(9.42,9.6,x))); letgo.style.opacity=ld.toFixed(3); letgo.style.transform=`translate3d(0,${(-dive*(T?.35:.18)).toFixed(1)}px,0)`;
     const fall=span(9.1,10.6,x),dh=drop.offsetHeight; drop.style.transform=`translate(-50%,${(lerp(-dh*1.3,H*.36,ss(9.05,9.8,x))+ss(9.75,10.6,x)*(H*.64+dh*.12)).toFixed(1)}px) rotate(${(Math.sin(t*1.3)*2.4*(1-fall)).toFixed(2)}deg)`; drop.style.transformOrigin='50% -60vh';
     under.style.opacity=ss(9.35,10.05,x).toFixed(3) })
 }
 
-/* on a phone the anchor's rope comes down right through the menu, so the menu makes way */
-if(!S.reduce){ const sail=$('.sail'),bar=$('.bar'); if(sail&&bar)S.follow(()=>{ const r=sail.getBoundingClientRect(); bar.classList.toggle('gone',tall()&&-r.top>innerHeight*9.05&&r.bottom>40); return false }) }
+/* where the anchor's rope comes down right through the menu, the menu makes way */
+if(!S.reduce){ const sail=$('.sail'),bar=$('.bar'); if(sail&&bar)S.follow(()=>{ const r=sail.getBoundingClientRect(),q=$('nav a',bar),hit=tall()||!q||!q.offsetWidth||q.getBoundingClientRect().left<innerWidth/2+24; bar.classList.toggle('gone',hit&&-r.top>innerHeight*9.05&&r.bottom>40); return false }) }
 
 /* ================= the rope ================= */
 const des=$('.descent'),cv=$('.rope');

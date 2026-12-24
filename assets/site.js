@@ -77,7 +77,7 @@ function motion(){ const mk=(tag,text,cls)=>{ const e=d.createElement(tag); if(c
 /* over a full-screen scene (data-stage) the bar is clear. Anywhere else it leaves while you read down and returns as a strip when you scroll back up. */
 function boot(){ toc(); motion(); S.arrive(); const bar=d.querySelector('.bar'),bars=[...d.querySelectorAll('[data-bar]')]; if(!bar||!bars.length)return; let was=scrollY,run=0;
   S.follow(y=>{ const dy=y-was; was=y; let at=null; for(let i=bars.length-1;i>=0;i--){ const r=bars[i].getBoundingClientRect(); if(r.top<=34&&r.bottom>34){ at=bars[i]; break } } if(!at)at=bars[0];
-    const v=at.dataset.bar; if(v!=='own')S.bar(v); else if(S.reduce)S.bar(at.dataset.calm||'paper'); run=dy*run>0?run+dy:dy; const clear=!S.reduce&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight*.9||y<24;
+    const v=at.dataset.bar,calm=root.classList.contains('still'); if(v!=='own')S.bar(v); else if(calm)S.bar(at.dataset.calm||'paper'); run=dy*run>0?run+dy:dy; const clear=!calm&&'stage' in at.dataset&&at.getBoundingClientRect().bottom>innerHeight*.9||y<24;
     if(clear)bar.classList.remove('up','strip'); else if(run>6&&!(bar.contains(d.activeElement)&&d.activeElement.matches(':focus-visible')))bar.classList.add('up'); else if(run<-14||run>6){ bar.classList.remove('up'); bar.classList.add('strip') } }) }
 d.readyState==='loading'?d.addEventListener('DOMContentLoaded',boot):boot();
 })();
