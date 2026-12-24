@@ -18,8 +18,9 @@ const SKY={
 
 /* ---- the places ---- */
 const C={wind:0,rain:0,snow:0,gust:0,ts:1,T:false}; /* what the weather has done so far */
-const seq=(name,n,w,h)=>{ const cv=d.createElement('canvas'),fr=new S.Frames(cv,{dir:DIR+name+'/',n,w,h,keep:10}); let was=-1,ver=-1; return {n,ok:()=>fr.at>=0&&Math.abs(fr.at-fr.want)<2,start(){ fr.start() },go(G,i){ fr.go(i); if(fr.at>=0&&(fr.at!==was||ver!==G.gen)){ was=fr.at; ver=G.gen; G.live(name); G.paint(name,cv) } }} };
-const SEQ={door:seq('door',20,SMALL?600:1440,900),fold:seq('fold',34,SMALL?760:1200,SMALL?566:893)};
+const last={},seq=(name,n,w,h,dir=DIR)=>{ const cv=d.createElement('canvas'),fr=new S.Frames(cv,{dir:dir+name+'/',n,w,h,keep:10}); let was=-1,ver=-1; return {n,ok:()=>fr.at>=0&&Math.abs(fr.at-fr.want)<2,start(){ fr.start() },go(G,i){ fr.go(i); if(fr.at>=0&&(fr.at!==was||ver!==G.gen||last[name]!==cv)){ was=fr.at; ver=G.gen; last[name]=cv; G.live(name); G.paint(name,cv) } }} };
+/* the door has a narrow picture for an upright phone and a wide one for everything else, a phone on its side included */
+const DOOR=[],SEQ={get door(){ const k=SMALL&&innerWidth<innerHeight?0:1; return DOOR[k]||(DOOR[k]=seq('door',20,k?1440:600,900,k?ME+'journey/':DIR)) },fold:seq('fold',34,SMALL?760:1200,SMALL?566:893)};
 
 function grass(G,l,up,front,o={}){ const w=C.wind,T=C.T,k=T?.8:1,y=lerp(-.42,0,up); const B=(i,y0,h,p)=>G.strip('bank'+i,w*p+i*.37,y+y0*k,h*k,{base:.965,w:T?h*k*8:Math.max(2.1,h*8),tint:o.tint,haze:o.haze,fog:o.fog,p:.2+p*.2,shadow:[0,.012,4.6,.42]});
   if(!front){ B(0,.17,.28,.16); B(1,.10,.25,.26); B(2,.03,.24,.40) } else { B(3,-.05,.25,.75); B(4,-.10,.22,1.15); B(5,-.13,.19,1.7) } }
@@ -114,7 +115,7 @@ const PLACES=[
   const e=ss(1.05,1.95,l); if(e>0){ const a=x+w*.17,b=y+h*.36; G.leaf('#letter',lerp(a,T?0:.02,e),lerp(b,.52,ss(0,.8,e))+.10*Math.sin(e*PI),lerp(.06,T?.62:.86,Math.pow(e,1.7)),lerp(-1.1,-.10,e)+.10*Math.sin(t*1.3)*(1-e),lerp(.6,.10,e)+e*(1-e)*5.2,lerp(-.5,-.05,e),lerp(.9,.35,e),t*1.2,{tint:mix([1.0,.86,.66],[1,.97,.92],e),a:ss(0,.06,e)}) } }},
 
 {id:'door',len:1.8,way:[.98,-.2],tex:[],seq:'door',
- draw(G,l){ const T=C.T,s=SEQ.door; s.go(G,ss(.45,1.55,l)*(s.n-1)); const k=l>.02&&l<.42?Math.exp(-((l*7.5)%1)*7)*(l<.40?1:0):0; G.air=[0,0,0]; G.sky({c:SKY.lamp,e:[.9,.7,.5,.3],w:.01}); G.cover('door',T?.5:.60,{z:(T?1.04:1.30)+.05*span(-.7,1.8,l),y:k*.0022-(T?0:.075+clamp((G.a-1.6)*.2,0,.04))}); G.glow(0,1.12,T?.55:.8,[.075,.115,.20],1,0,1.4); if(T)G.veil(.55,.70,hex('#0f1113'),.72) }},
+ draw(G,l){ const T=C.T,s=SEQ.door; s.go(G,ss(.45,1.55,l)*(s.n-1)); const k=l>.02&&l<.42?Math.exp(-((l*7.5)%1)*7)*(l<.40?1:0):0; G.air=[0,0,0]; G.sky({c:SKY.lamp,e:[.9,.7,.5,.3],w:.01}); G.cover('door',T?.5:.60,{z:(T?1.04:Math.min(1.30,Math.max(1,2.592/G.a)))+.05*span(-.7,1.8,l),y:k*.0022-(T?0:.075+clamp((G.a-1.6)*.2,0,.04))}); G.glow(0,1.12,T?.55:.8,[.075,.115,.20],1,0,1.4); if(T)G.veil(.55,.70,hex('#0f1113'),.72) }},
 
 {id:'fold',len:2.2,way:[.9,-.44],tex:[],seq:'fold',
  draw(G,l){ const T=C.T,s=SEQ.fold,q=ss(.12,1.85,l); s.go(G,q*(s.n-1)); G.air=hex('#0c1518'); G.hy=.4; G.cam.z=.05*q; G.sky({c:SKY.still,e:[.90,.68,.46,.26],w:.022,drift:4.2+l*.2}); G.put('fold',T?0:Math.min(G.a*.235,.40),T?-.035:-.03,T?.56:Math.min(.95,G.a*.52),{shadow:[.014,-.008,5.5,.38]}) }},
@@ -163,7 +164,7 @@ if(G){ G.gen=1; if(d.fonts&&d.fonts.load)Promise.all(['800 54px Gale','400 24px 
   const says=PLACES.flatMap(p=>p.say.map(e=>({p,e,h:$$('h2',e).map(letters).flat(),r:$$('.who,blockquote span,.poem,.note',e),a:+(e.dataset.from||0),b:+(e.dataset.to||p.len+.05),v:-1})));
   const top=$('.bar',d); let sized='',day=null; let X0=null,vs=0,Qd=1,slow=0,key='',goal=-1; const cap=SMALL?1.75:1.5;
   C.hold=0; C.holdR=0; const LEN=end+.25;
-  const near=x=>{ const s=new Set(['grain']); PLACES.forEach((p,i)=>{ if(x>p.a-1.9-(i?0:3)&&x<p.b+TURN+1.4){ p.tex.forEach(n=>{ s.add(n); G.tex(n) }); if(p.seq&&!p.on){ p.on=true; SEQ[p.seq].start() } } }); return s };
+  const near=x=>{ const s=new Set(['grain']); PLACES.forEach((p,i)=>{ if(x>p.a-1.9-(i?0:3)&&x<p.b+TURN+1.4){ p.tex.forEach(n=>{ s.add(n); G.tex(n) }); if(p.seq&&p.on!==SEQ[p.seq]){ p.on=SEQ[p.seq]; p.on.start() } } }); return s };
   const paint=(p,l)=>{ G.cam.x=G.cam.y=G.cam.z=0; G.sea=null; G.light={c:[0,0,0],x:0,y:0,r:1}; p.draw(G,l); G.grain() };
   const T9=()=>{ C.T=G.a<1.02; if(goal!==+C.T){ goal=+C.T; G.goals(STARS.map(p=>[...starAt(p),2.1,1])) } };
   S.pin(march,LEN,(x,t,dt)=>{ if(G.dead)return; const w=cv.clientWidth,h=cv.clientHeight,Q=Math.min(devicePixelRatio||1,cap)*Qd; G.size(w,h,Q); T9(); if(sized!==w+'x'+h+(d.fonts?d.fonts.status:'')){ sized=w+'x'+h+(d.fonts?d.fonts.status:''); tl.forEach(L=>room(L,stage)); says.forEach(y=>{ room(y.h,stage); y.v=-1 }) } const s=Math.min(dt,50)/1000;

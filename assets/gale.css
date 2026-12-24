@@ -39,12 +39,18 @@ html:not(.js) .shade,.still .shade{display:none}
 .s-the-eternal-watch{align-content:end}.s-the-eternal-watch blockquote{margin:0}
 .s-still-there{align-content:center}
 /* a low window, a laptop or a zoomed page: the words close up, so the last line stays above the horizon */
-@media(min-width:900px) and (max-height:820px){
+@media(min-width:700px) and (min-aspect-ratio:1001/1000) and (max-height:820px){
   .say{padding-top:clamp(3.7rem,11vh,8rem)}
   .say:not(.s-wind,.s-still-there,.s-the-shadow) h2{font-size:clamp(3rem,min(9.4vw,13.6vh),11rem)}.s-the-shadow h2{font-size:clamp(3rem,min(7.4vw,12vh),8.6rem)}
   .say .who{font-size:clamp(1.0625rem,2.35vh,1.3rem);margin-top:.75em;max-width:24em}
   .say blockquote{font-size:clamp(1.35rem,min(2.75vw,4.1vh),2.1rem);margin-top:.6em}
   .say .poem{font-size:1.0625rem;margin-top:.55em}
+}
+/* a big phone held sideways: very wide, very low */
+@media(min-width:700px) and (min-aspect-ratio:1001/1000) and (max-height:460px){
+  .say{padding-top:3.2rem}.say:not(.s-wind,.s-still-there,.s-the-shadow) h2{font-size:2.1rem}.s-the-shadow h2{font-size:1.9rem;max-width:none}
+  .say .who{font-size:.9375rem;line-height:1.3;margin-top:.45em}.say blockquote{font-size:1.1875rem;margin-top:.5em}.say .poem{font-size:.9375rem;margin-top:.4em}
+  .s-the-door{padding-left:66vw}
 }
 
 /* ---- the 21 voices ---- */
@@ -104,7 +110,7 @@ html:not(.js) .shade,.still .shade{display:none}
   .gale h1{font-size:24vw;line-height:.735}
   .gale h1>span+span{font-size:.905em}
   .title .big{left:var(--m);right:var(--m);bottom:auto;top:calc(3.3rem + 1.2vh + 37vw);font-size:min(5.4vw,3.2svh);max-width:17em}
-  .title .get{left:var(--m);right:auto;bottom:auto;top:calc(3.3rem + 1.2vh + 37vw + min(18.6vw,11svh));font-size:1.1875rem}
+  .title .get{left:var(--m);right:auto;bottom:auto;top:calc(3.3rem + 1.2vh + 37vw + min(18.6vw,11svh));font-size:clamp(1.1875rem,2.7vw,1.9rem)}
   .march .bk{--bw:118vw;top:72%}
   .say{padding:calc(3.2rem + 1.4svh) var(--m) 3svh}
   .say .in,.s-the-eternal-watch .in{max-width:none}
