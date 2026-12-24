@@ -141,7 +141,7 @@ const starAt=p=>C.T?[p[0]*.42,.60+p[1]*.32]:[-G.a*.235+p[0]*.60,.40+p[1]*.53];
 
 /* ================= the storm ================= */
 const march=$('.march'); let G=null;
-if(march&&!S.reduce)try{ G=S.theatre($('.gl',march),{dir:DIR,grain:ME+'grain.webp',again:()=>{ G.gen++; sheets() }}) }catch(e){ console.warn(e) }
+if(march&&!S.reduce&&S.gpu())try{ G=S.theatre($('.gl',march),{dir:DIR,grain:ME+'grain.webp',again:()=>{ G.gen++; sheets() }}) }catch(e){ console.warn(e) }
 /* the loose pages are printed here, from the words that are already on this page */
 function sheets(){ if(!G)return; Object.keys(SEQ).forEach(G.live); const says=$$('.say',march).map(e=>({t:($('.poem',e)||{}).textContent||'',q:$$('blockquote span',e).map(x=>x.textContent)})).filter(x=>x.t&&x.q.length),print=(n,o,big)=>{ const c=d.createElement('canvas'),w=c.width=big?720:512,h=c.height=big?1000:720,x=c.getContext('2d'); x.fillStyle=big?'#f3ead6':'#ece3cd'; x.fillRect(0,0,w,h); const g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(70,50,20,.10)'); g.addColorStop(.08,'rgba(70,50,20,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); x.fillStyle='#1b2b31';
     if(big){ x.font='italic 400 41px Varunah,Georgia,serif'; let y=170; o.q.forEach((q,i)=>{ x.fillText(q,78,y,w-140); y+=74 }); x.globalAlpha=.8; x.fillText('Yours eternally,',78,y+70); x.fillText('A soldier of the soil',78,y+130) }
@@ -154,7 +154,7 @@ const OPEN=2.3,TURN=.85; let end=OPEN; for(const p of PLACES){ p.a=end; p.b=end+
 if(!G)d.documentElement.classList.add('still','flat');
 
 /* ---- words arrive on the wind and leave on it ---- */
-const letters=e=>{ const s=e.textContent; e.setAttribute('aria-label',s.replace(/\s+/g,' ').trim()); const L=[]; const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=d.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w)return; if(/^\s+$/.test(w)){ f.append(' '); return } const g=d.createElement('span'); g.className='w'; g.setAttribute('aria-hidden','true'); [...w].forEach(ch=>{ const i=d.createElement('i'); i.textContent=ch; g.append(i); L.push({e:i,a:rnd(L.length+s.length),b:rnd(L.length*3+7)}) }); f.append(g) }); c.replaceWith(f) } else if(c.nodeType===1&&c.tagName!=='BR')walk(c) }) }; walk(e); return L };
+const letters=e=>{ const s=e.textContent; if(e.tagName!=='SPAN')e.setAttribute('aria-label',s.replace(/\s+/g,' ').trim()); const L=[]; const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=d.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w=>{ if(!w)return; if(/^\s+$/.test(w)){ f.append(' '); return } const g=d.createElement('span'); g.className='w'; g.setAttribute('aria-hidden','true'); [...w].forEach(ch=>{ const i=d.createElement('i'); i.textContent=ch; g.append(i); L.push({e:i,a:rnd(L.length+s.length),b:rnd(L.length*3+7)}) }); f.append(g) }); c.replaceWith(f) } else if(c.nodeType===1&&c.tagName!=='BR')walk(c) }) }; walk(e); return L };
 const room=(L,st)=>L.forEach(q=>{ let y=0,e=q.e; while(e&&e!==st){ y+=e.offsetTop; e=e.offsetParent } q.up=Math.max(0,y-54) });
 const blow=(L,i,o,W)=>{ const n=L.length; L.forEach((q,k)=>{ const f=k/n,a=clamp(i*1.7-f*.45-q.a*.25),z=clamp(o*1.7-(1-f)*.45-q.a*.25),u=1-ss(0,1,a),v=z*z; q.e.style.opacity=(ss(0,.5,a)*(1-ss(.35,1,z))).toFixed(3); q.e.style.transform=u||v?`translate3d(${(-u*W*.22*(.6+q.a)+v*W*.75*(.6+q.a)).toFixed(1)}px,${((q.b-.5)*u*Math.min(90,q.up*2)-v*Math.min(60+260*q.b,q.up)).toFixed(1)}px,0) rotate(${(-u*50*(q.b-.2)+v*260*(q.b-.35)).toFixed(1)}deg)`:'' }) };
 

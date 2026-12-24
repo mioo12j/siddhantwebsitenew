@@ -113,13 +113,13 @@ const walkway=$('.walkway'),bot=$('.bot'),wst=$('.walk-stage'),steps=$$('.steps 
   const pace=(g,dt)=>{ g.slow=(g.slow||0)*.95+(dt>27?1:0)*.05; if(g.slow>.6&&g.q>.55){ g.q*=.8; g.slow=0 } };
   { const sec=$('.ith-field'),box=$('.field-stage',sec),cv=$('canvas',box),says=$$('.ith-schools p',sec),cut=[-1,.27,.50,.73,9]; let g=null,t=2.6,p=0,gu=0,was=0;
     const flat=()=>box.classList.add('flat'),say=u=>says.forEach((e,i)=>e.classList.toggle('on',u>=cut[i]&&u<cut[i+1]));
-    S.when(sec,()=>lazy('flags.js',()=>{ g=flags(cv); if(!g)return flat(); if(S.reduce){ g.draw({u:1,t:4}); box.classList.add('drawn') } else S.kick() },flat),'130% 0px');
+    S.when(sec,()=>!S.gpu()?flat():lazy('flags.js',()=>{ g=flags(cv); if(!g)return flat(); if(S.reduce){ g.draw({u:1,t:4}); box.classList.add('drawn') } else S.kick() },flat),'130% 0px');
     if(!S.reduce)S.follow((y,dt)=>{ if(!S.seen(sec,60)){ was=y; return false } const want=S.clamp((S.pass(sec)-.05)/.83); p=S.near(p,want,dt,.11); say(p); const v=Math.min(1,Math.abs(y-was)/innerHeight*8); was=y; gu=S.near(gu,v,dt,v>gu?.10:.02); t+=dt/1000; if(g){ pace(g,dt); g.draw({u:p,t,gust:gu*.45}); box.classList.add('drawn') } return !!g||Math.abs(p-want)>.0006 }) }
 
   /* the general's silk: fetched and lit only when he is near */
   { const sec=$('.ith-word'),box=$('.silk',sec),cv=$('canvas',box); let g=null,t=4,since=99,last=-1,mx=0,sx=0;
     const pose=()=>{ const v=-sec.getBoundingClientRect().top/innerHeight,q=S.ss(S.tall()?-.04:.12,S.tall()?.26:.62,v),g2=S.ss(.40,.95,v),e=S.ss(-1,0,v),far=S.pass(sec),tl=S.tall(),asp=cv.clientWidth/cv.clientHeight; return tl?{x:0,y:S.lerp(.30,.06,q)-(1-e)*.25,s:asp*S.lerp(.93,1.22,q),a:S.lerp(1,.07,q),dim:q*.60,sun:.18+.30*e+.5*far}:{x:asp*S.lerp(.41,.34,g2),y:S.lerp(.10,0,g2)-(1-e)*.2,s:S.lerp(.77,1.12,g2),a:S.lerp(1,.08,q),dim:q*.55,sun:.16+.34*e+.45*far+sx*.5} };
-    S.when(sec,()=>lazy('silk.js',()=>{ g=silk(cv,S.base+'assets/zari.webp',()=>{ last=-1; since=99; S.reduce?(g.draw({...pose(),t:4,a:.13,dim:.5}),box.classList.add('drawn')):S.kick() }); if(!g)box.classList.add('flat') },()=>box.classList.add('flat')),'130% 0px');
+    S.when(sec,()=>!S.gpu()?box.classList.add('flat'):lazy('silk.js',()=>{ g=silk(cv,S.base+'assets/zari.webp',()=>{ last=-1; since=99; S.reduce?(g.draw({...pose(),t:4,a:.13,dim:.5}),box.classList.add('drawn')):S.kick() }); if(!g)box.classList.add('flat') },()=>box.classList.add('flat')),'130% 0px');
     if(!S.reduce){ if(matchMedia('(hover:hover)').matches)sec.addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5 },{passive:true});
       S.follow((y,dt)=>{ if(!g||!S.seen(sec))return false; t+=dt/1000; since+=dt; sx=S.near(sx,mx,dt,.04); pace(g,dt); if(y!==last||since>30){ g.draw({...pose(),t}); since=0; last=y; box.classList.add('drawn') } return true }) } }
 

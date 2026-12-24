@@ -9,6 +9,8 @@ let wish=null; try{ wish=localStorage.getItem('motion') }catch(e){}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,saving=!!(navigator.connection&&navigator.connection.saveData);
 S.reduce=wish==='on'?false:wish==='off'||calm||saving;
 const TALL=matchMedia('(max-aspect-ratio:112/100),(max-width:699px)'); S.tall=()=>TALL.matches;
+/* live 3D is only for a device whose graphics chip can draw it. Where the browser would have to fake one, the pictures take over. */
+let chip; S.gpu=()=>{ if(chip===undefined){ chip=!!window.__shot; if(!chip)try{ const g=d.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true}); if(g){ let n=String(g.getParameter(g.RENDERER)); if(n==='WebKit WebGL'){ const i=g.getExtension('WEBGL_debug_renderer_info'); if(i)n=String(g.getParameter(i.UNMASKED_RENDERER_WEBGL)) } chip=!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n); const x=g.getExtension('WEBGL_lose_context'); if(x)x.loseContext() } }catch(e){} } return chip };
 S.clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 S.lerp=(a,b,t)=>a+(b-a)*t;
 S.ss=(a,b,x)=>{x=S.clamp((x-a)/(b-a));return x*x*(3-2*x)};

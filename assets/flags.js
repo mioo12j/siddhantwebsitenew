@@ -8,7 +8,7 @@ vec3 sky(vec2 fc,float lift){
   vec2 q=(fc-.5*R)/(.5*R.y)*TFv; float el=(q.y*cos(pit)-sin(pit))/(cos(pit)+q.y*sin(pit))+lift;
   vec2 sp=vec2(q.x+.20*R.x/R.y*TFv,el); float up=max(el,0.),r=length(sp*vec2(1.,1.9));
   vec3 gr=vec3(.0028,.0100,.0310),c=mix(vec3(.0036,.0145,.0540),vec3(.0150,.0640,.1750),exp(-up*3.4));
-  float gl=R.y>R.x*.9?1.75:1.42; c+=vec3(.62,.185,.085)*exp(-up*17.*gl)*(.22+.78*exp(-sp.x*sp.x*7.))*warm; c+=vec3(1.05,.52,.17)*exp(-r*9.5*gl)*.95*warm;
+  const float gl=1.75; c+=vec3(.62,.185,.085)*exp(-up*17.*gl)*(.22+.78*exp(-sp.x*sp.x*7.))*warm; c+=vec3(1.05,.52,.17)*exp(-r*9.5*gl)*.95*warm;
   vec3 hor=vec3(.300,.150,.110)*(.35+.65*exp(-sp.x*sp.x*7.));
   vec3 g=mix(gr,hor*vec3(.52,.60,.80),exp(-max(-el,0.)*24.)); return mix(g,c,smoothstep(-.012,.012,el));
 }

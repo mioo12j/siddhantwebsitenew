@@ -9,7 +9,7 @@
 /* The home page: a pop-up book of the whole story so far, then the things themselves. */
 body{background:var(--green)}
 .home .bar-name{opacity:0;pointer-events:none}
-.home.on .bar-name{opacity:1;pointer-events:auto}
+.home.on .bar-name,.home .bar-name:focus-visible{opacity:1;pointer-events:auto}
 
 /* ================= the book ================= */
 .life{position:relative;height:1100vh;background:var(--now,#0e2b2c)}
