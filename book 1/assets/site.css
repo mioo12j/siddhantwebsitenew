@@ -28,8 +28,8 @@
   --green:#0e2b2c; --sea:#1b4d74; --cream:#e6dfd0; --orange:#ee6a1f; --pink:#f2b8a6; --red:#a3201a; --blueprint:#1f3a96; --peacock:#0d4f43; --navy:#0f2c48; --gold:#e3a72f;
   --display:Volume,Didot,"Bodoni 72","Playfair Display",Georgia,serif;
   --text:Reading,"Gill Sans","Gill Sans MT",Optima,Candara,"Segoe UI",sans-serif;
-  --deva:Rozha,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
-  --hindi:Tiro,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --deva:Rozha,Volume,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --hindi:Tiro,Reading,"Noto Serif Devanagari","Kohinoor Devanagari",serif;
   --m:clamp(1.25rem,4.2vw,5rem);
   --ease:cubic-bezier(.19,.8,.22,1);
   --bar:var(--paper);
@@ -55,7 +55,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* a link that has somewhere to go */
 .go{display:inline-block;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:.12em;transition:background-size .5s var(--ease)}
 .go:hover{background-size:0 2px;background-position:100% 100%}
-.go+.go{margin-left:1.5em}
+.go:not(:last-child){margin-right:1.4em}
 
 /* ---- the bar ---- */
 .bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:baseline;gap:clamp(1rem,2.4vw,2.6rem);padding:1.05rem var(--m) 0;color:var(--bar);transition:color .5s,transform .6s var(--ease);pointer-events:none}

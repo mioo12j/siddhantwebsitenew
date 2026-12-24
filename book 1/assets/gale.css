@@ -121,14 +121,14 @@
   .rope{margin-top:12vh}
   .rope ul{grid-template-columns:1fr 1fr;gap:5.6rem 1.4rem}
   .rope q{font-size:1.125rem}
-  .went .more .go+.go{margin-left:0;margin-top:1.1rem}.went .more .go{display:table}
+  .went .more .go+.go{margin-top:1.1rem}.went .more .go{display:table}
   .why{padding:13vh var(--m) 11vh}
   .epi p{font-size:10.4vw}
   .why .pair{grid-template-columns:1fr;margin-top:9vh}
   .ask{grid-template-columns:1fr;padding-bottom:13vh}
   .ask .cover{width:72vw}
   .ask .hold{font-size:14.2vw}
-  .buy .go+.go{margin-left:0;margin-top:1.1rem}.buy .go{display:table}
+  .buy .go+.go{margin-top:1.1rem}.buy .go{display:table}
 }
 
 /* ---- no storm: every place is a picture with its words ---- */
