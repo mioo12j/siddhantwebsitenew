@@ -1,0 +1,5 @@
+# the books and the legal pages live on the main site
+/legal/*                          https://siddhantkumar.in/legal/:splat                       301
+/between-the-two-armies/*         https://siddhantkumar.in/between-the-two-armies/            301
+/the-sky-remembers-their-names/*  https://siddhantkumar.in/the-sky-remembers-their-names/     301
+/sham-no-varunah/*                https://siddhantkumar.in/sham-no-varunah/                   301
