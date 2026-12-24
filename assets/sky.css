@@ -1,0 +1,169 @@
+/* The Sky Remembers Their Names: one day in the sky, from first light to 94 stars. */
+body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
+.sky h1,.sky h2,.sky h3{font-family:Sky,"Jost",Futura,"Century Gothic",sans-serif;font-weight:800}
+.sky .stage{background:#246eac}
+.air,.ink{position:absolute;left:0;top:0;width:100%;height:100%}
+.sky .stage>:not(.air){z-index:1}
+
+/* ---- first light: the title, two straight lines set to one width ---- */
+.title{position:absolute;inset:0;--f:min(8.55vw,13.2vh);will-change:transform,opacity}
+.title h1{position:absolute;left:var(--m);top:clamp(4.6rem,10.5vh,7rem);text-transform:uppercase;letter-spacing:-.03em;line-height:.84;white-space:nowrap;font-size:var(--f)}
+.title h1 span{display:block}
+.title h1 span+span{font-size:1em}
+.title .big{position:absolute;left:var(--m);bottom:clamp(1.7rem,5vh,3.4rem);max-width:15.5em;font:500 clamp(1.2rem,1.7vw,1.75rem)/1.28 Sky,sans-serif;color:#0f2b52}
+.sky .bk{--bw:min(74vw,118vh);left:58%;top:57%;z-index:2}
+@media(min-width:900px) and (max-height:760px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-height:760px){.sky .bk{left:65%}} /* a low window: the planes take off beside the title, not across it */
+
+/* ---- 1933 ---- */
+.first{position:absolute;inset:0;pointer-events:none}
+.first h2{position:absolute;left:50%;top:47%;font-size:min(38.5vw,80vh);line-height:.72;letter-spacing:-.055em;padding-right:.055em;color:#f8f1df;text-shadow:0 .012em .02em rgba(8,34,66,.34),0 .05em .09em rgba(8,34,66,.22);white-space:nowrap}
+.js:not(.still) .first h2{will-change:transform;transform:translate(-50%,130vh)}
+.first p{position:absolute;left:var(--m);bottom:clamp(1.7rem,5vh,3.4rem);max-width:21em;font:500 clamp(1.2rem,1.7vw,1.75rem)/1.32 Sky,sans-serif}
+.bi{position:absolute;left:0;top:0;width:min(26vw,46vh);max-width:none;will-change:transform}
+.js:not(.still) .bi{transform:translateX(120vw)}
+
+/* ---- the runway ---- */
+.ground{position:absolute;inset:0;pointer-events:none}
+.ground h2{position:absolute;left:var(--m);top:clamp(4.6rem,11vh,7rem);font-size:clamp(2.6rem,6.3vw,7rem);line-height:.88;letter-spacing:-.035em;max-width:8em}
+.ground>p{position:absolute;right:var(--m);top:clamp(4.8rem,11.5vh,7.2rem);width:min(25rem,30vw);font-size:clamp(1.125rem,1.35vw,1.45rem);line-height:1.42}
+.js:not(.still) .ground h2,.js:not(.still) .ground>p{opacity:0;will-change:opacity,transform}
+@media(min-width:900px),(min-width:700px) and (min-aspect-ratio:3001/2000){.js:not(.still) .ground>p{color:#071b3a;font-weight:560}}
+.bar>*,.bar nav a{transition:color .4s,background-size .4s}.bar.lit:not(.strip) :is(.bar-name,nav a,button){color:var(--c,inherit)}
+.bar.lit:not(.strip) .two{background:var(--two);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.js:not(.still) .tar{position:absolute;left:50%;top:0;width:0;height:0}
+.js:not(.still) .tar li{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;text-align:center;font:800 100px/.86 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#f6f1e2;visibility:hidden;will-change:transform;backface-visibility:hidden}
+
+/* ---- up through the clouds ---- */
+.puffs{position:absolute;inset:0;pointer-events:none}
+.puffs img{position:absolute;left:50%;top:50%;width:min(60vw,90vh);max-width:none;will-change:transform,opacity;opacity:0}
+.floor{--tw:1680px;position:absolute;left:0;bottom:0;width:calc(100% + var(--tw));height:calc(var(--tw)*.2);background:url(sky/floor.webp) repeat-x 0 0/var(--tw) auto;will-change:transform;transform:translateY(110%)}
+.floor::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:40vh;background:#f6f7f5}
+.f1{--tw:1180px;filter:brightness(.93) saturate(1.3)}
+.jet{position:absolute;left:0;top:0;width:var(--jw,150px);max-width:none;will-change:transform;transform:translateX(-60vw)}
+.names{position:absolute;inset:0;pointer-events:none}
+.js:not(.still) .names li{position:absolute;left:var(--m);top:var(--nt,68vh);max-width:38rem;opacity:0;will-change:opacity}
+.names h3{font-size:clamp(1.25rem,1.75vw,1.9rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:.35em;text-wrap:balance}
+.names p{font-size:clamp(1.125rem,1.35vw,1.45rem);line-height:1.4;max-width:30em;text-wrap:pretty}
+.marble{position:absolute;left:var(--m);right:var(--m);top:22vh;opacity:0}
+.marble p,.crew p{font:800 clamp(2.2rem,6vw,6.6rem)/.94 Sky,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:13.5em}
+
+/* ---- the board ---- */
+.century{background:#246eac}
+.century h2{position:absolute;left:var(--m);top:clamp(4.4rem,10.5vh,6.6rem);font-size:clamp(1.9rem,3.1vw,3.4rem);letter-spacing:-.03em;line-height:1}
+.tp{position:absolute;left:0;top:0;width:min(46vw,80vh);max-width:none;will-change:transform;transform:translateX(-120vw)}
+.board{position:absolute;left:50%;top:var(--by,24vh);width:var(--bw,80vw);transform:translateX(-50%);will-change:transform;background:linear-gradient(#1d2126,#0f1215);box-shadow:0 .1rem 0 #3a4048 inset,0 2.2rem 3.4rem -.6rem rgba(6,20,50,.5)}
+.board::before,.board::after{content:"";position:absolute;bottom:100%;width:2px;height:60vh;background:rgba(10,20,40,.55)}.board::before{left:40%}.board::after{right:40%}
+.board canvas{width:100%;height:100%;max-width:none}
+.js:not(.still) .dates{position:absolute;left:var(--bl,var(--m));top:var(--bt,70vh);width:var(--bw,80vw)}
+.js:not(.still) .dates li{position:absolute;left:0;top:0;right:0;opacity:0;transition:opacity .35s}
+.js:not(.still) .dates li.on{opacity:1;transition-delay:.25s}
+.dates h3{font-size:clamp(1.5rem,2.6vw,2.9rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:.3em}
+.dates p{font-size:clamp(1.125rem,1.4vw,1.5rem);line-height:1.4;max-width:32em}
+.crew{position:absolute;left:var(--m);right:var(--m);top:16vh;opacity:0}
+/* a big phone held sideways: very wide, very low */
+@media(min-width:900px) and (max-height:460px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-height:460px){
+  .sky .bk{left:53%;top:60%}
+  .title h1{top:3.5rem;font-size:min(var(--f),calc((100vw - 2*var(--m) - 18rem)/10.7))}.title .big{left:auto;right:var(--m);top:3.7rem;bottom:auto;width:16.5rem;max-width:none;font-size:1.0625rem;line-height:1.3;color:#fff}
+  .first p{bottom:1rem;max-width:36em;font-size:1.0625rem}
+  .ground h2{top:3.3rem;font-size:2.5rem}.ground>p{top:3.4rem;width:44vw;font-size:1rem;line-height:1.3}
+  .century h2{top:3.2rem;font-size:1.5rem}.dates h3{font-size:1.4rem}.dates p{font-size:1.0625rem;line-height:1.3;max-width:none}
+}
+
+/* ---- night ---- */
+.night{background:linear-gradient(#141b40,#0d1636 12%,#0a122b 45%,#070d20);padding:16vh var(--m) 18vh;overflow:clip}
+.night-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem 5vw;align-items:end;margin-bottom:10vh}
+.night h2{font-size:clamp(3rem,9.6vw,10.8rem);line-height:.84;letter-spacing:-.045em}
+.night-in p{font-size:clamp(1.1875rem,1.5vw,1.6rem);line-height:1.4;max-width:23em}
+.con{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:4vw;align-items:center;padding:7vh 0}
+.con.flip figure{order:2}
+.con figure{position:relative}
+.con svg{display:block;width:100%;height:auto;max-height:92vh;overflow:visible}
+.ln path{fill:none;stroke:#8fb4e6;stroke-width:.26;stroke-linecap:round;opacity:.62;stroke-dasharray:1}
+.js:not(.still) .ln path{stroke-dashoffset:1;transition:stroke-dashoffset .55s linear;transition-delay:calc(var(--i)*90ms + .3s)}
+.js:not(.still) .in .ln path{stroke-dashoffset:0}
+.st{cursor:pointer}
+.st .hit{fill:transparent}
+.st .gl{opacity:.8;transition:opacity .3s}
+.st .co{fill:#fff8e4;transition:fill .3s}
+.js:not(.still) .st circle:not(.hit){transform:scale(0);transition:transform .7s cubic-bezier(.2,1.7,.4,1),opacity .3s;transition-delay:calc(var(--i)*70ms)}
+.js:not(.still) .in .st circle:not(.hit){transform:none}
+.js:not(.still) .in .st .co{animation:tw 4.6s calc(var(--i)*-.83s) infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.55}}
+.st.on .gl{opacity:.6;fill:#ffb978}.st.on .co{fill:#ffcf9b;animation:none!important}
+.con figcaption{position:absolute;left:0;top:0;z-index:2;padding:.42em .7em .46em;background:#f8f1df;color:#10203f;font:700 1.0625rem/1.15 Sky,sans-serif;letter-spacing:-.005em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;max-width:min(20rem,78vw);box-shadow:0 .4rem 1rem rgba(0,0,0,.4)}
+.con figcaption.on{opacity:1}
+.con header p:first-child{font:600 1.125rem/1.2 Sky,sans-serif;color:#ffb978}
+.con h3{font-size:clamp(2.1rem,4.1vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:.14em 0 .3em}
+.con .what{font-size:1.125rem;line-height:1.45;max-width:31em;color:#cfdcf2}
+.con ol{list-style:decimal;padding-left:2.3em;margin-top:1.7rem;columns:2;column-gap:3.4em;font:500 1.0625rem/1.3 Sky,sans-serif}
+.con li{padding:.27em 0 .27em .3em;break-inside:avoid;transition:color .2s;cursor:default}
+.con li::marker{color:#7f9ccb;font-weight:400;font-size:.92em}
+.con li.on{color:#ffc68e}
+.full{font:800 clamp(2.7rem,8.8vw,10rem)/1.08 Sky,sans-serif;letter-spacing:-.045em;margin-top:16vh;max-width:9.6em;text-wrap:balance}
+
+/* ---- back on the ground ---- */
+.land{background:#f4efe2 url(grain.webp);background-blend-mode:multiply;color:#12305a;padding:clamp(4.5rem,14vh,9rem) var(--m) clamp(5rem,14vh,9rem)}
+.sky .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 6vw;max-width:78rem}
+.sky .pair h2,.sky .faq h2{font-size:clamp(1.9rem,3.2vw,3.4rem);line-height:1;letter-spacing:-.035em;margin-bottom:.45em}
+.sky .ded{font:500 clamp(1.3rem,1.85vw,1.95rem)/1.3 Sky,sans-serif}
+.sky .pair p+p{margin-top:1em}
+.sky .ask{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:4rem 7vw;align-items:start;margin-top:clamp(3.8rem,13vh,8rem)}
+.sky .cover{perspective:1500px}
+.sky .cover img{width:min(21rem,60vw);box-shadow:.4rem .5rem 0 -1px #fff,.8rem .9rem 0 -1px #1a1a1a,1.8rem 2.2rem 2.8rem rgba(20,40,80,.35);transform:rotateY(12deg) rotate(1.6deg);transform-origin:0 50%}
+.sky .faq h3{font:700 1.1875rem/1.25 Sky,sans-serif}
+.sky .foot{--foot:#14161a}
+
+@media(max-width:699px),(max-width:899px) and (max-aspect-ratio:3/2){
+  .title{--f:calc((100vw - 2*var(--m))/10.62)}
+  .title h1{top:calc(3.9rem + 1svh)}
+  .title h1 span+span{font-size:1.56em;line-height:.86;margin-top:.03em}
+  .title .big{right:var(--m);bottom:calc(1.3rem + env(safe-area-inset-bottom));max-width:none;font-size:1.1875rem;line-height:1.32}
+  .sky .bk{--bw:134vw;left:50%;top:54%}
+  .first h2{top:44%;font-size:41vw}
+  .first p{right:var(--m);bottom:calc(1.5rem + env(safe-area-inset-bottom));max-width:none;font-size:1.25rem}
+  .js:not(.still) .first p{color:#081f42}
+  .bi{width:46vw}
+  .ground h2{top:calc(3.7rem + 1svh);right:var(--m);font-size:min(12.6vw,8.4svh);max-width:none}
+  .ground>p{left:var(--m);right:var(--m);width:auto;top:calc(3.7rem + 1svh + min(12.6vw,8.4svh)*1.92);font-size:1.0625rem;line-height:1.38}
+  .puffs img{width:110vw}
+  .floor{--tw:1000px}.f1{--tw:760px}
+  .js:not(.still) .names li{right:var(--m);max-width:none}
+  .names h3{font-size:1.375rem}
+  .marble,.crew{top:calc(4.4rem + 3svh)}
+  .marble p,.crew p{font-size:min(11vw,7.4svh);line-height:.98}
+  .century h2{top:calc(3.8rem + 1svh)}
+  /* on an upright phone the heading is as wide as the board, so the board hangs from a nail under it */
+  .board::before{left:34%;right:34%;width:auto;height:1.4rem;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(10,20,40,.6) calc(50% - .5px),rgba(10,20,40,.6) calc(50% + .5px),transparent calc(50% + 1px)) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1px),rgba(10,20,40,.6) calc(50% - .5px),rgba(10,20,40,.6) calc(50% + .5px),transparent calc(50% + 1px)) 100% 0/50% 100% no-repeat}
+  .board::after{left:50%;right:auto;bottom:calc(100% + 1.4rem - 4px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#e9eef2;box-shadow:0 1px 2px rgba(6,20,50,.5)}
+  .tp{width:88vw}
+  .night{padding-top:12vh}
+  .night-in{display:block;margin-bottom:4vh}
+  .night h2{font-size:16.4vw;margin-bottom:.3em}
+  .con{display:block;padding:6vh 0 5vh}
+  .con figure{margin:0 .2rem 2.2rem}
+  .con svg{max-height:none}
+  .ln path{stroke-width:.42}.st .co{r:.95}.st .gl{r:5}
+  .con h3{font-size:min(11.4vw,3.6rem)}
+  .con ol{columns:1;font-size:1.125rem}
+  .con li{padding:.36em 0 .36em .3em}
+  .full{font-size:13vw;margin-top:10vh}
+  .sky .pair,.sky .ask{grid-template-columns:1fr}
+}
+@media(min-width:900px) and (max-width:1199px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-width:899px){.con ol{columns:1}}
+
+/* ---- standing still ---- */
+html:not(.js) .stage>:is(.air,.ink,.puffs,.floor,.jet,.tp,.board),.still .stage>:is(.air,.ink,.puffs,.floor,.jet,.tp,.board){display:none}
+html:not(.js) .stage>*,.still .stage>*,html:not(.js) .stage>*>*,.still .stage>*>*{position:static;transform:none;opacity:1;max-width:none;width:auto}
+html:not(.js) :is(.title,.first,.ground,.names,.dates,.marble,.crew,.century h2),.still :is(.title,.first,.ground,.names,.dates,.marble,.crew,.century h2){padding:2.6rem var(--m)}
+html:not(.js) .fly .title,.still .fly .title{padding-top:6.2rem}
+html:not(.js) .stage>.still-bk,.still .stage>.still-bk{display:block;width:min(100%,62rem);height:auto;margin:0 auto}
+/* the rings of the sky, standing still */
+html:not(.js) .title .big,.still .title .big{color:#fff}
+html:not(.js) .fly>.stage,.still .fly>.stage{--r:min(6rem,12vw);background:radial-gradient(circle at 50% min(47.5rem,22rem + 34vw),#fff6dd 0 calc(var(--r)*.9),#ffe3ad calc(var(--r)*.9 + 1px) calc(var(--r)*1.7),#ffcb99 calc(var(--r)*1.7 + 1px) calc(var(--r)*2.5),#ecdcc6 calc(var(--r)*2.5 + 1px) calc(var(--r)*3.3),#b5d3e5 calc(var(--r)*3.3 + 1px) calc(var(--r)*4.2),#3377b5 calc(var(--r)*4.2 + 1px) calc(var(--r)*5.4),#2b6fab calc(var(--r)*5.4 + 1px) calc(var(--r)*7),#2366a1 calc(var(--r)*7 + 1px))}
+html:not(.js) .ground>p,.still .ground>p{margin-bottom:1.6rem}
+html:not(.js) :is(.title .big,.first p,.ground>p),.still :is(.title .big,.first p,.ground>p){max-width:34em;margin-top:1rem}
+html:not(.js) .first h2,.still .first h2{font-size:min(40vw,18rem)}
+html:not(.js) .bi,.still .bi{display:inline-block;width:min(22vw,14rem)}
+html:not(.js) .tar li,.still .tar li{font:700 1.3rem/1.5 Sky,sans-serif}html:not(.js) .tar br,.still .tar br{display:none}
+html:not(.js) :is(.names,.dates) li,.still :is(.names,.dates) li{margin:1.4rem 0}
+html:not(.js) .dates li::before,.still .dates li::before{content:attr(data-a);font:600 1rem Sky,sans-serif}

@@ -1,44 +1,110 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page Not Found (404) | Siddhant Kumar</title>
-  <meta name="robots" content="noindex, follow" />
-  <meta name="description" content="The page you were looking for could not be found. Return to the portfolio of Siddhant Kumar — author, poet, and developer." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230a0f1e'/><text x='50' y='68' text-anchor='middle' font-family='serif' font-size='54' font-weight='700' fill='%23c9a84c'>SK</text></svg>" />
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;
-      font-family:'Cormorant Garamond',Georgia,serif;color:#f4f0e6;background:#060c1a;
-      background-image:radial-gradient(900px 600px at 50% -5%,rgba(30,58,122,.45),transparent 60%)}
-    .code{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(5rem,22vw,11rem);line-height:1;
-      background:linear-gradient(120deg,#e8c87a,#c9a84c,#a07830);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .eyebrow{font-family:'Inter',sans-serif;font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:#c9a84c;margin-bottom:1rem}
-    h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);margin:.6rem 0}
-    p{color:#8090b0;max-width:46ch;margin:0 auto 2rem;font-size:1.15rem;line-height:1.6}
-    .links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-    a.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.14em;
-      text-transform:uppercase;padding:.85rem 1.8rem;border-radius:4px;text-decoration:none;transition:.35s cubic-bezier(.22,1,.36,1)}
-    a.gold{background:linear-gradient(120deg,#c9a84c,#a07830);color:#060c1a;font-weight:600}
-    a.gold:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(201,168,76,.28)}
-    a.outline{border:1px solid #c9a84c;color:#e8c87a}
-    a.outline:hover{background:rgba(201,168,76,.1);transform:translateY(-2px)}
-    a.btn:focus-visible{outline:2px solid #c9a84c;outline-offset:3px}
-  </style>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This page hasn’t been written yet | Siddhant Kumar</title>
+<meta name="description" content="Nothing lives at this address on siddhantkumar.in. The books, the robot and the letters are one click away.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0e2b2c">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+<style>
+body{background:#0e2b2c}
+.lost{position:relative;height:100vh;height:100svh;min-height:32rem;overflow:hidden;color:#f6eedf;background:radial-gradient(80vw 60vh at 50% 78%,#1b4a48,#0e2b2c 72%)}
+.lost-say{position:absolute;z-index:3;left:var(--m);right:var(--m);top:clamp(5rem,12vh,8.5rem);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1rem 5vw;align-items:end;pointer-events:none}
+.lost-say>*{pointer-events:auto}
+.lost h1{font-size:min(7.4vw,13.4vh);line-height:.88}
+.lost-side p{font-size:clamp(1.1875rem,1.5vw,1.6rem);line-height:1.38;max-width:24em}
+.lost-side p+p{margin-top:.9rem}
+.lost-book{position:absolute;left:50%;bottom:clamp(1rem,3.4vh,2.6rem);width:min(92vw,126vh);transform:translateX(-50%)}
+.lost-book picture img{width:100%;height:auto}
+.lost-book::before{content:"";position:absolute;left:2%;right:2%;bottom:-3%;height:16%;background:radial-gradient(50% 50% at 50% 50%,rgba(3,14,15,.62),transparent);z-index:-1}
+.lost canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .35s}
+.lost canvas.gone{opacity:0}
+.lost .mine canvas{cursor:none}
+.lost-side .go:not(:last-child){margin-right:1.05em}
+.lost-pen{position:absolute;left:0;top:0;width:29.1%;max-width:none;pointer-events:none;transform-origin:.61% 98.6%;will-change:transform}
+html:not(.js) .lost-pen,html:not(.js) .lost canvas{display:none}
+.lost-rub{position:absolute;z-index:4;right:var(--m);bottom:max(1.4rem,env(safe-area-inset-bottom))}
+@media(max-aspect-ratio:112/100),(max-width:699px){
+  .lost-say{display:block;top:4.6rem}
+  .lost h1{font-size:min(14.2vw,9.4svh);margin-bottom:.34em}
+  .lost-side p{font-size:clamp(1.0625rem,min(4.6vw,2.7svh),1.7rem);line-height:1.36}
+  .lost-side p+p{margin-top:.6rem}
+  .lost-book{width:min(104vw,74svh);bottom:max(3.1rem,7svh)}
+  .lost-pen{width:30.4%}
+  .lost-rub{right:auto;left:50%;transform:translateX(-50%);bottom:max(.8rem,env(safe-area-inset-bottom));white-space:nowrap}
+}
+@media(max-height:480px){.lost-side p:first-child{display:none}}
+</style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Lost in the Gale</p>
-    <div class="code">404</div>
-    <h1>This page slipped into the silence.</h1>
-    <p>The page you were looking for doesn't exist or has moved. Let's get you back to familiar ground.</p>
-    <div class="links">
-      <a href="/" class="btn gold">Return Home</a>
-      <a href="/#books" class="btn outline">Explore the Books</a>
+<a class="skip" href="#ways">Skip to the links</a>
+<header class="bar">
+  <a class="bar-name" href="/">Siddhant Kumar</a>
+  <nav aria-label="Main"><a href="/#accolades">Accolades</a><a href="/#letters">Letters</a><a href="/#books">Books</a><a href="/projects/rescueweaver.html">RescueWeaver</a><a href="/#ventures">Ventures</a><a href="/contact/">Contact</a></nav>
+  <button type="button" data-toc>Contents</button>
+</header>
+
+<main class="lost" data-bar="paper" data-stage>
+  <div class="lost-say">
+    <h1>This page hasn’t been written yet</h1>
+    <div class="lost-side">
+      <p>Nothing lives at this address. Go back to a page that’s finished, or take the pencil and start this one yourself.</p>
+      <p id="ways"><a class="go" href="/">Home</a> <a class="go" href="/#books">The books</a> <a class="go" href="/projects/rescueweaver.html">RescueWeaver</a> <a class="go" href="/contact/">Write to me</a></p>
     </div>
-  </main>
+  </div>
+  <div class="lost-book">
+    <picture><source media="(max-aspect-ratio:112/100),(max-width:699px)" srcset="/assets/lost/tall.webp" width="966" height="568"><img src="/assets/lost/book.webp" width="1543" height="693" alt="A red book lying open. Pages 404 and 405 are blank." fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <img class="lost-pen" src="/assets/lost/pencil.webp" width="542" height="520" alt="">
+  </div>
+  <button class="go lost-rub" type="button" hidden>Rub it out</button>
+</main>
+
+<script>
+/* a blank page, and a pencil that starts the picture and then waits for you */
+(function(){
+'use strict';
+const S=window.SK,d=document,box=d.querySelector('.lost-book'),pic=box.querySelector('picture img'),cv=box.querySelector('canvas'),c=cv.getContext('2d'),pen=box.querySelector('.lost-pen'),rub=d.querySelector('.lost-rub');
+const QUAD={wide:[[.1137,.0202],[.8882,.0202],[.9766,.8755],[.0253,.8755]],tall:[[.0768,.0187],[.9253,.0187],[.9766,.9373],[.0255,.9373]]};
+let W=0,H=0,Q=1,map=null,mine=false,done=false,run=0,at=[0,0],seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+/* from the flat page to the page lying in the picture */
+const lay=q=>{ const [a,b,e,f]=q.map(p=>[p[0]*W,p[1]*H]),x1=b[0]-e[0],x2=f[0]-e[0],x3=a[0]-b[0]+e[0]-f[0],y1=b[1]-e[1],y2=f[1]-e[1],y3=a[1]-b[1]+e[1]-f[1],D=x1*y2-x2*y1,g=(x3*y2-x2*y3)/D,h=(x1*y3-x3*y1)/D;
+  return (u,v)=>{ const w=g*u+h*v+1; return [((b[0]-a[0]+g*b[0])*u+(f[0]-a[0]+h*f[0])*v+a[0])/w,((b[1]-a[1]+g*b[1])*u+(f[1]-a[1]+h*f[1])*v+a[1])/w] } };
+const hold=(x,y,lift=0,turn=0)=>{ at=[x,y]; const w=pen.offsetWidth,h=pen.offsetHeight,room=(y-lift+H*.035)/(h*1.17),lean=Math.max(0,57-Math.asin(S.clamp(room,.16,1))*57.3); pen.style.transform=`translate3d(${(x-w*.0061+lift*.3).toFixed(1)}px,${(y-h*.986-lift).toFixed(1)}px,0) rotate(${(turn+lean).toFixed(2)}deg)` };
+const line=(a,b,p=1)=>{ const n=Math.hypot(b[0]-a[0],b[1]-a[1]); if(n<.2)return; const t=Math.max(1.1,W*.0021)*p; c.lineCap='round'; for(let k=0;k<3;k++){ c.globalAlpha=.30+rnd()*.12; c.lineWidth=t*(.55+rnd()*.55); const o=()=>(rnd()-.5)*t*.62; c.beginPath(); c.moveTo(a[0]+o(),a[1]+o()); c.lineTo(b[0]+o(),b[1]+o()); c.stroke() } };
+/* the picture it starts: a ridge, a flag, a sun, the sea. It never gets to the end. */
+const wave=(x0,x1,y)=>{ const p=[]; for(let i=0;i<=60;i++){ const t=i/60; p.push([x0+(x1-x0)*t,y-Math.abs(Math.sin(t*(x1-x0)*52))*.03]) } return p };
+const arc=(x,y,r,a,b)=>{ const p=[]; for(let i=0;i<=40;i++){ const t=a+(b-a)*i/40; p.push([x+Math.cos(t)*r,y+Math.sin(t)*r*1.52]) } return p };
+const cloth=(y,x0=.36,x1=.43)=>{ const p=[]; for(let i=0;i<=14;i++){ const t=i/14; p.push([x0+(x1-x0)*t,y-Math.sin(t*6.28)*.012]) } return p };
+const DRAW=[
+  [[.07,.66],[.13,.56],[.165,.60],[.235,.40],[.262,.45],[.285,.42],[.36,.235],[.405,.34],[.425,.32],[.47,.43],[.485,.415],[.535,.36],[.575,.42],[.64,.30],[.70,.44],[.735,.41],[.80,.53],[.823,.522]],
+  [[.314,.345],[.333,.318],[.343,.357],[.361,.326],[.377,.362],[.394,.318]],
+  [[.606,.372],[.622,.354],[.634,.386],[.65,.358],[.668,.367]],
+  [[.36,.235],[.36,.07]],cloth(.076),[[.43,.076],[.43,.146]],cloth(.146).reverse(),cloth(.099),cloth(.123).reverse(),arc(.395,.111,.0052,0,6.3),
+  arc(.80,.225,.042,-2.75,2.95),...[-2.2,-1.45,-.7,.05,.8].map(a=>[[.80+Math.cos(a)*.055,.225+Math.sin(a)*.084],[.80+Math.cos(a)*.071,.225+Math.sin(a)*.108]]),
+  wave(.09,.60,.80),wave(.115,.42,.875)];
+const flat=()=>{ const out=[]; for(const s of DRAW){ out.push({up:1,p:s[0]}); for(let i=1;i<s.length;i++){ const a=s[i-1],b=s[i],n=Math.max(1,Math.round(Math.hypot((b[0]-a[0])*1.52,b[1]-a[1])/.011)); for(let k=1;k<=n;k++)out.push({p:[a[0]+(b[0]-a[0])*k/n+(rnd()-.5)*.0016,a[1]+(b[1]-a[1])*k/n+(rnd()-.5)*.003]}) } } return out };
+function size(){ const r=box.getBoundingClientRect(),w=Math.round(pic.clientWidth),h=Math.round(pic.clientHeight); if(!w||w===W&&h===H)return; W=w; H=h; Q=Math.min(2,devicePixelRatio||1); cv.width=w*Q; cv.height=h*Q; cv.style.width=w+'px'; cv.style.height=h+'px'; const q=QUAD[S.tall()?'tall':'wide']; cv.style.clipPath='polygon('+q.map(p=>(p[0]*100).toFixed(2)+'% '+(p[1]*100).toFixed(2)+'%').join()+')'; c.setTransform(Q,0,0,Q,0,0); c.strokeStyle='#2c2a27'; map=lay(q); start(!!run) }
+function start(now){ const id=++run,P=flat(),X=P.map(o=>map(...o.p)); seed=7; let i=0; mine=false; done=false; box.classList.remove('mine'); rub.hidden=true; c.clearRect(0,0,W,H); hold(...X[0],14);
+  if(S.reduce||now){ for(i=1;i<P.length;i++)if(!P[i].up)line(X[i-1],X[i],.8+rnd()*.4); hold(...X[X.length-1]); done=true; return }
+  let t0=0,last=0,lift=1; const go=t=>{ if(run!==id||mine)return; if(!t0)t0=last=t; let n=Math.max(1,Math.round((t-last)/16.7*2)); last=t; if(t-t0>700)while(n-->0&&i<P.length-1){ i++; if(P[i].up){ lift=1; hold(...X[i],10); n=-5; break } line(X[i-1],X[i],.8+rnd()*.4); lift=0 }
+    hold(X[i][0],X[i][1],lift*8,Math.sin(t/210)*1.6); if(i<P.length-1)requestAnimationFrame(go); else{ hold(...X[i],0,0); done=true } }; requestAnimationFrame(go) }
+/* your turn */
+let down=null; const pt=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top] };
+const take=()=>{ if(!mine){ mine=true; run++; box.classList.add('mine') } };
+cv.addEventListener('pointerdown',e=>{ take(); down=pt(e); try{ cv.setPointerCapture(e.pointerId) }catch(x){} hold(...down); line(down,[down[0]+.6,down[1]+.4],1.1); rub.hidden=false; e.preventDefault() });
+cv.addEventListener('pointermove',e=>{ if(!down){ if(e.pointerType==='mouse'&&(mine||done)){ take(); hold(...pt(e),9) } return } for(const q of (e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){ const p=pt(q),v=Math.hypot(p[0]-down[0],p[1]-down[1]); line(down,p,S.clamp(1.35-v*.02,.7,1.35)); down=p } hold(...down,0,S.clamp(e.movementX*.25,-5,5)) });
+for(const k of ['pointerup','pointercancel'])cv.addEventListener(k,()=>{ down=null; hold(...at,6) });
+rub.addEventListener('click',()=>{ cv.classList.add('gone'); setTimeout(()=>{ c.clearRect(0,0,W,H); cv.classList.remove('gone'); rub.hidden=true },S.reduce?0:360) });
+const ready=()=>pic.complete&&pic.clientWidth?size():pic.addEventListener('load',size,{once:true}); ready(); addEventListener('resize',size); pic.addEventListener('load',size);
+})();
+</script>
 </body>
 </html>

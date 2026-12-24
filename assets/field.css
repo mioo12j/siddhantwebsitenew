@@ -1,0 +1,233 @@
+/* Between the Two Armies: white paper, black ink, a red side and a navy side, and you. */
+body.armies{--red2:#a81f1b;--nav:#143c6e;--och:#e3a535;--pap:#f3f1ec;background:var(--pap);color:#14161a;font-size:1.1875rem;--bar:#14161a}
+.armies h1,.armies h2,.armies h3{font-family:Armies,"Bodoni 72",Didot,"Bodoni MT",Georgia,serif;font-weight:500;letter-spacing:-.03em;font-optical-sizing:auto}
+.armies .stage,.chapters,.wish,.after,.picks,.ranks,.walked{background:var(--pap) url(grain.webp);background-blend-mode:multiply}
+
+/* ---- the middle ---- */
+.disc{position:absolute;left:50%;top:0;width:var(--dw,min(30vw,46vh));aspect-ratio:1;border-radius:50%;background:var(--och) url(grain.webp);background-blend-mode:multiply;box-shadow:0 .2rem .5rem rgba(60,40,0,.22);will-change:transform;opacity:0}
+.title{position:absolute;inset:0;z-index:1;will-change:transform,opacity}
+.title h1{position:absolute;left:var(--m);right:var(--m);top:clamp(4.4rem,10vh,6.6rem);font-size:min(8.45vw,15vh);line-height:.94;white-space:nowrap}
+.title-copy{position:absolute;left:var(--m);bottom:clamp(1.7rem,5vh,3.4rem);max-width:17.5rem;font-size:1.0625rem;line-height:1.42}
+.title-copy .big{font:500 clamp(1.7rem,2.3vw,2.5rem)/1.06 Armies,serif;letter-spacing:-.02em;margin-bottom:.5em}
+@media(min-width:900px) and (max-width:1060px) and (min-height:600px){.title-copy{max-width:16rem}}
+.armies .bk{--bw:min(76vw,122vh);left:57%;top:57%;z-index:4;transform-origin:50% 62%}
+@media(min-width:900px) and (max-width:1240px) and (min-height:600px){.armies .bk{left:61%}} /* a squarish window: the open book stays off the words */
+.army{position:absolute;bottom:3.5vh;height:min(76vh,62vw);width:auto;max-width:none;z-index:3;will-change:transform}
+.army.l{left:-1px}.army.r{right:-1px}
+.js:not(.still) .army.l{transform:translateX(-110%)}.js:not(.still) .army.r{transform:translateX(110%)}
+.fig{position:absolute;left:50%;bottom:2.4vh;height:min(37vh,34vw);width:auto;max-width:none;z-index:5;transform:translateX(-46%);opacity:0;will-change:transform,opacity}
+.grass{position:absolute;left:-6vw;bottom:-1px;width:112vw;height:max(9.8vw,5rem);background:url(field/grass.webp) 50% 100%/auto 100% no-repeat;background-size:100% 100%;z-index:6;will-change:transform;transform:translateY(105%)}
+.grass.far{background-image:url(field/grass-far.webp);z-index:2;height:max(11vw,5.6rem);opacity:.55}
+.volley{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.asked{position:absolute;inset:0;z-index:7;pointer-events:none}
+.js:not(.still) .asked span{position:absolute;left:50%;top:var(--at,17vh);width:min(86vw,11em);transform:translateX(-50%);text-align:center;font-size:clamp(2.6rem,7.6vw,8.6rem);line-height:1.08;text-wrap:balance;opacity:0;will-change:opacity,transform}
+
+/* ---- pick a side ---- */
+.picks{position:relative;z-index:1}
+.picks-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 5vw;align-items:end;padding:22vh var(--m) 12vh}
+.picks-in h2{font-size:clamp(4rem,13.4vw,15rem);line-height:.8;letter-spacing:-.045em}
+.picks-in p{font-size:clamp(1.1875rem,1.55vw,1.7rem);line-height:1.38;max-width:21em}
+.pick{--s:50%;--hq:clamp(13rem,32vh,26rem);position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:var(--hq) minmax(0,1fr) clamp(6.2rem,15.5vh,9rem);background:var(--pap) url(grain.webp);background-blend-mode:multiply;overflow:hidden;box-shadow:0 -1.2rem 2.4rem -1rem rgba(20,22,26,.28)}
+.pick h3{align-self:center;padding:clamp(2.4rem,6vh,4rem) var(--m) 0;font-size:clamp(1.9rem,min(4.1vw,6.2vh),4.7rem);line-height:1.07;max-width:19em}
+.field{position:relative;overflow:hidden;background:var(--nav) url(grain.webp);background-blend-mode:multiply;transition:background-color .3s}
+.side{position:absolute;inset:0;color:#fbf6ea}
+.side.l{background:var(--red2) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,calc(var(--s) + 2.6%) 0,calc(var(--s) - 2.6%) 100%,0 100%);transition:clip-path .9s cubic-bezier(.3,1.25,.4,1);z-index:1}
+.side button{position:absolute;top:0;bottom:0;display:grid;align-content:center;font:500 clamp(2.5rem,6.6vw,7.8rem)/.88 Armies,serif;letter-spacing:-.035em;transition:font-size .7s var(--ease),opacity .4s,left .9s var(--ease),right .9s var(--ease),width .9s var(--ease);outline-offset:-10px}
+.side.l button{left:0;width:var(--s);text-align:left;padding:1rem 1.2rem 1rem var(--m)}
+.side.r button{right:0;width:calc(100% - var(--s));text-align:right;justify-items:end;padding:1rem var(--m) 1rem 1.2rem}
+.side.r{clip-path:none}
+@media(hover:hover){.side.l{transition:clip-path .9s cubic-bezier(.3,1.25,.4,1),filter .3s}.pick:not([data-c]) .side.l:has(button:hover){filter:brightness(1.13)}.pick:not([data-c]) .field:has(.r button:hover){background-color:#1a4a86}.pick:not([data-c]):has(.l button:hover){--s:53%}.pick:not([data-c]):has(.r button:hover){--s:47%}}
+.reply{--fl:clamp(8rem,17vw,17rem);position:absolute;top:0;bottom:0;display:grid;align-content:center;font-size:clamp(1.3rem,2.35vw,2.7rem);line-height:1.27;text-wrap:pretty;opacity:0;pointer-events:none;transition:opacity .3s}
+.side.r .reply{left:var(--s);right:0;padding:1rem var(--m) 1rem calc(var(--fl)*.72 + 3.4vw)}
+.side.l .reply{left:0;right:calc(100% - var(--s));padding:1rem calc(var(--fl)*.72 + 3.4vw) 1rem var(--m)}
+.pick[data-c=l]{--s:32%}.pick[data-c=r]{--s:68%}
+.pick[data-c=l] .l button,.pick[data-c=r] .r button{font-size:clamp(1.7rem,3.3vw,3.9rem)}
+.pick[data-c=l] .r button,.pick[data-c=r] .l button{opacity:0;pointer-events:none}
+.pick[data-c=l] .r .reply,.pick[data-c=r] .l .reply{opacity:1;transition:opacity .6s .75s}
+.shot{position:absolute;z-index:2;width:clamp(8rem,17vw,17rem);max-width:none;left:0;top:0;pointer-events:none}
+.verdict{align-self:center;padding:.6rem var(--m);font-size:clamp(1.1rem,1.5vw,1.6rem);line-height:1.34;position:relative}
+.verdict::before{content:"Press a side.";position:absolute;left:var(--m);top:50%;transform:translateY(-50%);opacity:.72}
+.pick[data-c] .verdict::before{opacity:0}
+.verdict span,.verdict em{opacity:0;transition:opacity .6s}
+.verdict span{font-weight:600}.verdict em{font:italic 500 1em Armies,serif;letter-spacing:0;white-space:nowrap}
+.pick[data-c] .verdict :is(span,em){opacity:1;transition-delay:1.3s}
+
+/* ---- the way you went ---- */
+.walked{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;min-height:100vh;padding:16vh var(--m)}
+.walked h2{font-size:clamp(2.8rem,6.7vw,7.8rem);line-height:.9}
+.walked p{font-size:clamp(1.1875rem,1.55vw,1.7rem);line-height:1.38;margin:1.1em 0 1.4em;max-width:21em}
+.walk{position:relative;height:min(78vh,46rem);background:linear-gradient(90deg,var(--red2) 0 13%,transparent 13% 87%,var(--nav) 87%)}
+.walk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.walk path{fill:none;vector-effect:non-scaling-stroke}
+.mid-line{stroke:#14161a;stroke-width:1.5;stroke-dasharray:2 9;opacity:.5}
+.mine{stroke:#14161a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;transition:d .8s var(--ease)}
+.walk li{position:absolute;transform:translateY(-50%);font:500 clamp(1.1rem,1.7vw,1.9rem)/1 Armies,serif;letter-spacing:-.01em;white-space:nowrap}
+.walk li.l{left:17.5%;color:var(--red2)}.walk li.r{right:17.5%;color:var(--nav)}
+
+/* ---- two ways to lose everything ---- */
+.lose{position:relative;z-index:2;background:var(--pap) url(grain.webp);background-blend-mode:multiply}
+.lose h2{position:absolute;z-index:3;left:var(--m);right:var(--m);top:clamp(4.2rem,13vh,8rem);font-size:clamp(2.6rem,min(6.5vw,11.4vh),7.8rem);line-height:.92;text-align:center;will-change:transform}
+.half{position:absolute;top:38%;bottom:-1px;width:52.6%;color:#fbf6ea;font:500 clamp(2.5rem,6.2vw,7.4rem)/.9 Armies,serif;letter-spacing:-.035em;display:grid;align-content:center;will-change:transform}
+.half span{display:block;max-width:4.7em}
+.half.l{z-index:1;left:0;background:var(--red2) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,90.1% 100%,0 100%);padding-left:var(--m)}
+.half.r{right:0;width:52.9%;background:var(--nav) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(9.9% 0,100% 0,100% 100%,0 100%);padding-right:var(--m);justify-items:end;text-align:right}
+.you{position:absolute;z-index:4;left:50%;bottom:-.4vh;height:min(50vh,36vw);width:auto;max-width:none;transform:translateX(-46%);transform-origin:46% 100%;will-change:transform}
+
+/* ---- the argument: two shadows, and you in the gap ---- */
+.ranks{--bh:31vh;position:relative;z-index:2}
+.ranks header{padding:18vh var(--m) 12vh}
+.ranks h2{font-size:clamp(2rem,4.1vw,4.7rem);line-height:1.07;max-width:15em}
+.ranks header p{margin-top:1.1em;opacity:.8}
+.ranks .stage{overflow:hidden}
+.ranks .disc{--dw:min(47vh,36vw);top:auto;bottom:calc(var(--bh) - 1px);opacity:1;transform:translateX(-50%)}
+.shade{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+.band{position:absolute;z-index:2;bottom:-1px;height:var(--bh)}
+.band.l{left:0;width:50.2%;background:var(--red2) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,85% 100%,0 100%)}
+.band.r{right:0;width:50.2%;background:var(--nav) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,100% 100%,15% 100%)}
+.ranks .you{z-index:4;height:min(27vh,22vw);bottom:0}
+.js:not(.still) .ranks li>*{position:absolute;z-index:3;opacity:0;will-change:opacity,transform}
+.js:not(.still) .ranks h3{left:0;right:0;top:clamp(2.8rem,7.6vh,5.4rem);text-align:center;font-size:clamp(1.6rem,min(3.5vw,5.6vh),4rem);line-height:1}
+.js:not(.still) .ranks li p{bottom:0;height:var(--bh);width:39.5%;display:grid;align-content:center;color:#fbf6ea}
+.js:not(.still) .ranks .l{left:0;padding-left:var(--m)}
+.js:not(.still) .ranks .r{right:0;padding-right:var(--m);text-align:right;justify-items:end}
+.ranks b{display:block;font:500 clamp(2.4rem,6.3vw,7.4rem)/.95 Armies,serif;letter-spacing:-.04em;white-space:nowrap}
+.ranks span{display:block;font-size:clamp(1.1875rem,1.75vw,2rem);line-height:1.3;max-width:20em;margin-top:.45em;text-wrap:balance}
+/* a big phone held sideways: very wide, very low */
+@media(min-width:900px) and (max-height:460px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-height:460px){
+  .armies .bk{--bw:min(66vw,110vh);left:62%;top:61%}
+  .pick{--hq:8.6rem;grid-template-rows:var(--hq) minmax(0,1fr) 4.4rem}.pick h3{padding-top:1.5rem;font-size:1.65rem}
+  .side button{font-size:2.6rem}.pick[data-c=l] .l button,.pick[data-c=r] .r button{font-size:1.6rem}
+  .reply{--fl:8rem;font-size:1.0625rem;line-height:1.25}.verdict{padding:.3rem var(--m);font-size:1rem;line-height:1.25}
+  .ranks{--bh:35vh}.ranks b{font-size:2.3rem}.ranks span{font-size:1.0625rem;line-height:1.22;margin-top:.25em}.js:not(.still) .ranks h3{top:1rem;font-size:1.4rem}
+}
+html:not(.js) .ranks .stage,.still .ranks .stage{height:auto;padding:0 0 8vh}
+html:not(.js) .ranks :is(.disc,.band,.you,.shade),.still .ranks :is(.disc,.band,.you,.shade){display:none}
+html:not(.js) .ranks li,.still .ranks li{display:grid;grid-template-columns:1fr 1fr;gap:1rem clamp(1.2rem,3vw,3.6rem);padding:0 var(--m);margin-bottom:9vh}
+html:not(.js) .ranks h3,.still .ranks h3{grid-column:1/-1;text-align:center;font-size:clamp(1.8rem,3vw,3rem)}
+.still .ranks li canvas{grid-column:1/-1;width:100%;height:56vh}
+html:not(.js) .ranks .l,.still .ranks .l{text-align:right;color:var(--red2)}html:not(.js) .ranks .r,.still .ranks .r{color:var(--nav)}
+html:not(.js) .ranks .l span,.still .ranks .l span{margin-left:auto}
+
+/* ---- seven questions, and a shadow theatre that acts them out ---- */
+.chapters{position:relative;padding:12vh 0 0}
+.chapters>header{padding:0 var(--m) 6vh;text-align:center}
+.chapters h2{font-size:clamp(2.8rem,5.6vw,6.4rem);line-height:1.02}
+.chapters .span{max-width:25em;margin:1.3em auto 0;font-size:clamp(1.1875rem,1.35vw,1.45rem);line-height:1.42;text-wrap:balance}
+.play{position:relative}
+.screen{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.screen canvas,.bowman{position:absolute;inset:0;width:100%;height:100%}
+.seven h3{font-size:calc(clamp(2.2rem,min(4.3vw,7.2vh),4.9rem)*var(--f,1)*var(--f,1));line-height:1.04}
+.seven .q{font:italic 500 calc(clamp(1.1875rem,min(1.62vw,2.75vh),1.85rem)*var(--f,1))/1.24 Armies,serif;letter-spacing:-.005em;margin:calc(.75em*var(--g,1)) 0 calc(1.3em*var(--g,1));text-wrap:pretty}
+.seven ol{list-style:none;font-size:calc(clamp(1rem,min(1.3vw,2.2vh),1.5rem)*var(--f,1));line-height:1.28}
+.seven li{position:relative;counter-increment:c;padding:calc(.34em*var(--g,1)) 0 calc(.34em*var(--g,1)) 2.1em}
+.seven li::before{content:counter(c);position:absolute;left:0;top:calc(.34em*var(--g,1) - .04em);font:500 1.12em/1.2 Armies,serif;color:var(--red2)}
+.seven:nth-of-type(even) li::before{color:var(--nav)}
+.seven li small{display:block;font-size:.9em;line-height:1.34;color:#55534e;margin-top:.12em}
+.seven .cap{font:italic 500 calc(clamp(.94rem,min(1.17vw,2.02vh),1.35rem)*var(--f,1))/1.35 Armies,serif;margin-top:calc(1.3em*var(--g,1));color:#55534e}
+.js:not(.still) .act{display:none}
+/* a very low window: when the list still does not fit, its side notes step back */
+.js:not(.still) :is(.seven.slim .cap,.seven.slimmer li small){display:none}
+@media(min-width:900px),(min-width:700px) and (min-aspect-ratio:3001/2000){
+  .js:not(.still) .seven{position:sticky;top:0;height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;width:32.5vw;margin-left:var(--m);display:grid;align-content:center;padding:4.4rem 0 17vh;opacity:0;pointer-events:none}
+}
+
+/* ---- act as you wish ---- */
+.wish{position:relative;background:var(--pap) url(grain.webp);background-blend-mode:multiply}
+.wish .stage{overflow:hidden}
+.wish .sa{font:400 clamp(1.4rem,min(2.6vw,4.4vh),2.9rem)/1.35 var(--hindi)}
+.wish h2{font-size:clamp(2.7rem,min(6.1vw,10.6vh),7.4rem);line-height:.9;margin-top:.32em}
+.wish h2 span{display:block;will-change:opacity,transform}
+.js:not(.still) .wish-copy{position:absolute;left:70%;top:45.5%;width:max-content;max-width:min(46vw,72vh);transform:translate(-50%,-50%);text-align:center}
+.wish-who{font-size:clamp(1.125rem,1.4vw,1.5rem);line-height:1.42;max-width:29em;margin:0 auto;padding:13vh var(--m) 0;text-align:center}
+.wish blockquote{margin:0 auto;max-width:34em;padding:11vh var(--m) 12vh;text-align:center}
+.wish blockquote p{font:italic 500 clamp(1.45rem,2.3vw,2.5rem)/1.24 Armies,serif;letter-spacing:-.01em}
+
+.after{padding:10vh var(--m) clamp(5rem,14vh,9rem)}
+.armies .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 6vw;max-width:78rem}
+.armies .pair h2,.armies .faq h2{font-size:clamp(2.1rem,3.5vw,3.8rem);line-height:1;margin-bottom:.42em}
+.armies .ded{font:italic 500 clamp(1.3rem,1.85vw,1.95rem)/1.3 Armies,serif}
+.armies .pair p+p{margin-top:1em}
+.armies .ask{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:4rem 7vw;align-items:start;margin-top:clamp(3.8rem,13vh,8rem)}
+.armies .cover{perspective:1500px}
+.armies .cover img{width:min(21rem,60vw);box-shadow:.4rem .5rem 0 -1px #fff,.8rem .9rem 0 -1px #b9b4a8,1.8rem 2.2rem 2.8rem rgba(40,36,28,.35);transform:rotateY(12deg) rotate(-1.4deg);transform-origin:0 50%}
+.armies .faq h3{font:650 1.1875rem/1.3 var(--text);letter-spacing:0}
+.armies .foot{--foot:#2f4f5a}
+
+@media(max-width:699px),(max-width:899px) and (max-aspect-ratio:3/2){
+  .title h1{top:calc(3.7rem + 1svh);font-size:calc((100vw - 2*var(--m))/5.62);line-height:.9;white-space:nowrap}
+  .title h1 span{display:block}
+  .title-copy{right:var(--m);bottom:calc(1.3rem + env(safe-area-inset-bottom));max-width:none}
+  .title-copy .big{font-size:1.6rem}
+  .armies .bk{--bw:134vw;left:50%;top:51.5%}
+  .disc{--dw:62vw}
+  .army{height:47vh;bottom:3vh}
+  .fig{height:27vh}
+  .js:not(.still) .asked span{--at:19vh;font-size:min(14vw,9.6svh);width:92vw}
+  .picks-in{display:block;padding:15vh var(--m) 9vh}
+  .picks-in h2{font-size:26vw;margin-bottom:.32em}
+  .pick{--hq:clamp(11.4rem,35svh,21rem);grid-template-rows:var(--hq) minmax(0,1fr) clamp(8rem,23svh,10.4rem)}
+  .pick h3{font-size:min(8.3vw,4.7svh);padding-top:clamp(1rem,3vh,2rem)}
+  .side button{font-size:min(12.4vw,7.6svh);word-spacing:100vw}
+  .pick[data-c=l] .l button,.pick[data-c=r] .r button{font-size:min(6.4vw,4svh)}
+  .pick[data-c=l]{--s:25%}.pick[data-c=r]{--s:75%}
+  .side.l button{padding-right:.4rem}.side.r button{padding-left:.4rem}
+  .reply{font-size:min(4.95vw,2.95svh);line-height:1.3}
+  .reply{--fl:5.4rem}
+  .side.r .reply{padding:.6rem var(--m) .6rem calc(var(--fl)*.7 + 1rem)}.side.l .reply{padding:.6rem calc(var(--fl)*.7 + 1rem) .6rem var(--m)}
+  .verdict{font-size:1.0625rem;line-height:1.35}
+  .walked{display:block;padding:14vh var(--m)}
+  .walk{height:66vh;margin-top:3rem}
+  .walk li{font-size:1.2rem}
+  .walk li.l{left:19%}.walk li.r{right:19%}
+  .lose h2{top:clamp(4rem,11svh,5.4rem);font-size:min(12.6vw,8.2svh)}
+  .half{top:41%;font-size:min(9.5vw,6.2svh);align-content:start;padding-top:clamp(1.4rem,5svh,3rem);line-height:.96}
+  .half span{max-width:4.4em}
+  .you{height:33svh}
+  .ranks{--bh:38svh}
+  .ranks header{padding:14vh var(--m) 8vh}
+  .ranks h2{font-size:10.2vw}
+  .ranks .disc{--dw:72vw;bottom:calc(var(--bh) + 1.5svh)}
+  .js:not(.still) .ranks h3{top:calc(3.1rem + .6svh);font-size:min(8.6vw,5.2svh)}
+  .js:not(.still) .ranks li p{width:43.5%;align-content:start;padding-top:2.6svh}
+  .ranks b{font-size:min(8.3vw,5.2svh)}
+  .ranks span{font-size:min(4.7vw,2.9svh);line-height:1.3;text-wrap:wrap}
+  .ranks .you{height:18.5svh}
+  .band.l{clip-path:polygon(0 0,100% 0,85% 100%,0 100%)}.band.r{clip-path:polygon(0 0,100% 0,100% 100%,15% 100%)}
+  .still .ranks li canvas{height:42vh}
+  .chapters{padding-top:8vh}
+  .chapters h2{font-size:15vw}
+  .screen{height:50vh;height:50svh;z-index:2;background:var(--pap) url(grain.webp);background-blend-mode:multiply}
+  .seven{padding:7svh var(--m) 9svh;min-height:96vh;min-height:96svh}
+  .seven h3{font-size:min(11.6vw,7svh)}
+  .seven .q{font-size:1.35rem}
+  .seven ol{font-size:1.125rem}
+  .seven .cap{font-size:1.0625rem}
+  .wish .sa{font-size:min(5.7vw,3.6svh)}
+  .wish h2{font-size:min(12vw,7.3svh)}
+  .js:not(.still) .wish h2{max-width:6.3em;margin-inline:auto}
+  .js:not(.still) .wish-copy{left:50%;top:5svh;height:60svh;max-height:min(98vw,60svh);max-width:none;width:92vw;transform:translateX(-50%);display:grid;align-content:center}
+  .armies .pair,.armies .ask{grid-template-columns:1fr}
+}
+
+/* ---- standing still, or no script ---- */
+html:not(.js) .stage>:is(.disc,.army,.volley,.fig,.grass),.still .stage>:is(.disc,.army,.volley,.fig,.grass){display:none}
+html:not(.js) .title,.still .title,html:not(.js) .title>*,.still .title>*,html:not(.js) .asked,.still .asked{position:static;transform:none;opacity:1;max-width:none;white-space:normal}
+html:not(.js) .title,.still .title{padding:6rem var(--m) 2rem}
+html:not(.js) .title-copy,.still .title-copy{max-width:34em;margin-top:1.2rem}
+html:not(.js) .asked,.still .asked{padding:4rem var(--m);font-size:clamp(2rem,5vw,5rem);line-height:1}
+html:not(.js) .pick{position:relative;height:auto;display:block;padding-bottom:3rem}
+html:not(.js) .field{display:grid;grid-template-columns:1fr 1fr;background:none;margin:1.5rem 0}
+html:not(.js) .side{position:relative;inset:auto;clip-path:none!important;padding:1.4rem var(--m)}html:not(.js) .side.r{background:var(--nav)}
+html:not(.js) .side button{position:static;display:block;width:auto!important;padding:0!important;font-size:2.4rem;text-align:left}html:not(.js) .reply{position:static;opacity:1;padding:1rem 0 0!important;font-size:1.125rem}
+html:not(.js) .verdict::before{display:none}html:not(.js) .verdict :is(span,em){opacity:1}
+html:not(.js) .walked{display:none}
+html:not(.js) .lose .stage,.still .lose .stage{height:100vh;overflow:hidden}
+html:not(.js) :is(.screen,.bowman),.still :is(.screen,.bowman){display:none}
+.act{display:block;width:100%;height:auto}
+html:not(.js) .seven,.still .seven{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,6rem);align-items:center;padding:6vh var(--m);min-height:0}
+html:not(.js) .seven:nth-of-type(even) .act,.still .seven:nth-of-type(even) .act{order:2}
+html:not(.js) .wish .stage,.still .wish .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center;padding:12vh var(--m) 0}
+@media(max-width:699px),(max-width:899px) and (max-aspect-ratio:3/2){
+  html:not(.js) .seven,.still .seven,html:not(.js) .wish .stage,.still .wish .stage{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  html:not(.js) .seven:nth-of-type(even) .act,.still .seven:nth-of-type(even) .act{order:0}
+}

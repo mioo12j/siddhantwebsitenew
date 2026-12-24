@@ -1,0 +1,423 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://siddhantkumar.in/#website",
+   "url": "https://siddhantkumar.in/",
+   "name": "Siddhant Kumar",
+   "alternateName": "The Official Website of Siddhant Kumar",
+   "description": "The official website of Siddhant Kumar, poet, author, engineer, founder and researcher from New Delhi, India.",
+   "publisher": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "inLanguage": [
+    "en-IN",
+    "hi-IN"
+   ]
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://siddhantkumar.in/#webpage",
+   "url": "https://siddhantkumar.in/",
+   "name": "Siddhant Kumar: poet, author, engineer, founder, researcher",
+   "isPartOf": {
+    "@id": "https://siddhantkumar.in/#website"
+   },
+   "about": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "mainEntity": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "description": "The official page of Siddhant Kumar: the books, the six-legged rescue robot RescueWeaver, the ventures, the accolades and the letters people have written about the work.",
+   "inLanguage": "en-IN",
+   "primaryImageOfPage": "https://siddhantkumar.in/assets/share.jpg",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".hero .copy",
+     ".rebus"
+    ]
+   },
+   "dateCreated": "2026-07-25T16:20:00+05:30",
+   "dateModified": "2026-12-24"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://siddhantkumar.in/#person",
+   "name": "Siddhant Kumar",
+   "alternateName": [
+    "Siddhant Kumar (author)",
+    "Siddhant Kumar (poet)"
+   ],
+   "url": "https://siddhantkumar.in/",
+   "email": "mailto:sid@siddhantkumar.in",
+   "image": "https://siddhantkumar.in/assets/share.jpg",
+   "jobTitle": [
+    "Poet",
+    "Author",
+    "Engineer",
+    "Founder",
+    "Researcher",
+    "Student"
+   ],
+   "description": "Siddhant Kumar is an Indian poet, author, engineer, founder and researcher from New Delhi, and an India Book of Records 2027 record holder. He wrote the poetry collections 'Guardians in the Gale', 'Sham No Varunah' and 'The Sky Remembers Their Names' and the nonfiction book 'Between the Two Armies', is building RescueWeaver, a 3D-printed six-legged rescue robot, and founded Inspire Talent Hub, Peacock One and Geo Terminal.",
+   "disambiguatingDescription": "The Siddhant Kumar who authored 'Guardians in the Gale' (2025), holds an India Book of Records 2027 record for it, studies at Tagore International School, Vasant Vihar in Delhi, founded Inspire Talent Hub, and builds Peacock One and Geo Terminal. He is not one of the other public figures who share the name.",
+   "gender": "Male",
+   "nationality": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New Delhi",
+    "addressRegion": "Delhi",
+    "addressCountry": "IN"
+   },
+   "knowsLanguage": [
+    "English",
+    "Hindi"
+   ],
+   "alumniOf": {
+    "@type": "EducationalOrganization",
+    "@id": "https://siddhantkumar.in/#school",
+    "name": "Tagore International School, Vasant Vihar",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Vasant Vihar, New Delhi",
+     "addressCountry": "IN"
+    }
+   },
+   "sameAs": [
+    "https://guardians.siddhantkumar.in/",
+    "https://inspiretalenthub.in/",
+    "https://www.amazon.in/Guardians-Gale-Unsung-Breath-Heroes/dp/9367395213"
+   ],
+   "hasOccupation": [
+    {
+     "@type": "Occupation",
+     "name": "Author",
+     "occupationalCategory": "27-3043.00",
+     "description": "Poet and author of the collection 'Guardians in the Gale: The Unsung Breath of Heroes'."
+    },
+    {
+     "@type": "Occupation",
+     "name": "Software Developer",
+     "occupationalCategory": "15-1252.00",
+     "description": "Builds web software, ERP systems (Peacock One), and the Geo Terminal intelligence platform."
+    },
+    {
+     "@type": "Occupation",
+     "name": "Founder",
+     "description": "Founder of Inspire Talent Hub, a national student competition and mentorship platform."
+    }
+   ],
+   "knowsAbout": [
+    "Poetry",
+    "Creative Writing",
+    "Military History",
+    "Geopolitics",
+    "Defence Studies",
+    "Web Development",
+    "Software Engineering",
+    "Artificial Intelligence",
+    "Internet of Things",
+    "Robotics",
+    "Leadership",
+    "Rhetoric",
+    "Graphic Design",
+    "Entrepreneurship"
+   ],
+   "award": [
+    "Featured by the Indian Army (ADGPI) on its official social channels",
+    "India Book of Records 2027 — Official Record Holder, for 'Guardians in the Gale: The Unsung Breath of Heroes'",
+    "Featured in Extraordinary and Plenipotentiary Diplomatist magazine, Vol 14, Issue 6, June 2026 (ISSN 2349-557X)",
+    "Book officially inaugurated by Shri Pushkar Singh Dhami, Hon'ble Chief Minister of Uttarakhand",
+    "Appreciation from the Hon'ble Chief Minister of Uttar Pradesh for 'Guardians in the Gale'",
+    "Appreciation from the Governor of Uttarakhand, Lt. Gen. Gurmit Singh (Retd.)",
+    "Appreciation from General N. S. Raja Subramani, Chief of Defence Staff",
+    "Appreciation from the Chief of the Air Staff, Indian Air Force",
+    "Appreciation from the Governor of Arunachal Pradesh",
+    "Appreciation from the Governor of Gujarat",
+    "Appreciation from Vice Admiral Sameer Saxena, Flag Officer Commanding-in-Chief, Southern Naval Command",
+    "Appreciation from the Ambassador of the State of Eritrea to India",
+    "Personal commendation from Prof. James Engell, Harvard University",
+    "Personal commendation from Prof. David A. B. Miller, FRS FRSE, Stanford University",
+    "Acknowledgement from Buckingham Palace",
+    "2nd Position, National G20 Discourse Competition (2023)"
+   ],
+   "subjectOf": [
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "The Indian Army (ADGPI) features Siddhant Kumar",
+     "url": "https://x.com/adgpi/status/2104980125125312940",
+     "datePublished": "2026-09-28",
+     "text": "The official handle of the Indian Army (ADGPI) featured Siddhant Kumar, author of 'Guardians in the Gale'.",
+     "author": {
+      "@type": "Organization",
+      "name": "Indian Army (ADGPI)",
+      "alternateName": "Additional Directorate General of Public Information",
+      "url": "https://x.com/adgpi"
+     }
+    },
+    {
+     "@type": "SocialMediaPosting",
+     "headline": "The Indian Army (ADGPI) features Siddhant Kumar",
+     "url": "https://www.instagram.com/p/Dd4Qy1oEpLF/",
+     "datePublished": "2026-09-28",
+     "text": "The official handle of the Indian Army (ADGPI) featured Siddhant Kumar, author of 'Guardians in the Gale'.",
+     "author": {
+      "@type": "Organization",
+      "name": "Indian Army (ADGPI)",
+      "alternateName": "Additional Directorate General of Public Information",
+      "url": "https://www.instagram.com/adgpi/"
+     }
+    }
+   ],
+   "hasCredential": [
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Rhetoric: The Art of Persuasive Writing and Public Speaking",
+     "recognizedBy": {
+      "@type": "EducationalOrganization",
+      "name": "HarvardX, Harvard University"
+     },
+     "dateCreated": "2024-09"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Justice — Prof. Michael J. Sandel",
+     "recognizedBy": {
+      "@type": "EducationalOrganization",
+      "name": "HarvardX, Harvard University"
+     },
+     "dateCreated": "2024-05"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Quantum Mechanics — Prof. David A. B. Miller",
+     "recognizedBy": {
+      "@type": "EducationalOrganization",
+      "name": "Stanford University"
+     },
+     "dateCreated": "2026-09"
+    }
+   ],
+   "performerIn": [
+    {
+     "@type": "Event",
+     "name": "Annual Indian Military Heritage Festival",
+     "startDate": "2025-11"
+    },
+    {
+     "@type": "Event",
+     "name": "47th National Conference — Rajyoga Education & Research Foundation",
+     "startDate": "2023-09"
+    }
+   ]
+  },
+  {
+   "@type": "Book",
+   "@id": "https://siddhantkumar.in/#book-guardians",
+   "name": "Guardians in the Gale: The Unsung Breath of Heroes",
+   "author": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "url": "https://guardians.siddhantkumar.in/",
+   "image": "https://siddhantkumar.in/assets/book-cover.jpg",
+   "datePublished": "2025-02",
+   "bookEdition": "First Edition",
+   "bookFormat": "https://schema.org/Paperback",
+   "genre": "Poetry",
+   "inLanguage": "en",
+   "description": "A collection of 21 poems honouring soldiers, military families and intelligence personnel — capturing courage, silence, sacrifice, remembrance and the enduring cost of freedom. An India Book of Records 2027 record-holding work, officially inaugurated by Shri Pushkar Singh Dhami, Hon'ble Chief Minister of Uttarakhand.",
+   "award": "India Book of Records 2027 — Official Record Holder",
+   "releasedEvent": {
+    "@type": "PublicationEvent",
+    "name": "Official inauguration of Guardians in the Gale",
+    "description": "Formally inaugurated by Shri Pushkar Singh Dhami, Hon'ble Chief Minister of Uttarakhand.",
+    "location": {
+     "@type": "Place",
+     "name": "Uttarakhand, India"
+    }
+   },
+   "hasPart": [
+    {
+     "@type": "CreativeWork",
+     "name": "Wings of Vigilance",
+     "genre": "Poem",
+     "author": {
+      "@id": "https://siddhantkumar.in/#person"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "The Eternal Words",
+     "genre": "Poem",
+     "author": {
+      "@id": "https://siddhantkumar.in/#person"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "The Hands That Do Not Tremble",
+     "genre": "Poem",
+     "author": {
+      "@id": "https://siddhantkumar.in/#person"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "The Weight of Sacrifice",
+     "genre": "Poem",
+     "author": {
+      "@id": "https://siddhantkumar.in/#person"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Undying Flames",
+     "genre": "Poem",
+     "author": {
+      "@id": "https://siddhantkumar.in/#person"
+     }
+    }
+   ],
+   "sameAs": "https://www.amazon.in/Guardians-Gale-Unsung-Breath-Heroes/dp/9367395213",
+   "review": []
+  },
+  {
+   "@type": "Book",
+   "@id": "https://siddhantkumar.in/#book-varunah",
+   "name": "Sham No Varunah",
+   "url": "https://siddhantkumar.in/sham-no-varunah/",
+   "author": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "genre": "Poetry",
+   "numberOfPages": "76",
+   "inLanguage": "en",
+   "about": "Tribute to the Indian Navy",
+   "description": "शं नो वरुणः — a forthcoming collection of seventy-six poems in honour of the Indian Navy, one for each year of the service. From the monsoon sailors and the Chola fleets to Independence, the war of 1971, the ships India built and the rescues across the Indian Ocean.",
+   "image": "https://siddhantkumar.in/assets/book-pages/varunah-cover.jpg",
+   "alternativeHeadline": "A Poetry Collection in Honour of the Indian Navy"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://siddhantkumar.in/#book-sky",
+   "name": "The Sky Remembers Their Names",
+   "url": "https://siddhantkumar.in/the-sky-remembers-their-names/",
+   "author": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "genre": "Poetry",
+   "numberOfPages": "94",
+   "inLanguage": "en",
+   "about": "Tribute to the air warriors of the Indian Air Force",
+   "description": "A forthcoming collection of 94 poems in five parts dedicated to the Air Warriors of India, from the history of the Indian Air Force to the people, aircraft and families behind every flight.",
+   "image": "https://siddhantkumar.in/assets/book-pages/sky-cover.jpg",
+   "alternativeHeadline": "A Collection of Poetry Dedicated to the Air Warriors of India"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://siddhantkumar.in/#article-upon-the-mountain",
+   "headline": "Upon the Mountain",
+   "author": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "datePublished": "2026-06",
+   "inLanguage": "en",
+   "description": "A prose-poem on courage, freedom and human resolve, recited at a reception hosted by H.E. Fernando Xavier Bucheli Vargas, Ambassador of Ecuador to India, commemorating the Battle of Pichincha, and published in the Diplomatist magazine's Verse & Voice pages.",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://siddhantkumar.in/assets/diplomatist-cover-vol14-issue6.jpg",
+    "width": 760,
+    "height": 1074,
+    "caption": "Cover of Extraordinary and Plenipotentiary Diplomatist, Volume 14, Issue 6, 2026"
+   },
+   "articleSection": "Verse & Voice",
+   "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "6",
+    "datePublished": "2026-06",
+    "isPartOf": {
+     "@type": "PublicationVolume",
+     "volumeNumber": "14",
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "Extraordinary and Plenipotentiary Diplomatist",
+      "alternateName": "The Diplomatist",
+      "issn": "2349-557X"
+     }
+    }
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://inspiretalenthub.in/#organization",
+   "name": "Inspire Talent Hub",
+   "url": "https://inspiretalenthub.in/",
+   "slogan": "Crafting Tomorrow's Champions",
+   "description": "A national platform encouraging students through competitions, expert mentorship, and merit-based recognition.",
+   "founder": {
+    "@id": "https://siddhantkumar.in/#person"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://siddhantkumar.in/#peacock-one",
+   "name": "Peacock One",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "url": "https://siddhantkumar.in/ventures/peacock-one.html",
+   "description": "A complete ERP ecosystem for businesses — GST filing, invoicing, inventory, accounting and full business management in one platform.",
+   "creator": {
+    "@id": "https://siddhantkumar.in/#person"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://siddhantkumar.in/#geo-terminal",
+   "name": "Geo Terminal",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web",
+   "url": "https://siddhantkumar.in/ventures/geo-terminal.html",
+   "description": "An intelligence platform combining financial markets, geopolitics, defence studies, economics and strategic analysis in a single keyboard-driven terminal.",
+   "creator": {
+    "@id": "https://siddhantkumar.in/#person"
+   }
+  },
+  {
+   "@type": "Book",
+   "@id": "https://siddhantkumar.in/#book-armies",
+   "name": "Between the Two Armies",
+   "alternativeHeadline": "How to Choose When Everything Is at Stake",
+   "url": "https://siddhantkumar.in/between-the-two-armies/",
+   "image": "https://siddhantkumar.in/assets/book-pages/armies-cover.jpg",
+   "author": {
+    "@id": "https://siddhantkumar.in/#person"
+   },
+   "genre": "Nonfiction / Philosophy",
+   "inLanguage": "en",
+   "description": "A draft nonfiction manuscript in 26 chapters and seven parts, exploring choice, courage, conscience, leadership and responsibility through epics, history and psychology."
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://siddhantkumar.in/projects/rescueweaver.html#robot",
+   "name": "RescueWeaver",
+   "url": "https://siddhantkumar.in/projects/rescueweaver.html",
+   "image": "https://siddhantkumar.in/assets/rw/share.jpg",
+   "description": "A 3D-printed six-legged rescue robot, designed to go into collapsed buildings before people do.",
+   "creator": [
+    {
+     "@id": "https://siddhantkumar.in/#person"
+    },
+    {
+     "@type": "Person",
+     "name": "Shaunak"
+    }
+   ]
+  }
+ ]
+}

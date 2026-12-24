@@ -1,0 +1,11 @@
+# Netlify reads this file. Old addresses, sent to where their content is now.
+/about                     /#about                            301
+/book%202/*                /#books                            301
+/projects/categories/*     /projects/                         301
+/projects/p/*              /projects/docs/:splat              301
+/projects/rover            /projects/rescueweaver.html        301!
+/projects/rover.html       /projects/rescueweaver.html        301!
+
+# Short addresses, easy to put on a poster.
+/rescueweaver              /projects/rescueweaver.html        301
+/guardians                 https://guardians.siddhantkumar.in/  301
