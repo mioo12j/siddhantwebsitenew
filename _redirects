@@ -9,3 +9,9 @@
 # Short addresses, easy to put on a poster.
 /rescueweaver              /projects/rescueweaver.html        301
 /guardians                 https://guardians.siddhantkumar.in/  301
+
+# Working files live in the repository. They are not pages, so visitors and search engines get the "page not found" page.
+/_source/*                 /404.html                          404!
+/SEO-NOTES.md              /404.html                          404!
+/projects/_build/*         /404.html                          404!
+/journal/_build/*          /404.html                          404!
