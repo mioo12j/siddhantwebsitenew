@@ -1,6 +1,6 @@
 # SEO Log & Roadmap — siddhantkumar.in
 
-_Last updated: 2026-06-05_
+_Last updated: 2026-12-24_
 
 This file documents the SEO work done across the site and the steps left to climb on Google.
 
@@ -55,3 +55,34 @@ This file documents the SEO work done across the site and the steps left to clim
 4. **Fresh content** — publish real Journal posts on a cadence. New, indexable text targeting phrases like "patriotic poetry book India", "poems about soldiers" pulls in search traffic.
 5. **Amazon / Goodreads** — claim author profiles and link back; these rank highly for your book name and feed buyer intent.
 6. **Target long-tail keywords** in Journal posts (e.g. "poem about a soldier's farewell letter", "Kargil Operation Vijay poem") — lower competition, high relevance.
+
+---
+
+## 🆕 The rebuild, 2026-12-24
+
+**What changed for search**
+
+1. **Every old address still works.** Nothing indexed was moved or removed. `/contact/` is new. The sitemap lists 221 pages with honest dates.
+2. **Titles and descriptions** on the pages that were rebuilt fit what Google shows (about 60 and 155 letters) and each one is different.
+3. **Structured data**: Person, WebSite, ProfilePage, Book, FAQPage, BreadcrumbList, Organization and ContactPage, and now also RescueWeaver as a TechArticle and a CreativeWork. The invented star ratings are gone: Google can penalise a site for ratings nobody gave. The reviews that remain are the real letters.
+4. **Share pictures**: every rebuilt page has its own 1200×630 picture.
+5. **Speed**: no script, font or picture comes from another company's server. The homepage starts with about 2 MB on a phone, and the frames of the pop-up books are fetched only as the reader comes near them. Nothing jumps while loading.
+6. **All the words are in the HTML.** Google reads the poems, the letters and the chapter list without running any script, and so does a reader with scripts switched off.
+7. **For AI search**: `llms.txt` has the facts in plain text.
+8. **Accessibility**: every rebuilt page passes the axe checker, works from the keyboard, and has a quiet version for people who turn animations off.
+
+**Still open**
+
+1. **Official social profiles.** The `Person` data links only to pages that could be confirmed. Add the real Instagram, X and LinkedIn addresses to `sameAs` in `_source/pages/ld.json`; it helps Google see that all of them are the same person.
+2. **Search Console and Bing**: submit `https://siddhantkumar.in/sitemap.xml` again after this goes live, and ask for the homepage and the four book pages to be crawled again.
+3. **Journal**: `gorkha-regiments.html` has no description, and those of `field-marshal-sam-manekshaw.html`, `captain-vikram-batra.html` and `para-sf-surgical-strikes.html` are very short. 234 journal pictures have no width and height, so the text moves a little while they load.
+4. **Build guides**: the 125 guides have no share picture, and the titles and descriptions of many are longer than Google shows.
+
+**How it is published (good to know before changing anything)**
+
+1. **siddhantkumar.in** is served by Netlify from the branch `claude/siddhant-kumar-identity-site-ihc5h5` of this repository. A push to `main` alone does not change the live site. Keep the two the same, or point Netlify at `main` (Site configuration, Build & deploy, Branches).
+2. **guardians.siddhantkumar.in** is a second Netlify site that follows the branch `guardians-book-site`. That branch holds only the Guardians page and its pictures.
+3. **Leave "Pretty URLs" switched on in Netlify.** With it, `/journal`, `/projects` and `/contact` move on to the address with a slash at the end. Without it their pictures and links break.
+4. **`_redirects`** sends every address the site ever had to the page that replaced it, so no link from Google or from another site ends on an error page. Add a line there whenever a page moves.
+5. **`_headers`** lets a returning visitor keep pictures for a day and fonts for a month. So a picture that is swapped for a different one needs a new file name; pages, styles and scripts are always fresh.
+6. Every build of the GitHub Pages workflow in `.github/workflows/` fails, because Pages is not switched on for this repository. It does no harm and can be deleted.

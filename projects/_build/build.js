@@ -1,426 +1,356 @@
-/* ============================================================
-   Project detail page generator — Siddhant Kumar / Projects portal
-   Reads projects-data.js + every projects/_build/content/<slug>.js,
-   writes projects/p/<slug>.html for each, and injects sitemap entries.
-   Rover (A01) is hand-authored and intentionally skipped.
-   Run:  node "projects/_build/build.js"
-   ============================================================ */
+#!/usr/bin/env node
+/* ═══════════════════════════════════════════════════════════════════
+   build.js — generates every project documentation page.
+
+     node projects/_build/build.js
+
+   Outputs
+     projects/docs/<slug>.html      one page per project
+     projects/docs/index.html       documentation portal
+     projects/docs-map.js           slug lookup consumed by projects.js
+     sitemap.xml                    regenerated with the new URLs
+════════════════════════════════════════════════════════════════════ */
 'use strict';
+
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const BUILD_DIR = __dirname;
-const PROJ_DIR = path.resolve(BUILD_DIR, '..');
-const ROOT_DIR = path.resolve(PROJ_DIR, '..');
-const CONTENT_DIR = path.join(BUILD_DIR, 'content');
-const OUT_DIR = path.join(PROJ_DIR, 'p');
+const { renderPage, bomTotal, inr } = require('./lib/render');
+const { normalise } = require('./lib/defaults');
+const { esc } = require('./lib/highlight');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const PROJ = path.join(ROOT, 'projects');
+const OUT = path.join(PROJ, 'docs');
 const SITE = 'https://siddhantkumar.in';
 
-const dataSrc = fs.readFileSync(path.join(PROJ_DIR, 'projects-data.js'), 'utf8');
-const sandbox = {};
-sandbox.window = sandbox;
-vm.createContext(sandbox);
-vm.runInContext(dataSrc, sandbox);
-const ALL = sandbox.ALL_PROJECTS;
-const bySlug = Object.fromEntries(ALL.map(p => [p.slug, p]));
-
-const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-const parasHtml = arr => (arr || []).map(p => `        <p>${p}</p>`).join('\n');
-const listHtml = (arr, cls) => `        <ul class="${cls || ''}">\n${(arr || []).map(li => `          <li>${li}</li>`).join('\n')}\n        </ul>`;
-
-function stepsHtml(arr) {
-  if (!arr || !arr.length) return '';
-  return `        <div class="steps">\n${arr.map((s, i) => `          <div class="step-card"><span class="sn">${i + 1}</span><p>${s}</p></div>`).join('\n')}\n        </div>`;
+/* ── load the shared catalogue (plain browser globals) ─────────── */
+function loadCatalogue() {
+  const src = fs.readFileSync(path.join(PROJ, 'projects-data.js'), 'utf8');
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(src, sandbox);
+  return sandbox.window;
 }
 
-function tableHtml(headers, rows, footRow) {
-  const thead = `<thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>`;
-  const tbody = `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i === r.length - 1 && /^[\d₹$,. ]+$/.test(String(c)) ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  const tfoot = footRow ? `<tfoot><tr>${footRow.map(c => `<td>${c}</td>`).join('')}</tr></tfoot>` : '';
-  return `        <div class="table-wrap"><table class="data-table">${thead}${tbody}${tfoot}</table></div>`;
+/* ── load every documentation data module ──────────────────────── */
+function loadDocs() {
+  const dir = path.join(__dirname, 'data');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter(f => f.endsWith('.js'))
+    .sort()
+    .flatMap(f => {
+      const mod = require(path.join(dir, f));
+      return Array.isArray(mod) ? mod : (mod.projects || []);
+    });
 }
 
-function faqHtml(faqs) {
-  if (!faqs || !faqs.length) return '';
-  return `        <div class="faq-list">\n${faqs.map(f => `          <details class="faq-item"><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('\n')}\n        </div>`;
+const slugify = (s) => String(s).toLowerCase()
+  .replace(/&/g, ' and ').replace(/\+/g, ' plus ')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const catSlug = (c) => slugify(c);
+
+/* accent palette per top-level domain */
+const ACCENTS = {
+  iot: { c: '#22d3ee', l: '#67e8f9', rgb: '34,211,238' },
+  ai: { c: '#818cf8', l: '#a5b4fc', rgb: '129,140,248' },
+  robotics: { c: '#34d399', l: '#6ee7b7', rgb: '52,211,153' },
+  electronics: { c: '#fbbf24', l: '#fcd34d', rgb: '251,191,36' },
+};
+
+function main() {
+  const cat = loadCatalogue();
+  const all = cat.ALL_PROJECTS || [];
+  const byNo = new Map(all.map(p => [p.no, p]));
+
+  const docs = loadDocs();
+  const seenSlug = new Set();
+  const missing = [];
+
+  /* merge catalogue metadata into each documentation spec */
+  const specs = docs.map(d => {
+    const base = byNo.get(d.id) || {};
+    const merged = Object.assign({}, base, d, {
+      no: d.id,
+      title: d.title || base.title,
+      cat: d.cat || base.cat,
+      desc: base.desc || d.tagline,
+      tags: d.tags || base.tags || [],
+    });
+    merged.slug = merged.slug || slugify(merged.title);
+    if (seenSlug.has(merged.slug)) throw new Error('Duplicate slug: ' + merged.slug);
+    seenSlug.add(merged.slug);
+    if (!byNo.has(d.id)) missing.push(d.id);
+    return normalise(merged);
+  });
+
+  /* keep catalogue order (IoT 001-100, then AI A01-A25) */
+  const order = new Map(all.map((p, i) => [p.no, i]));
+  specs.sort((a, b) => (order.get(a.no) ?? 999) - (order.get(b.no) ?? 999));
+
+  if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
+
+  const now = new Date();
+  const modified = now.toISOString().slice(0, 10);
+  const modifiedLabel = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const published = '2026-02-14';
+
+  /* ── render each page ────────────────────────────────────────── */
+  specs.forEach((spec, i) => {
+    const sameCat = specs.filter(s => s.cat === spec.cat && s.slug !== spec.slug);
+    const others = specs.filter(s => s.cat !== spec.cat && s.domainKey === spec.domainKey && s.slug !== spec.slug);
+    const related = sameCat.slice(0, 3)
+      .concat(others.slice(0, Math.max(0, 3 - sameCat.length)))
+      .slice(0, 3)
+      .map(s => ({ slug: s.slug, title: s.title, cat: s.cat, desc: s.desc || s.tagline.replace(/<[^>]+>/g, '').slice(0, 120) }));
+
+    const html = renderPage(spec, {
+      prev: specs[i - 1] ? { slug: specs[i - 1].slug, title: specs[i - 1].title } : null,
+      next: specs[i + 1] ? { slug: specs[i + 1].slug, title: specs[i + 1].title } : null,
+      related,
+      accent: ACCENTS[spec.domainKey || 'iot'] || ACCENTS.iot,
+      catSlug: catSlug(spec.cat),
+      published, modified, modifiedLabel,
+      total: all.length,
+    });
+    fs.writeFileSync(path.join(OUT, spec.slug + '.html'), html);
+  });
+
+  /* ── documentation portal ────────────────────────────────────── */
+  fs.writeFileSync(path.join(OUT, 'index.html'), renderIndex(specs, all, { modified, modifiedLabel }));
+
+  /* ── slug map for the project grid ───────────────────────────── */
+  const map = {};
+  specs.forEach(s => { map[s.no] = s.slug; });
+  writeDocsMap(map);
+
+  /* ── sitemap ─────────────────────────────────────────────────── */
+  writeSitemap(specs, modified);
+
+  console.log(`✓ ${specs.length} documentation pages written to projects/docs/`);
+  console.log(`✓ docs-map.js covers ${Object.keys(map).length} of ${all.length} catalogue entries`);
+  const undocumented = all.filter(p => !map[p.no]);
+  if (undocumented.length) {
+    console.log(`… ${undocumented.length} still undocumented: ${undocumented.slice(0, 10).map(p => p.no).join(', ')}${undocumented.length > 10 ? ' …' : ''}`);
+  }
+  if (missing.length) console.log(`! doc ids not present in the catalogue: ${missing.join(', ')}`);
 }
 
-function diagramBox(icon, title, caption) {
-  return `        <div class="diagram-box reveal-up">
-          <div class="db-icon" aria-hidden="true">${icon}</div>
-          <h4>${esc(title)}</h4>
-          <p>${caption}</p>
-        </div>`;
-}
+/* ── documentation portal page ─────────────────────────────────── */
+function renderIndex(specs, all, ctx) {
+  const cats = [];
+  specs.forEach(s => { if (!cats.includes(s.cat)) cats.push(s.cat); });
 
-function galleryPlaceholder(n, label) {
-  return `        <div class="gallery-grid">\n${Array.from({ length: n }, (_, i) => `          <div class="gallery-tile" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#8090b0" stroke-width="1.4"/><circle cx="9" cy="10" r="1.6" stroke="#8090b0" stroke-width="1.4"/><path d="M21 16l-5.5-5-4 4-2.5-2L3 17" stroke="#8090b0" stroke-width="1.4"/></svg><span>${label} ${i + 1}</span></div>`).join('\n')}\n        </div>`;
-}
+  const groups = cats.map(c => ({
+    cat: c, slug: catSlug(c),
+    items: specs.filter(s => s.cat === c),
+  }));
 
-function relatedHtml(slugs) {
-  const items = (slugs || []).map(s => bySlug[s]).filter(Boolean);
-  if (!items.length) return '<p style="color:var(--slate);font-size:.9rem">Related projects will be linked here as the library grows.</p>';
-  return `        <div class="related-grid">\n${items.map(p => {
-    const href = p.url === 'rover.html' ? '../rover.html' : '../' + p.url;
-    return `          <a class="related-card reveal-up" href="${href}">
-            <span class="rc-cat">${esc(p.cat)}</span>
-            <h4>${esc(p.title)}</h4>
-            <p>${esc(p.desc)}</p>
-            <span class="rc-more">View project →</span>
-          </a>`;
-  }).join('\n')}\n        </div>`;
-}
-
-function tocHtml(items) {
-  return `      <nav class="toc-bar" aria-label="On this page">\n${items.map(([id, label]) => `        <a href="#${id}">${label}</a>`).join('\n')}\n      </nav>`;
-}
-
-function section(id, label, title, body) {
-  return `\n    <section class="pd-section" id="${id}" aria-labelledby="${id}-h">
-      <div class="container">
-        <div class="shead reveal-up">
-          <span class="lbl">${esc(label)}</span>
-          <h2 id="${id}-h">${title}</h2>
-        </div>
-        <div class="pd-prose reveal-up">
-${body}
-        </div>
-      </div>
-    </section>`;
-}
-
-function pageHtml(p, c) {
-  const url = `${SITE}/projects/p/${p.slug}.html`;
-  const isAI = p.no.startsWith('A');
-  const hubHref = isAI ? '../ai.html' : '../iot.html';
-  const hubLabel = isAI ? 'AI & Advanced' : 'IoT';
-  const accent = isAI ? '#818cf8' : '#22d3ee';
-  const accentLight = isAI ? '#a5b4fc' : '#67e8f9';
-  const accentRgb = isAI ? '129,140,248' : '34,211,238';
-
-  const costLine = c.estimatedCost
-    ? `₹${c.estimatedCost.low}–₹${c.estimatedCost.high}${c.estimatedCost.note ? ' · ' + c.estimatedCost.note : ''}`
-    : 'See Bill of Materials';
-
-  const metaChips = `
-        <div class="meta-chips reveal-up" style="--delay:.2s">
-          <span class="meta-chip level-${p.level}">${p.level}</span>
-          <span class="meta-chip">${esc(p.cat)}</span>
-          ${(p.domains || []).filter(d => !['IoT', 'AI', 'Electronics'].includes(d)).map(d => `<span class="meta-chip">${esc(d.replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span>`).join('\n          ')}
-          <span class="meta-chip">Est. Cost: ${costLine}</span>
-        </div>`;
-
-  const toc = tocHtml([
-    ['introduction', 'Introduction'],
-    ['problem', 'Problem & Applications'],
-    ['working', 'Working Principle'],
-    ['architecture', 'Architecture'],
-    ['components', 'Components & BOM'],
-    ['tools', 'Tools & Software'],
-    ['power-wiring', 'Power & Wiring'],
-    ['build', 'Build Guide'],
-    ['testing', 'Testing & Calibration'],
-    ['troubleshooting', 'Troubleshooting & Safety'],
-    ['performance', 'Performance'],
-    ['faq', 'FAQ'],
-    ['conclusion', 'Conclusion'],
-    ['related', 'Related Projects'],
-    ['resources', 'Resources']
-  ]);
-
-  const componentsTable = tableHtml(
-    ['Component', 'Qty', 'Notes'],
-    (c.components || []).map(x => [esc(x.name), esc(String(x.qty)), x.note || ''])
-  );
-  const bomTable = tableHtml(
-    ['Item', 'Qty', 'Specification', 'Est. Cost (₹)'],
-    (c.bom || []).map(x => [esc(x.item), esc(String(x.qty)), x.specNote || '', esc(String(x.estCostINR))]),
-    c.estimatedCost ? ['Total (approx.)', '', '', `₹${c.estimatedCost.low}–₹${c.estimatedCost.high}`] : null
-  );
-  const specsTable = (c.specifications && c.specifications.length)
-    ? tableHtml(['Parameter', 'Detail'], c.specifications.map(x => [esc(x.name), x.detail]))
-    : '';
-  const troubleshootTable = tableHtml(
-    ['Symptom', 'Likely Cause & Fix'],
-    (c.troubleshooting || []).map(x => [esc(x.issue), x.fix])
-  );
+  const totalCost = specs.reduce((n, s) => n + bomTotal(s), 0);
 
   return `<!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>${esc(c.metaTitle)}</title>
-  <meta name="title" content="${esc(c.metaTitle)}" />
-  <meta name="description" content="${esc(c.metaDescription)}" />
-  <meta name="keywords" content="${esc(c.keywords)}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Documentation Library — ${specs.length} Full Build Guides | Siddhant Kumar</title>
+  <meta name="description" content="A searchable documentation library of ${specs.length} engineering build guides — IoT, AI, robotics and electronics. Every guide carries a bill of materials, wiring diagram, working principle, complete annotated source code, testing procedure and troubleshooting." />
+  <meta name="keywords" content="project documentation, IoT project guides, AI project tutorials, robotics build guides, electronics projects, Arduino, ESP32, Raspberry Pi, source code, circuit diagram" />
   <meta name="author" content="Siddhant Kumar" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0a0f1e" />
-  <link rel="canonical" href="${url}" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Siddhant Kumar" />
-  <meta property="og:url" content="${url}" />
-  <meta property="og:title" content="${esc(c.metaTitle)}" />
-  <meta property="og:description" content="${esc(c.metaDescription)}" />
+  <meta name="theme-color" content="#060c1a" />
+  <link rel="canonical" href="${SITE}/projects/docs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${SITE}/projects/docs/" />
+  <meta property="og:title" content="Project Documentation Library — ${specs.length} Full Build Guides" />
+  <meta property="og:description" content="Bill of materials, circuit diagrams, complete source code and troubleshooting for every project." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${esc(c.metaTitle)}" />
-  <meta name="twitter:description" content="${esc(c.metaDescription)}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230a0f1e'/><text x='50' y='68' text-anchor='middle' font-family='serif' font-size='52' font-weight='700' fill='%23${accent.replace('#', '')}'>SK</text></svg>" />
-  <link rel="stylesheet" href="../projects.css" />
-  <link rel="stylesheet" href="../project-detail.css" />
-
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"TechArticle","headline":${JSON.stringify(p.title)},"description":${JSON.stringify(c.metaDescription)},"about":${JSON.stringify(p.cat)},"proficiencyLevel":${JSON.stringify(p.level)},"author":{"@type":"Person","name":"Siddhant Kumar","url":"${SITE}/"},"publisher":{"@type":"Person","name":"Siddhant Kumar"},"mainEntityOfPage":"${url}","keywords":${JSON.stringify(c.keywords)}}
-  </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Siddhant Kumar","item":"${SITE}/"},
-    {"@type":"ListItem","position":2,"name":"Projects","item":"${SITE}/projects/"},
-    {"@type":"ListItem","position":3,"name":"${hubLabel}","item":"${SITE}/projects/${isAI ? 'ai' : 'iot'}.html"},
-    {"@type":"ListItem","position":4,"name":${JSON.stringify(p.title)}}
-  ]}
-  </script>
-  ${c.faqs && c.faqs.length ? `<script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":${JSON.stringify((c.faqs || []).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })))}}
-  </script>` : ''}
-  <style>:root{--acc:${accent};--acc-light:${accentLight};--acc-rgb:${accentRgb}}</style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="../doc.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23060c1a'/><text x='50' y='68' text-anchor='middle' font-size='50'>📚</text></svg>" />
+  <script>(function(){try{var t=localStorage.getItem('sk-doc-theme');
+    if(!t)t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+    if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: 'Project Documentation Library',
+    url: SITE + '/projects/docs/',
+    description: `Documentation library of ${specs.length} engineering build guides across IoT, AI, robotics and electronics.`,
+    author: { '@type': 'Person', name: 'Siddhant Kumar', url: SITE + '/' },
+    hasPart: specs.map(s => ({ '@type': 'TechArticle', name: s.title, url: `${SITE}/projects/docs/${s.slug}.html` })),
+  })}</script>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="readprog" aria-hidden="true"></div>
 
-  <a href="#main" class="skip-link">Skip to content</a>
-  <div id="cursor" aria-hidden="true"></div>
-  <div id="cursor-trail" aria-hidden="true"></div>
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <header class="topnav" id="topnav">
-    <nav class="nav-inner" aria-label="Main navigation">
-      <a href="../../index.html" class="brand" aria-label="Back to Siddhant Kumar's portfolio">
-        <span class="mono">SK</span><span>Siddhant Kumar</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="navMenu">
-        <li><a href="../../index.html">Portfolio</a></li>
-        <li><a href="../">All Projects</a></li>
-        <li><a href="../iot.html">IoT</a></li>
-        <li><a href="../ai.html">AI &amp; Advanced</a></li>
-        <li><a href="../categories/">Categories</a></li>
-        <li><a href="../../index.html#contact" class="nav-cta">Work With Me</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="phero pd-hero" style="padding-bottom:1rem">
-      <canvas id="bgCanvas" aria-hidden="true"></canvas>
-      <div class="container phero-inner">
-        <p class="crumbs"><a href="../../index.html">Home</a> / <a href="../">Projects</a> / <a href="${hubHref}">${esc(hubLabel)}</a> / ${esc(p.title)}</p>
-        <span class="eyebrow">${esc(p.cat)} · Project Guide</span>
-        <h1>${c.h1 || esc(p.title)}</h1>
-        <p class="lead">${c.overview}</p>
-${metaChips}
-      </div>
-    </section>
-
-${toc}
-
-${section('introduction', 'Introduction', 'Introduction &amp; Objectives', `${parasHtml(c.introduction)}
-${c.objectives && c.objectives.length ? `        <h3>Objectives</h3>\n${listHtml(c.objectives, 'pill-list')}` : ''}`)}
-
-${section('problem', 'Context', 'Problem Statement &amp; Applications', `        <h3>Problem Statement</h3>
-${parasHtml(c.problemStatement)}
-        <h3>Applications</h3>
-${listHtml(c.applications, 'pill-list good')}
-        <h3>Real-World Use Cases</h3>
-${parasHtml(c.useCases)}`)}
-
-${section('working', 'How It Works', 'Working Principle', `${parasHtml(c.workingPrinciple)}
-${diagramBox('<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 18l4-8 4 4 4-9 4 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'Flowchart — ' + p.title, 'A step-by-step logic flowchart for this build will be added here. Until then, follow the Working Principle and Algorithm Explanation sections below for the full decision logic.')}`)}
-
-${section('architecture', 'Design', 'System Architecture &amp; Design Methodology', `${parasHtml(c.systemArchitecture)}
-${diagramBox('<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>', 'Block Diagram — ' + p.title, 'A labelled system block diagram showing the sensor, controller, connectivity and output stages will be added here as the build documentation is illustrated.')}
-        <h3>Design Methodology</h3>
-${parasHtml(c.designMethodology)}
-        <h3>Hardware Architecture</h3>
-${parasHtml(c.hardwareArchitecture)}
-        <h3>Software Architecture</h3>
-${parasHtml(c.softwareArchitecture)}
-${diagramBox('<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>', 'Circuit Diagram — ' + p.title, 'A full schematic showing pin-level wiring between every component will be added here. Use the Wiring Explanation section below for the complete connection reference in the meantime.')}`)}
-
-${section('components', 'Build List', 'Components &amp; Bill of Materials', `        <h3>Components Required</h3>
-${componentsTable}
-        <h3>Complete Bill of Materials</h3>
-${bomTable}
-        ${specsTable ? `<h3>Component Specifications</h3>\n${specsTable}` : ''}
-        <h3>Estimated Cost</h3>
-        <p>${c.estimatedCost ? `A complete build typically costs <strong>₹${c.estimatedCost.low}–₹${c.estimatedCost.high}</strong> (approximate, India retail pricing).${c.estimatedCost.note ? ' ' + c.estimatedCost.note : ''} Prices vary by supplier, region and whether parts are sourced individually or as a kit.` : 'See the Bill of Materials table above for a full cost breakdown.'}</p>`)}
-
-${section('tools', 'Setup', 'Tools &amp; Software', `        <h3>Tools Required</h3>
-${listHtml(c.tools)}
-        <h3>Software Used</h3>
-${listHtml(c.software)}
-        <h3>Programming Language(s)</h3>
-${listHtml(c.languages)}
-        <h3>IDE Used</h3>
-${listHtml(c.ide)}
-        <h3>Libraries Used</h3>
-${listHtml(c.libraries)}
-        <h3>Communication Protocols</h3>
-${listHtml(c.protocols)}`)}
-
-${section('power-wiring', 'Electrical', 'Power Requirements &amp; Wiring', `        <h3>Power Requirements</h3>
-${parasHtml(c.power)}
-        <h3>Wiring Explanation</h3>
-${parasHtml(c.wiring)}`)}
-
-${section('build', 'Build It', 'Assembly &amp; Implementation Guide', `        <h3>Assembly Process</h3>
-${stepsHtml(c.assembly)}
-        <h3>Step-by-Step Implementation Guide</h3>
-${stepsHtml(c.implementation)}
-        <h3>Coding Methodology</h3>
-${parasHtml(c.codingMethodology)}
-        <h3>Algorithm Explanation</h3>
-${parasHtml(c.algorithm)}`)}
-
-${section('testing', 'Verify', 'Testing, Calibration &amp; Results', `        <h3>Testing Methodology</h3>
-${parasHtml(c.testing)}
-        <h3>Calibration Process</h3>
-${parasHtml(c.calibration)}
-        <h3>Sample Output</h3>
-${parasHtml(c.sampleOutput)}
-        <h3>Expected Results</h3>
-${listHtml(c.expectedResults, 'pill-list good')}`)}
-
-${section('troubleshooting', 'Fix It', 'Troubleshooting, Mistakes &amp; Safety', `        <h3>Troubleshooting Guide</h3>
-${troubleshootTable}
-        <h3>Common Mistakes</h3>
-${listHtml(c.commonMistakes, 'pill-list warn')}
-        <h3>Safety Precautions</h3>
-${listHtml(c.safety, 'pill-list warn')}`)}
-
-${section('performance', 'Evaluate', 'Performance Analysis', `${parasHtml(c.performance)}
-        <div class="two-col">
-          <div class="advantages"><h4>Advantages</h4>${listHtml(c.advantages)}</div>
-          <div class="limitations"><h4>Limitations</h4>${listHtml(c.limitations)}</div>
-        </div>
-        <h3>Future Improvements</h3>
-${listHtml(c.future)}`)}
-
-${section('faq', 'FAQ', 'Frequently Asked Questions', faqHtml(c.faqs))}
-
-${section('conclusion', 'Wrap-Up', 'Conclusion', `${parasHtml(c.conclusion)}
-        <h3>References</h3>
-        <ol class="ref-list">${(c.references || []).map(r => `<li>${r}</li>`).join('')}</ol>`)}
-
-    <section class="pd-section" id="related" aria-labelledby="related-h">
-      <div class="container">
-        <div class="shead reveal-up">
-          <span class="lbl">Keep Building</span>
-          <h2 id="related-h">Related Projects</h2>
-        </div>
-${relatedHtml(c.relatedSlugs)}
-      </div>
-    </section>
-
-    <section class="pd-section" id="resources" aria-labelledby="resources-h" style="border-bottom:0">
-      <div class="container">
-        <div class="shead reveal-up">
-          <span class="lbl">More</span>
-          <h2 id="resources-h">Gallery, Code &amp; Downloads</h2>
-        </div>
-        <div class="resource-grid reveal-up">
-          <div class="resource-card"><div class="rc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 12A10 10 0 1 1 12 2" stroke="currentColor" stroke-width="1.6"/><path d="M22 12a10 10 0 0 0-10-10v10z" fill="currentColor" opacity=".25"/></svg></div><h4>Source Code &amp; GitHub</h4><p>A public repository with the full firmware/software for this build will be linked here once published. Until then, follow the Coding Methodology and Algorithm Explanation sections above.</p></div>
-          <div class="resource-card"><div class="rc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 3v4a1 1 0 0 0 1 1h4M6 3h8l6 6v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5"/></svg></div><h4>Full Documentation (PDF)</h4><p>A downloadable build report — suitable for a lab submission or personal reference — is planned for this project.</p></div>
-          <div class="resource-card"><div class="rc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M23 7l-7 5 7 5V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="1" y="5" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/></svg></div><h4>Video Demonstration</h4><p>A build walkthrough and working demo video will be embedded here as the project is filmed.</p></div>
-          <div class="resource-card"><div class="rc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Download Kit</h4><p>Schematic files, BOM spreadsheet and firmware archive will be made downloadable here once the build is finalised.</p></div>
-        </div>
-        <h3 style="font-family:var(--f-display);font-size:1.15rem;color:var(--ivory);margin:2.2rem 0 .5rem">Gallery</h3>
-${galleryPlaceholder(4, 'Build photo')}
-      </div>
-    </section>
-
-    <section class="proj-section" style="padding-top:0">
-      <div class="container">
-        <div class="cta-band reveal-up">
-          <span class="eyebrow" style="justify-content:center">Build Along</span>
-          <h2>Questions About<br/><em>This Build?</em></h2>
-          <p>Get in touch, or explore more ${esc(hubLabel)} projects in the library.</p>
-          <a class="btn" href="../../index.html#contact"><span>Start a Conversation</span>
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="mono" aria-hidden="true">SK</div>
-      <p><strong>${esc(p.title)}</strong> — a project guide by Siddhant Kumar</p>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="../../index.html">Portfolio</a>
-        <a href="../">All Projects</a>
-        <a href="../iot.html">IoT</a>
-        <a href="../ai.html">AI &amp; Advanced</a>
-        <a href="../categories/">Categories</a>
-        <a href="../../index.html#contact">Contact</a>
-      </nav>
-      <p>&copy; <span id="year">2026</span> Siddhant Kumar. All rights reserved.</p>
+<header class="docnav">
+  <div class="docnav-in">
+    <a href="../../index.html" class="brand"><span class="mono" aria-hidden="true">SK</span><span>Siddhant Kumar</span></a>
+    <ul class="docnav-links">
+      <li><a href="../index.html">All Projects</a></li>
+      <li><a href="../iot.html">IoT</a></li>
+      <li><a href="../ai.html">AI &amp; Advanced</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+    </ul>
+    <div class="docnav-tools">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Toggle light / dark">
+        <svg class="t-light" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="t-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-  </footer>
+  </div>
+</header>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 15V5M6 9l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
+<main id="main">
+  <div class="doc-hero">
+    <div class="doc-hero-in">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a><span class="sep">/</span>
+        <a href="../index.html">Projects</a><span class="sep">/</span>
+        <span aria-current="page">Documentation</span>
+      </nav>
+      <span class="kicker">Documentation Library</span>
+      <h1>Every project, <span class="grad">documented properly</span></h1>
+      <p class="tagline">Not a gallery of cards — a working reference. Each guide carries a costed bill of materials,
+        a wiring schematic, the working principle, complete annotated source code, a calibration and testing procedure,
+        and the troubleshooting notes you actually need at 1 a.m. when it will not boot.</p>
+      <div class="infopanel">
+        <dl>
+          <div class="infocell"><dt>Documented builds</dt><dd>${specs.length}</dd></div>
+          <div class="infocell"><dt>Catalogue size</dt><dd>${all.length} projects</dd></div>
+          <div class="infocell"><dt>Categories</dt><dd>${cats.length}</dd></div>
+          <div class="infocell"><dt>Total parts value</dt><dd>${inr(totalCost)}</dd></div>
+          <div class="infocell"><dt>Last built</dt><dd>${esc(ctx.modifiedLabel)}</dd></div>
+        </dl>
+      </div>
+      <div class="toc-search" style="max-width:440px;margin-top:1.4rem">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="docSearch" placeholder="Search all guides — try &ldquo;solar&rdquo;, &ldquo;MQTT&rdquo;, &ldquo;YOLO&rdquo;…" aria-label="Search documentation" />
+      </div>
+      <p id="docCount" class="tagline" style="margin-top:.7rem;font-size:.85rem">${specs.length} guides</p>
+    </div>
+  </div>
 
-  <script src="../projects.js"></script>
+  <div class="container" style="padding:2.4rem 0 3rem">
+    ${groups.map(g => `<section id="${g.slug}" class="docgroup" style="margin-bottom:2.6rem">
+      <h2 style="font-family:var(--f-display);font-size:1.5rem;margin-bottom:.2rem">${esc(g.cat)}</h2>
+      <p style="color:var(--fg-mute);font-size:.85rem;margin-bottom:1rem">${g.items.length} guide${g.items.length === 1 ? '' : 's'}</p>
+      <div class="relgrid">
+        ${g.items.map(s => `<a class="relcard doc-item" href="${s.slug}.html"
+          data-search="${esc((s.title + ' ' + s.cat + ' ' + (s.tags || []).join(' ') + ' ' + (s.keywords || []).join(' ')).toLowerCase())}">
+          <span class="rc">${esc(s.no)} · ${esc(s.difficulty)}</span>
+          <h4>${esc(s.title)}</h4>
+          <p>${esc((s.desc || '').slice(0, 118))}</p>
+        </a>`).join('')}
+      </div>
+    </section>`).join('')}
+    <p id="noResults" style="display:none;color:var(--fg-mute)">No guide matches that search. Try a component name, a protocol, or a category.</p>
+  </div>
+</main>
+
+<footer class="doc-footer">
+  <div class="container">
+    <div class="mono" aria-hidden="true">SK</div>
+    <p><strong>Project Documentation Library</strong> — ${specs.length} full build guides by Siddhant Kumar.</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="../../index.html">Portfolio</a><a href="../index.html">All Projects</a>
+      <a href="../iot.html">IoT</a><a href="../ai.html">AI &amp; Advanced</a>
+      <a href="../../journal/index.html">Journal</a><a href="../../index.html#contact">Contact</a>
+    </nav>
+    <p>&copy; <span class="yr">2026</span> Siddhant Kumar. Documentation published for educational use.</p>
+  </div>
+</footer>
+
+<script src="../doc.js" defer></script>
+<script>
+(function(){
+  var input=document.getElementById('docSearch');
+  if(!input)return;
+  var items=[].slice.call(document.querySelectorAll('.doc-item'));
+  var groups=[].slice.call(document.querySelectorAll('.docgroup'));
+  var count=document.getElementById('docCount');
+  var none=document.getElementById('noResults');
+  var t;
+  input.addEventListener('input',function(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      var q=input.value.trim().toLowerCase(),n=0;
+      items.forEach(function(el){
+        var ok=!q||el.dataset.search.indexOf(q)!==-1;
+        el.style.display=ok?'':'none'; if(ok)n++;
+      });
+      groups.forEach(function(g){
+        var vis=g.querySelectorAll('.doc-item:not([style*="none"])').length;
+        g.style.display=vis?'':'none';
+      });
+      count.textContent=n+' guide'+(n===1?'':'s')+(q?' matching “'+input.value.trim()+'”':'');
+      none.style.display=n?'none':'block';
+    },140);
+  });
+})();
+</script>
 </body>
-</html>
-`;
+</html>`;
 }
 
-// ---- run -----------------------------------------------------
-if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
-if (!fs.existsSync(CONTENT_DIR)) fs.mkdirSync(CONTENT_DIR, { recursive: true });
+/* ── slug map ──────────────────────────────────────────────────────
+   Appended to projects-data.js inside a delimited block so the existing
+   project pages pick it up with no change to their HTML: they already
+   load projects-data.js before projects.js.
+─────────────────────────────────────────────────────────────────── */
+function writeDocsMap(map) {
+  const file = path.join(PROJ, 'projects-data.js');
+  let src = fs.readFileSync(file, 'utf8');
 
-const contentFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.js'));
-let written = 0;
-const generatedSlugs = [];
-const missing = [];
+  const block = [
+    '/* docs:start — generated by projects/_build/build.js, do not edit by hand.',
+    '   Maps a catalogue project number to its documentation page slug so that',
+    '   projects.js can turn every card into a link to its full build guide. */',
+    'window.PROJECT_DOCS = ' + JSON.stringify(map) + ';',
+    '/* docs:end */',
+  ].join('\n') + '\n';
 
-for (const p of ALL) {
-  if (p.slug === 'rover') continue; // hand-authored flagship page — never overwritten
-  const contentPath = path.join(CONTENT_DIR, p.slug + '.js');
-  if (!fs.existsSync(contentPath)) { missing.push(p.slug); continue; }
-  delete require.cache[require.resolve(contentPath)];
-  const c = require(contentPath);
-  fs.writeFileSync(path.join(OUT_DIR, p.slug + '.html'), pageHtml(p, c), 'utf8');
-  generatedSlugs.push(p.slug);
-  written++;
+  const re = /\/\* docs:start[\s\S]*?\/\* docs:end \*\/\n?/;
+  src = re.test(src) ? src.replace(re, block) : src.replace(/\s*$/, '\n\n') + block;
+  fs.writeFileSync(file, src);
 }
 
-// ---- sitemap injection ----------------------------------------
-const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
-let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-const START = '<!--PROJECT_PAGES_START-->';
-const END = '<!--PROJECT_PAGES_END-->';
-if (sitemap.includes(START)) {
-  const urls = generatedSlugs.map(slug =>
-    `  <url>\n    <loc>${SITE}/projects/p/${slug}.html</loc>\n    <lastmod>2026-07-14</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`
-  ).concat(
-    require('./categories-data.js').map(cat =>
-      `  <url>\n    <loc>${SITE}/projects/categories/${cat.slug}.html</loc>\n    <lastmod>2026-07-14</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.65</priority>\n  </url>`
-    )
-  ).concat([`  <url>\n    <loc>${SITE}/projects/categories/</loc>\n    <lastmod>2026-07-14</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`]).join('\n');
-  const s = sitemap.indexOf(START), e = sitemap.indexOf(END);
-  sitemap = sitemap.slice(0, s + START.length) + '\n' + urls + '\n  ' + sitemap.slice(e);
-  fs.writeFileSync(sitemapPath, sitemap, 'utf8');
+/* ── sitemap ───────────────────────────────────────────────────── */
+function writeSitemap(specs, modified) {
+  const file = path.join(ROOT, 'sitemap.xml');
+  let xml = fs.readFileSync(file, 'utf8');
+
+  /* strip any previously generated documentation block, then re-add */
+  xml = xml.replace(/\n?\s*<!-- docs:start -->[\s\S]*?<!-- docs:end -->/g, '');
+
+  const entries = ['  <!-- docs:start -->',
+    '  <url>',
+    `    <loc>${SITE}/projects/docs/</loc>`,
+    `    <lastmod>${modified}</lastmod>`,
+    '    <changefreq>weekly</changefreq>',
+    '    <priority>0.9</priority>',
+    '  </url>',
+  ];
+  specs.forEach(s => {
+    entries.push('  <url>',
+      `    <loc>${SITE}/projects/docs/${s.slug}.html</loc>`,
+      `    <lastmod>${modified}</lastmod>`,
+      '    <changefreq>monthly</changefreq>',
+      '    <priority>0.8</priority>',
+      '  </url>');
+  });
+  entries.push('  <!-- docs:end -->');
+
+  xml = xml.replace(/<\/urlset>/, entries.join('\n') + '\n</urlset>');
+  fs.writeFileSync(file, xml);
 }
 
-console.log(`✓ Generated ${written} project pages.`);
-if (missing.length) console.log(`  ⚠ ${missing.length} project(s) still missing content files: ${missing.slice(0, 20).join(', ')}${missing.length > 20 ? '…' : ''}`);
+main();

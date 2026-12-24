@@ -1,0 +1,5 @@
+// phone pictures for showing: node tools/shotset.js out url y1,y2,... [w h]
+const {chromium}=require('playwright');
+(async()=>{ const [,,out,url,ys,w='390',h='844']=process.argv; const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']}); const p=await (await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:2,hasTouch:true,isMobile:true})).newPage(); await p.addInitScript(()=>{window.__shot=1}); await p.goto(url,{waitUntil:'load'}); let cur=0,i=0;
+ for(const y of ys.split(',')){ let t; const m=y.match(/^sel:(.+?)\+(-?[\d.]+)$/); if(m)t=await p.evaluate(([s,o])=>{ const e=document.querySelector(s); return e.getBoundingClientRect().top+scrollY+o*innerHeight },[m[1],+m[2]]); else t=+y*+h; const n=Math.min(26,Math.max(6,Math.ceil(Math.abs(t-cur)/(+h*.55)))); for(let k=1;k<=n;k++){ await p.evaluate(v=>scrollTo(0,v),cur+(t-cur)*k/n); await p.waitForTimeout(60) } cur=t; await p.waitForTimeout(3200); await p.screenshot({path:`${out}-${String(i++).padStart(2,'0')}.png`}) }
+ await b.close() })();

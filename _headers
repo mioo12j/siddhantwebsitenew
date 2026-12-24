@@ -1,0 +1,11 @@
+# Netlify reads this file. Pictures and fonts keep their names, so a returning visitor sees them at once.
+# Pages, styles and scripts are not listed: browsers always ask for the newest one, so an update shows straight away.
+# If a picture is ever replaced by a different one, give the new one a new name.
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.woff2
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000

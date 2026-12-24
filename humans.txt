@@ -1,0 +1,19 @@
+/* WHO */
+Siddhant Kumar: poet, author, engineer, founder, researcher
+New Delhi, India
+https://siddhantkumar.in
+sid@siddhantkumar.in
+
+/* WHAT YOU ARE LOOKING AT */
+A pop-up book. Every page in it was modelled, folded and lit in
+Blender, rendered one frame at a time, and is turned by your scroll.
+No cookies, no trackers, no template.
+
+/* THANKS */
+Type: ten open typefaces, credited in /assets/fonts/OFL.txt
+Paper people: built on the public-domain MakeHuman body
+Pencil: yours, on any page that does not exist
+
+/* MORE */
+Facts for machines: https://siddhantkumar.in/llms.txt
+Last update: 2026-12-24

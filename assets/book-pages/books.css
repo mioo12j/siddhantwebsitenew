@@ -3,6 +3,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 .book-page{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85}
 .book-page.bp-sky{--paper:#f5f2e9;--ink:#142c40;--accent:#aa4d22;--night:#102e47}
+.book-page.bp-navy{--paper:#f2f3ef;--ink:#102a3e;--accent:#1c5f82;--line:#cfd6d4;--night:#0a2133;--gold:#e3bd80}
 .book-page a{color:inherit;text-underline-offset:5px}
 .book-page button,.book-page a,.book-page summary{-webkit-tap-highlight-color:transparent}
 .book-page a:focus-visible,.book-page summary:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
@@ -27,6 +28,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .book-page .bp-hero{padding:78px 0 72px;position:relative;isolation:isolate}
 .book-page .bp-hero:before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 45%,#bfa27025,transparent 60%)}
 .book-page.bp-sky .bp-hero:before{background:radial-gradient(ellipse at 80% 35%,#6e9abb40,transparent 60%)}
+.book-page.bp-navy .bp-hero:before{background:radial-gradient(ellipse at 80% 40%,#2a6f9445,transparent 60%)}
 .book-page .bp-hero-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:8%;align-items:center}
 .book-page .bp-hero-copy{padding:10px 0}
 .book-page .bp-hero h1 em{color:var(--accent)}
@@ -44,6 +46,8 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .book-page .bp-cover:hover{transform:rotate(0)}
 .book-page.bp-sky .bp-cover{transform:rotate(-3deg)}
 .book-page.bp-sky .bp-cover:hover{transform:rotate(0)}
+.book-page.bp-navy .bp-cover{transform:rotate(-3deg)}
+.book-page.bp-navy .bp-cover:hover{transform:rotate(0)}
 .book-page .bp-cover-caption{font-size:9px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:32px;color:var(--muted)}
 .book-page .bp-facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;gap:20px}
 .book-page .bp-fact{border-right:1px solid var(--line);padding:0 22px}
@@ -231,6 +235,10 @@ html{scroll-behavior:auto}
 .book-page.bp-sky .bp-hero:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#bd602d 0 33.33%,#f5f1e8 33.33% 66.66%,#436c58 66.66%)}
 .book-page.bp-sky .bp-portraits-section{background:#e6eef2}
 .book-page.bp-sky .bp-machines-section{background:#e8f0f4}
+.book-page.bp-navy .bp-hero{background:linear-gradient(145deg,#dfeaf1,#f6f4ea)}
+.book-page.bp-navy .bp-hero:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1c5f82 0 33.33%,#f2f3ef 33.33% 66.66%,#e3bd80 66.66%)}
+.book-page.bp-navy .bp-portraits-section{background:#e3edf2}
+.book-page.bp-navy .bp-machines-section{background:#e5eef3}
 .book-page .bp-flightline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px}
 .book-page .bp-flight-stop{position:relative;padding:24px 0 0;border-top:1px solid var(--line)}
 .book-page .bp-flight-stop:before{content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent);border-radius:50%}
