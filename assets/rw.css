@@ -174,7 +174,7 @@ html:not(.live) .act-fly{background:#a5c9e6}
   .act-play{grid-template-columns:1fr;align-items:end}
   .play-side{padding:.85rem var(--m) max(.9rem,2.2svh);display:block}
   .log{height:2.9rem;font-size:1.0625rem;line-height:1.32;flex:none}.log li{display:none;margin:0}.log li:last-child{display:block}
-  .modes{margin:.35rem 0 .5rem}
+  .modes{margin:.35rem 0 .95rem}
   .breaks{width:calc(100% - 9.4rem)}
   .breaks h3{font-size:1.75rem;margin-bottom:.1em}.only-wide{display:none}
   .btns{flex-direction:column;align-items:flex-start;gap:0;margin-top:.1rem}.btns button,.modes button{font-size:1rem;padding:.34em 0 .1em}

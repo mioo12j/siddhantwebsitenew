@@ -93,8 +93,8 @@ html:not(.js) .black-copy,.still .black-copy{position:static;padding:2rem var(--
   .title-copy{right:var(--m);bottom:calc(1.3rem + env(safe-area-inset-bottom));max-width:none;font-size:1.0625rem}.title-copy .big{font-size:1.25rem}
   .wv{--tw:940px}
   .leg h2{top:calc(3.9rem + 1.4svh);right:var(--m);font-size:min(15.5vw,10.6svh);max-width:none}
-  .leg p{left:var(--m);right:var(--m);width:auto;top:calc(3.9rem + 1.4svh + min(15.5vw,10.6svh)*1.9);font-size:1.125rem}
-  .leg.one p{top:calc(3.9rem + 1.4svh + min(15.5vw,10.6svh)*1.06)}
+  .leg p{left:var(--m);right:var(--m);width:auto;top:calc(3.9rem + 1.4svh + min(15.5vw,10.6svh)*2.06);font-size:1.125rem}
+  .leg.one p{top:calc(3.9rem + 1.4svh + min(15.5vw,10.6svh)*1.2)}
   .ship{width:86vw}.dhow{width:58vw}.buoy{width:34vw}.carrier{width:92vw}.plan{width:calc(92vw*1.0857)}.destroyer{width:92vw}
   .sun{width:36vw}.cl{width:62vw}
   .drop{left:15.5vw;--rw:23px;width:30vw}

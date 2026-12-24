@@ -26,7 +26,7 @@ html:not(.js) .shade,.still .shade{display:none}
 .say .in{max-width:46vw}
 .say h2{font-size:clamp(3.4rem,9.4vw,11rem);text-shadow:0 .015em .05em rgba(5,14,20,.28)}
 .say .y{color:var(--cy)}
-.say .who{font-size:clamp(1.1875rem,1.55vw,1.7rem);line-height:1.32;max-width:21em;margin-top:1.05em}
+.say .who{font-size:clamp(1.1875rem,1.55vw,1.7rem);font-weight:500;line-height:1.32;max-width:21em;margin-top:1.05em}
 .say blockquote{font:600 clamp(1.7rem,2.75vw,3.3rem)/1.06 Gale,"Arial Narrow",sans-serif;letter-spacing:-.004em;margin-top:.75em}
 .say blockquote span{display:block}
 .say .poem{font-size:clamp(1.0625rem,1.15vw,1.25rem);font-weight:600;margin-top:.9em}
@@ -145,6 +145,7 @@ html:not(.js) .say,.still .say{position:relative;inset:auto;min-height:max(100vh
 html:not(.js) .say .pic,.still .say .pic{display:block}
 html:not(.js) .say .pic img,.still .say .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 html:not(.js) .say .in,.still .say .in{position:relative}
+@media(min-width:900px){html:not(.js) .s-the-sky .pic::after,.still .s-the-sky .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,58,.66),rgba(24,20,58,.46) 30%,transparent 54%)}}
 /* the colour of each place, there before its picture arrives */
 html:not(.js) .say,.still .say{background:#16323d}
 html:not(.js) .s-the-marshes,.still .s-the-marshes{background:#a9bcae}

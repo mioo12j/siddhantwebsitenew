@@ -28,6 +28,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .js:not(.still) .ground h2,.js:not(.still) .ground>p{opacity:0;will-change:opacity,transform}
 @media(min-width:900px){.js:not(.still) .ground>p{color:#071b3a;font-weight:560}}
 .bar>*,.bar nav a{transition:color .4s,background-size .4s}.bar.lit:not(.strip) :is(.bar-name,nav a,button){color:var(--c,inherit)}
+.bar.lit:not(.strip) .two{background:var(--two);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .js:not(.still) .tar{position:absolute;left:50%;top:0;width:0;height:0}
 .js:not(.still) .tar li{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;text-align:center;font:800 100px/.86 Sky,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#f6f1e2;visibility:hidden;will-change:transform;backface-visibility:hidden}
 

@@ -12,7 +12,7 @@ for x in L:
     words=f'<div class="words">{body}</div>' if body else ''
     o.append(f'''    <details class="letter" id="letter-{x['id']}"><summary><span class="who">{e(x['n'])}</span><span class="office">{e(x['p'])}</span><span class="where"><span>{e(x['w'])}</span>{'<span>'+x['d']+'</span>' if x.get('d') else ''}</span></summary><div class="sheet"{lang}><p class="lead">{e(x['lead'])}</p>{words}{scan}</div></details>''')
 letters='\n'.join(o)
-g=' <i>/</i> '.join(f'<a href="projects/docs/{p["s"]}.html">{e(p["t"])}</a>' for p in P if p['s'])
+g='&nbsp;<i>/</i> '.join(f'<a href="projects/docs/{p["s"]}.html">{e(p["t"])}</a>' for p in P if p['s'])
 # structured data lives in ld.json; the reviews in it are filled from the letters, so a corrected quote is corrected in both places
 D=json.load(open(B+'ld.json',encoding='utf-8')); by={x['id']:x for x in L}
 for n in D['@graph']:
