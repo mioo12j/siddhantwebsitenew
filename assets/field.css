@@ -64,7 +64,7 @@ body.armies{--red2:#a81f1b;--nav:#143c6e;--och:#e3a535;--pap:#f3f1ec;background:
 
 /* ---- two ways to lose everything ---- */
 .lose{position:relative;z-index:2;background:var(--pap) url(grain.webp);background-blend-mode:multiply}
-.lose h2{position:absolute;z-index:3;left:var(--m);right:var(--m);top:clamp(4.6rem,13vh,8rem);font-size:clamp(2.8rem,6.5vw,7.8rem);line-height:.92;text-align:center;will-change:transform}
+.lose h2{position:absolute;z-index:3;left:var(--m);right:var(--m);top:clamp(4.2rem,13vh,8rem);font-size:clamp(2.6rem,min(6.5vw,11.4vh),7.8rem);line-height:.92;text-align:center;will-change:transform}
 .half{position:absolute;top:38%;bottom:-1px;width:52.6%;color:#fbf6ea;font:500 clamp(2.5rem,6.2vw,7.4rem)/.9 Armies,serif;letter-spacing:-.035em;display:grid;align-content:center;will-change:transform}
 .half span{display:block;max-width:4.7em}
 .half.l{z-index:1;left:0;background:var(--red2) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,90.1% 100%,0 100%);padding-left:var(--m)}
@@ -84,7 +84,7 @@ body.armies{--red2:#a81f1b;--nav:#143c6e;--och:#e3a535;--pap:#f3f1ec;background:
 .band.r{right:0;width:50.2%;background:var(--nav) url(grain.webp);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,100% 100%,15% 100%)}
 .ranks .you{z-index:4;height:min(27vh,22vw);bottom:0}
 .js:not(.still) .ranks li>*{position:absolute;z-index:3;opacity:0;will-change:opacity,transform}
-.js:not(.still) .ranks h3{left:0;right:0;top:clamp(3.4rem,7.6vh,5.4rem);text-align:center;font-size:clamp(2rem,3.5vw,4rem);line-height:1}
+.js:not(.still) .ranks h3{left:0;right:0;top:clamp(2.8rem,7.6vh,5.4rem);text-align:center;font-size:clamp(1.6rem,min(3.5vw,5.6vh),4rem);line-height:1}
 .js:not(.still) .ranks li p{bottom:0;height:var(--bh);width:39.5%;display:grid;align-content:center;color:#fbf6ea}
 .js:not(.still) .ranks .l{left:0;padding-left:var(--m)}
 .js:not(.still) .ranks .r{right:0;padding-right:var(--m);text-align:right;justify-items:end}

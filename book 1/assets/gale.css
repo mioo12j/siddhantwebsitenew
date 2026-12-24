@@ -31,13 +31,21 @@ html:not(.js) .shade,.still .shade{display:none}
 .say blockquote span{display:block}
 .say .poem{font-size:clamp(1.0625rem,1.15vw,1.25rem);font-weight:600;margin-top:.9em}
 .w{display:inline-block;white-space:nowrap}.w i{display:inline-block;font-style:normal}
-.s-wind{align-content:center;padding-bottom:20vh}.s-wind h2{max-width:6.6em;font-size:clamp(3.4rem,7.6vw,9rem)}.s-still-there h2{font-size:clamp(3.2rem,6.3vw,8rem)}.s-still-there .in{max-width:none}
+.s-wind{align-content:center;padding-bottom:30vh}.s-wind h2{max-width:6.6em;font-size:clamp(3.2rem,min(7.6vw,12.6vh),9rem)}.s-still-there h2{font-size:clamp(3.2rem,6.3vw,8rem)}.s-still-there .in{max-width:none}
 .s-the-marshes{color:#0d2621}.s-the-marshes .in{max-width:none}.s-the-marshes h2{text-shadow:none}.s-the-marshes .y{color:#8c3a22}
 .s-the-shadow{color:#241d2c}.s-the-shadow h2{text-shadow:none;font-size:clamp(3.2rem,7.4vw,8.6rem);max-width:5.4em}
 .s-the-door{padding-left:max(var(--m),62vw)}.s-the-door .in{max-width:none}
 .s-the-door blockquote{font-size:clamp(1.6rem,2.35vw,2.9rem)}
 .s-the-eternal-watch{align-content:end}.s-the-eternal-watch blockquote{margin:0}
 .s-still-there{align-content:center}
+/* a low window, a laptop or a zoomed page: the words close up, so the last line stays above the horizon */
+@media(min-width:900px) and (max-height:820px){
+  .say{padding-top:clamp(3.7rem,11vh,8rem)}
+  .say:not(.s-wind,.s-still-there,.s-the-shadow) h2{font-size:clamp(3rem,min(9.4vw,13.6vh),11rem)}.s-the-shadow h2{font-size:clamp(3rem,min(7.4vw,12vh),8.6rem)}
+  .say .who{font-size:clamp(1.0625rem,2.35vh,1.3rem);margin-top:.75em;max-width:24em}
+  .say blockquote{font-size:clamp(1.35rem,min(2.75vw,4.1vh),2.1rem);margin-top:.6em}
+  .say .poem{font-size:1.0625rem;margin-top:.55em}
+}
 
 /* ---- the 21 voices ---- */
 .voices{position:relative;z-index:1;background:#08131c;padding:18vh 0 20vh}

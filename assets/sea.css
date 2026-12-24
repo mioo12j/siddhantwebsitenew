@@ -11,6 +11,9 @@ body.sea{background:#f0e2c3;color:#14263a;font-size:1.1875rem}
 .title .en{position:absolute;left:var(--m);bottom:calc(clamp(1.6rem,4.6vh,3.2rem) + 11.6rem);font-size:clamp(2.6rem,5vw,5.4rem);line-height:.86;letter-spacing:-.015em;color:#14263a;max-width:4.4em}
 .title-copy{position:absolute;left:var(--m);bottom:clamp(1.6rem,4.6vh,3.2rem);max-width:19rem;font-size:1.0625rem;line-height:1.42}
 .title-copy .big{font-size:1.4rem;line-height:1.2;margin-bottom:.55em}
+/* a low window: the English name goes on one line and keeps clear of the Sanskrit one */
+@media(min-width:900px) and (max-height:760px){.title .en{max-width:none;white-space:nowrap}}
+@media(min-width:900px) and (max-height:640px){.title .en{bottom:calc(clamp(1.6rem,4.6vh,3.2rem) + 8.7rem)}.title-copy{max-width:22rem;font-size:1rem;line-height:1.38}.title-copy .big{font-size:1.2rem;margin-bottom:.5em}}
 .bk{--bw:min(80vw,128vh);z-index:3;left:56%}
 
 /* ---- the surface ---- */
@@ -25,6 +28,7 @@ body.sea{background:#f0e2c3;color:#14263a;font-size:1.1875rem}
 .leg{position:absolute;inset:0;z-index:4;pointer-events:none}
 .leg h2{position:absolute;left:var(--m);top:clamp(5rem,13vh,8rem);font-size:clamp(3rem,8.2vw,9rem);line-height:.95;letter-spacing:-.022em;max-width:7.4em}
 .leg p{position:absolute;right:var(--m);top:clamp(5.6rem,15vh,9rem);width:min(24rem,28vw);font-size:clamp(1.125rem,1.35vw,1.5rem);line-height:1.42}
+@media(min-width:900px) and (max-height:680px){.leg h2{top:4.6rem;font-size:clamp(3rem,min(8.2vw,15vh),9rem)}.leg p{top:4.9rem;width:min(27rem,33vw);line-height:1.36}}
 .js:not(.still) .leg h2,.js:not(.still) .leg p{opacity:0;will-change:transform,opacity}
 .ship{position:absolute;left:0;top:0;max-width:none;width:min(48vw,86vh);transform-origin:50% 80%;will-change:transform}
 .js:not(.still) .ship{transform:translateX(-120vw)}
