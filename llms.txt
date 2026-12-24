@@ -23,9 +23,9 @@
 - Author of "Between the Two Armies: How to Choose When Everything Is at Stake",
   a nonfiction draft in 26 chapters and seven parts, on Arjuna, duty and moral choice.
 - One more book is being written and reviewed; details have not been announced.
-- Engineer. He is building RescueWeaver, a 3D-printed six-legged robot
-  meant to enter collapsed buildings before people do. He has also written 124 other
-  build guides for IoT and AI projects.
+- Engineer. He built RescueWeaver, a 3D-printed six-legged robot meant to enter
+  collapsed buildings before people do. Its first flight comes next. He has also
+  written 124 other build guides for IoT and AI projects.
 - Founder of Inspire Talent Hub (https://inspiretalenthub.in/), a national, merit-based
   competition platform for students of Classes 6 to 12, with a verifiable certificate
   for every result. General J.J. Singh, former Chief of the Army Staff, is its Chief Guest.
