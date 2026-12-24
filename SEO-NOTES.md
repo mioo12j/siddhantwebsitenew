@@ -77,3 +77,12 @@ This file documents the SEO work done across the site and the steps left to clim
 2. **Search Console and Bing**: submit `https://siddhantkumar.in/sitemap.xml` again after this goes live, and ask for the homepage and the four book pages to be crawled again.
 3. **Journal**: `gorkha-regiments.html` has no description, and those of `field-marshal-sam-manekshaw.html`, `captain-vikram-batra.html` and `para-sf-surgical-strikes.html` are very short. 234 journal pictures have no width and height, so the text moves a little while they load.
 4. **Build guides**: the 125 guides have no share picture, and the titles and descriptions of many are longer than Google shows.
+
+**How it is published (good to know before changing anything)**
+
+1. **siddhantkumar.in** is served by Netlify from the branch `claude/siddhant-kumar-identity-site-ihc5h5` of this repository. A push to `main` alone does not change the live site. Keep the two the same, or point Netlify at `main` (Site configuration, Build & deploy, Branches).
+2. **guardians.siddhantkumar.in** is a second Netlify site that follows the branch `guardians-book-site`. That branch holds only the Guardians page and its pictures.
+3. **Leave "Pretty URLs" switched on in Netlify.** With it, `/journal`, `/projects` and `/contact` move on to the address with a slash at the end. Without it their pictures and links break.
+4. **`_redirects`** sends every address the site ever had to the page that replaced it, so no link from Google or from another site ends on an error page. Add a line there whenever a page moves.
+5. **`_headers`** lets a returning visitor keep pictures for a day and fonts for a month. So a picture that is swapped for a different one needs a new file name; pages, styles and scripts are always fresh.
+6. Every build of the GitHub Pages workflow in `.github/workflows/` fails, because Pages is not switched on for this repository. It does no harm and can be deleted.
