@@ -409,15 +409,9 @@
    "url": "https://siddhantkumar.in/projects/rescueweaver.html",
    "image": "https://siddhantkumar.in/assets/rw/share.jpg",
    "description": "A 3D-printed six-legged rescue robot, designed to go into collapsed buildings before people do.",
-   "creator": [
-    {
-     "@id": "https://siddhantkumar.in/#person"
-    },
-    {
-     "@type": "Person",
-     "name": "Shaunak"
-    }
-   ]
+   "creator": {
+    "@id": "https://siddhantkumar.in/#person"
+   }
   }
  ]
 }
