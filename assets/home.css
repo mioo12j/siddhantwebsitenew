@@ -358,7 +358,7 @@ html:not(.js) .silk,.silk.flat{background:url(silk.webp) 50%/cover}
   .gen-photo{width:min(47vw,15rem)}
   .gen-name h3{font-size:min(13.4vw,6rem)}
   .gen-posts{grid-template-columns:1fr;margin-top:.6rem}
-  .gen-posts li{display:grid;grid-template-columns:5.1em 1fr;align-items:baseline;padding:.55rem 0 .7rem;font-size:clamp(1.0625rem,4.5vw,1.5rem)}
+  .gen-posts li{display:grid;grid-template-columns:5.2em 1fr;gap:0 .5em;align-items:baseline;padding:.55rem 0 .7rem;font-size:clamp(1.0625rem,4.5vw,1.5rem)}
   .gen-posts b{font-size:min(12vw,4.4rem);margin:0}
   .gen-said{margin-top:16svh}.gen-said p{font-size:clamp(1.65rem,7.5vw,3.4rem)}
   .ith-second{width:auto}

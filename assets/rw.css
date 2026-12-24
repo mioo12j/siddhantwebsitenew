@@ -22,15 +22,16 @@ main,.foot{position:relative;z-index:1}
 .enter-copy{max-width:28rem;margin-top:1rem}
 .will .enter h1{padding:0;position:static}
 .will:not(.live) .enter h1 .on-wall{position:absolute;left:0;right:0;top:4.2rem;text-align:center;color:#8c3410;max-width:none;padding:0 var(--m)}
-.will .enter h1 b{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - 15.8rem);color:var(--or);margin:0}
-.will .enter-copy{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - 11.4rem);margin:0}
+.will .enter{--up:clamp(14.1rem,28vh,15.8rem)}
+.will .enter h1 b{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - var(--up));color:var(--or);margin:0}
+.will .enter-copy{position:absolute;right:var(--m);width:min(28rem,33vw);top:calc(100svh - var(--up) + 4.4rem);margin:0}
 .follow{margin-top:.7rem;font-weight:650;color:var(--or)}
 .case{min-height:155svh;display:flex;align-items:center;padding:0 var(--m)}
 .case>div{width:min(30rem,33vw);margin-left:auto;position:relative}
 .case h2{font-size:min(16vw,26vh);color:var(--or);margin-bottom:.2em}
 .case p{font-size:clamp(1.25rem,1.75vw,1.9rem);line-height:1.36}
 .case p+p{margin-top:.8em}
-.so h2{font-size:clamp(2.6rem,4.9vw,5.6rem);line-height:1.08;margin-bottom:.45em;color:#f2ebdd;text-wrap:balance}
+.rw main .so h2{line-height:1.02}.so h2{font-size:clamp(2.6rem,4.9vw,5.6rem);margin-bottom:.45em;color:#f2ebdd;text-wrap:balance}
 .so>div{width:min(38rem,45vw);margin-left:0}
 .so{min-height:140svh}
 html:not(.will) .case{min-height:0;padding-block:4rem}html:not(.will) .case>div{margin-left:0;width:auto;max-width:44rem}html:not(.will) .enter{min-height:0;padding-bottom:3rem}html:not(.will) .mark{display:none}
@@ -168,7 +169,8 @@ html:not(.live) .act-fly{background:#a5c9e6}
   .tag{font-size:1rem}
   .act-stand{min-height:100svh;align-items:flex-end;padding-bottom:max(1.4rem,3.4svh)}
   .stand-copy{width:100%}
-  .stances{flex-direction:row;flex-wrap:wrap;gap:.1rem .7rem}
+  .stances{flex-direction:row;flex-wrap:wrap;gap:.1rem min(2.7vw,1.6svh)}
+  .stances [aria-pressed=true]{transform:none}
   .stances button{font-size:min(9.4vw,5.6svh);line-height:1}
   .stance-say{font-size:1.125rem;margin-top:.5rem;min-height:2.7em}.stance-num{margin-bottom:.3rem;font-size:1.0625rem}
   .act-play{grid-template-columns:1fr;align-items:end}

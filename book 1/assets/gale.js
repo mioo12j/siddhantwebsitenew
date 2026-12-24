@@ -102,7 +102,7 @@ const PLACES=[
  draw(G,l){ const T=C.T,t=G.t,q=span(-.7,1.7,l),fog=hex('#a34f45'); G.hy=.42; G.cam.x=lerp(.06,-.08,q); G.air=hex('#1c0a18');
   G.sky({c:SKY.dusk,e:[.90,.70,T?.50:.452,T?.34:.32],w:.03,drift:3.1+C.wind*.06,sun:{x:T?.12:.28,y:.30-.06*q,r:T?.11:.15,c:hex('#ffd9a0'),i:3},glow:{x:T?.12:.28,y:.30,r:.5,c:[.34,.14,.05],a:1}}); G.bits(2,60,{size:2.8,more:[.74,1.05],c:[1,.9,.85],a:.6});
   G.put('transport',lerp(-.30,.55,q)*(T?.7:1.2),T?.60:.84,T?.055:.085,{p:.1,tint:[.42,.22,.32],haze:.25,fog:hex('#46203a')});
-  const D=(n,x,y,h,s,i)=>{ const Y=y-(T?.30:0)-(l+.7)*s-.012*Math.sin(t*.7+i),k=h/(T?1.55:1); G.put(n,x*(T?.56:1)+.020*h*Math.sin(t*.6+i*1.9),Y,k,{ay:.9,p:h,r:.05*Math.sin(t*.55+i*1.4),tint:mix([.62,.42,.50],[1.05,.96,.94],clamp(h*1.4)),haze:clamp(.44-h*.8,0,1),fog,shadow:h>.3?[.012,-.012,5.5,.32]:null}) };
+  const D=(n,x,y,h,s,i)=>{ /* the quiet picture keeps the left side free for the words */ if(window.__aside)x=window.__aside[i-1]; const Y=y-(T?.30:0)-(l+.7)*s-.012*Math.sin(t*.7+i),k=h/(T?1.55:1); G.put(n,x*(T?.56:1)+.020*h*Math.sin(t*.6+i*1.9),Y,k,{ay:.9,p:h,r:.05*Math.sin(t*.55+i*1.4),tint:mix([.62,.42,.50],[1.05,.96,.94],clamp(h*1.4)),haze:clamp(.44-h*.8,0,1),fog,shadow:h>.3?[.012,-.012,5.5,.32]:null}) };
   D('chute1',-.55,1.04,.16,.09,1); D('chute0',-.18,.86,.13,.07,2); D('chute1',.10,1.10,.20,.12,3); D('chute0',.58,.98,.24,.14,4); G.strip('ridge0',.1,.05,.34,{w:2.4,p:.2,tint:[.52,.30,.40],fog,haze:.22,foot:.5,shadow:[0,.01,5,.3]}); D('chute0',-.62,1.26,.40,.30,5); G.strip('ridge2',.1,-.10,.32,{w:2.4,p:.5,tint:[.34,.17,.28],shadow:[0,.012,5,.35]});
   D('chute1',.46,1.50,.62,.50,6); if(!T)D('chute0',-.10,1.95,.80,.78,7); else D('chute0',-.30,2.0,.74,.66,7); if(T)G.veil(.50,.70,hex('#43182f'),.66*(1-ss(1.15,1.5,l))) }},
 
@@ -114,7 +114,7 @@ const PLACES=[
   const e=ss(1.05,1.95,l); if(e>0){ const a=x+w*.17,b=y+h*.36; G.leaf('#letter',lerp(a,T?0:.02,e),lerp(b,.52,ss(0,.8,e))+.10*Math.sin(e*PI),lerp(.06,T?.62:.86,Math.pow(e,1.7)),lerp(-1.1,-.10,e)+.10*Math.sin(t*1.3)*(1-e),lerp(.6,.10,e)+e*(1-e)*5.2,lerp(-.5,-.05,e),lerp(.9,.35,e),t*1.2,{tint:mix([1.0,.86,.66],[1,.97,.92],e),a:ss(0,.06,e)}) } }},
 
 {id:'door',len:1.8,way:[.98,-.2],tex:[],seq:'door',
- draw(G,l){ const T=C.T,s=SEQ.door; s.go(G,ss(.45,1.55,l)*(s.n-1)); const k=l>.02&&l<.42?Math.exp(-((l*7.5)%1)*7)*(l<.40?1:0):0; G.air=[0,0,0]; G.sky({c:SKY.lamp,e:[.9,.7,.5,.3],w:.01}); G.cover('door',T?.5:.60,{z:(T?1.04:1.30)+.05*span(-.7,1.8,l),y:k*.0022-(T?0:.075)}); G.glow(0,1.12,T?.55:.8,[.075,.115,.20],1,0,1.4); if(T)G.veil(.55,.70,hex('#0f1113'),.72) }},
+ draw(G,l){ const T=C.T,s=SEQ.door; s.go(G,ss(.45,1.55,l)*(s.n-1)); const k=l>.02&&l<.42?Math.exp(-((l*7.5)%1)*7)*(l<.40?1:0):0; G.air=[0,0,0]; G.sky({c:SKY.lamp,e:[.9,.7,.5,.3],w:.01}); G.cover('door',T?.5:.60,{z:(T?1.04:1.30)+.05*span(-.7,1.8,l),y:k*.0022-(T?0:.075+clamp((G.a-1.6)*.2,0,.04))}); G.glow(0,1.12,T?.55:.8,[.075,.115,.20],1,0,1.4); if(T)G.veil(.55,.70,hex('#0f1113'),.72) }},
 
 {id:'fold',len:2.2,way:[.9,-.44],tex:[],seq:'fold',
  draw(G,l){ const T=C.T,s=SEQ.fold,q=ss(.12,1.85,l); s.go(G,q*(s.n-1)); G.air=hex('#0c1518'); G.hy=.4; G.cam.z=.05*q; G.sky({c:SKY.still,e:[.90,.68,.46,.26],w:.022,drift:4.2+l*.2}); G.put('fold',T?0:Math.min(G.a*.235,.40),T?-.035:-.03,T?.56:Math.min(.95,G.a*.52),{shadow:[.014,-.008,5.5,.38]}) }},

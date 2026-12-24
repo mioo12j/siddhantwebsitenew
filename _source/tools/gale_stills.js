@@ -8,7 +8,7 @@ const [,, mode, ...only] = process.argv; const tall = mode === 'tall', V = tall 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(S + 'shots/still', { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await (await b.newContext({ viewport: V })).newPage(); await p.addInitScript(() => { window.__shot = 1 });
+  const p = await (await b.newContext({ viewport: V })).newPage(); await p.addInitScript(tall => { window.__shot = 1; if (!tall) window.__aside = [.02, 5, .34, .47, -.04, .62, .21] }, tall);
   p.on('pageerror', e => console.log('PAGEERR', e.message));
   await p.goto('http://localhost:4321/book%201/index.html', { waitUntil: 'load' });
   await p.addStyleTag({ content: '.say,.title,.bk,.bar,.skip{display:none!important}' }); await p.waitForTimeout(400);
