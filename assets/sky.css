@@ -12,6 +12,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .title h1 span+span{font-size:1em}
 .title .big{position:absolute;left:var(--m);bottom:clamp(1.7rem,5vh,3.4rem);max-width:15.5em;font:500 clamp(1.2rem,1.7vw,1.75rem)/1.28 Sky,sans-serif;color:#0f2b52}
 .sky .bk{--bw:min(74vw,118vh);left:58%;top:57%;z-index:2}
+@media(min-width:900px) and (max-height:760px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-height:760px){.sky .bk{left:65%}} /* a low window: the planes take off beside the title, not across it */
 
 /* ---- 1933 ---- */
 .first{position:absolute;inset:0;pointer-events:none}
@@ -26,7 +27,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .ground h2{position:absolute;left:var(--m);top:clamp(4.6rem,11vh,7rem);font-size:clamp(2.6rem,6.3vw,7rem);line-height:.88;letter-spacing:-.035em;max-width:8em}
 .ground>p{position:absolute;right:var(--m);top:clamp(4.8rem,11.5vh,7.2rem);width:min(25rem,30vw);font-size:clamp(1.125rem,1.35vw,1.45rem);line-height:1.42}
 .js:not(.still) .ground h2,.js:not(.still) .ground>p{opacity:0;will-change:opacity,transform}
-@media(min-width:900px){.js:not(.still) .ground>p{color:#071b3a;font-weight:560}}
+@media(min-width:900px),(min-width:700px) and (min-aspect-ratio:3001/2000){.js:not(.still) .ground>p{color:#071b3a;font-weight:560}}
 .bar>*,.bar nav a{transition:color .4s,background-size .4s}.bar.lit:not(.strip) :is(.bar-name,nav a,button){color:var(--c,inherit)}
 .bar.lit:not(.strip) .two{background:var(--two);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .js:not(.still) .tar{position:absolute;left:50%;top:0;width:0;height:0}
@@ -51,7 +52,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .century h2{position:absolute;left:var(--m);top:clamp(4.4rem,10.5vh,6.6rem);font-size:clamp(1.9rem,3.1vw,3.4rem);letter-spacing:-.03em;line-height:1}
 .tp{position:absolute;left:0;top:0;width:min(46vw,80vh);max-width:none;will-change:transform;transform:translateX(-120vw)}
 .board{position:absolute;left:50%;top:var(--by,24vh);width:var(--bw,80vw);transform:translateX(-50%);will-change:transform;background:linear-gradient(#1d2126,#0f1215);box-shadow:0 .1rem 0 #3a4048 inset,0 2.2rem 3.4rem -.6rem rgba(6,20,50,.5)}
-.board::before,.board::after{content:"";position:absolute;bottom:100%;width:2px;height:60vh;background:rgba(10,20,40,.55)}.board::before{left:9%}.board::after{right:9%}
+.board::before,.board::after{content:"";position:absolute;bottom:100%;width:2px;height:60vh;background:rgba(10,20,40,.55)}.board::before{left:40%}.board::after{right:40%}
 .board canvas{width:100%;height:100%;max-width:none}
 .js:not(.still) .dates{position:absolute;left:var(--bl,var(--m));top:var(--bt,70vh);width:var(--bw,80vw)}
 .js:not(.still) .dates li{position:absolute;left:0;top:0;right:0;opacity:0;transition:opacity .35s}
@@ -59,6 +60,14 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .dates h3{font-size:clamp(1.5rem,2.6vw,2.9rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:.3em}
 .dates p{font-size:clamp(1.125rem,1.4vw,1.5rem);line-height:1.4;max-width:32em}
 .crew{position:absolute;left:var(--m);right:var(--m);top:16vh;opacity:0}
+/* a big phone held sideways: very wide, very low */
+@media(min-width:900px) and (max-height:460px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-height:460px){
+  .sky .bk{left:53%;top:60%}
+  .title h1{top:3.5rem;font-size:min(var(--f),calc((100vw - 2*var(--m) - 18rem)/10.7))}.title .big{left:auto;right:var(--m);top:3.7rem;bottom:auto;width:16.5rem;max-width:none;font-size:1.0625rem;line-height:1.3;color:#fff}
+  .first p{bottom:1rem;max-width:36em;font-size:1.0625rem}
+  .ground h2{top:3.3rem;font-size:2.5rem}.ground>p{top:3.4rem;width:44vw;font-size:1rem;line-height:1.3}
+  .century h2{top:3.2rem;font-size:1.5rem}.dates h3{font-size:1.4rem}.dates p{font-size:1.0625rem;line-height:1.3;max-width:none}
+}
 
 /* ---- night ---- */
 .night{background:linear-gradient(#141b40,#0d1636 12%,#0a122b 45%,#070d20);padding:16vh var(--m) 18vh;overflow:clip}
@@ -104,7 +113,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
 .sky .faq h3{font:700 1.1875rem/1.25 Sky,sans-serif}
 .sky .foot{--foot:#14161a}
 
-@media(max-width:899px){
+@media(max-width:699px),(max-width:899px) and (max-aspect-ratio:3/2){
   .title{--f:calc((100vw - 2*var(--m))/10.62)}
   .title h1{top:calc(3.9rem + 1svh)}
   .title h1 span+span{font-size:1.56em;line-height:.86;margin-top:.03em}
@@ -123,6 +132,9 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
   .marble,.crew{top:calc(4.4rem + 3svh)}
   .marble p,.crew p{font-size:min(11vw,7.4svh);line-height:.98}
   .century h2{top:calc(3.8rem + 1svh)}
+  /* on an upright phone the heading is as wide as the board, so the board hangs from a nail under it */
+  .board::before{left:34%;right:34%;width:auto;height:1.4rem;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(10,20,40,.6) calc(50% - .5px),rgba(10,20,40,.6) calc(50% + .5px),transparent calc(50% + 1px)) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1px),rgba(10,20,40,.6) calc(50% - .5px),rgba(10,20,40,.6) calc(50% + .5px),transparent calc(50% + 1px)) 100% 0/50% 100% no-repeat}
+  .board::after{left:50%;right:auto;bottom:calc(100% + 1.4rem - 4px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#e9eef2;box-shadow:0 1px 2px rgba(6,20,50,.5)}
   .tp{width:88vw}
   .night{padding-top:12vh}
   .night-in{display:block;margin-bottom:4vh}
@@ -137,7 +149,7 @@ body.sky{background:#246eac;color:#fff;font-size:1.1875rem}
   .full{font-size:13vw;margin-top:10vh}
   .sky .pair,.sky .ask{grid-template-columns:1fr}
 }
-@media(min-width:900px) and (max-width:1199px){.con ol{columns:1}}
+@media(min-width:900px) and (max-width:1199px),(min-width:700px) and (min-aspect-ratio:3001/2000) and (max-width:899px){.con ol{columns:1}}
 
 /* ---- standing still ---- */
 html:not(.js) .stage>:is(.air,.ink,.puffs,.floor,.jet,.tp,.board),.still .stage>:is(.air,.ink,.puffs,.floor,.jet,.tp,.board){display:none}

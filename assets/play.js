@@ -3,7 +3,7 @@
 'use strict';
 const S=window.SK,d=document,$=(q,r=d)=>r.querySelector(q),$$=(q,r=d)=>[...r.querySelectorAll(q)],{clamp,lerp,ss,span,hump}=S;
 const stage=$('.play'),wish=$('.wish'); if(S.reduce||!window.Path2D||!window.DOMMatrix||(!stage&&!wish))return;
-const tall=()=>innerWidth<900,PI=Math.PI;
+const tall=()=>(innerWidth<700||innerWidth<900&&innerWidth<=innerHeight*1.5),PI=Math.PI;
 
 /* ================= outlines ================= */
 const IX=new Int16Array(128); for(let c=35,i=0;c<127;c++)if(c!==92)IX[c]=i++;
@@ -114,8 +114,9 @@ function place(a,W,H,T,cx0){ const [w,h]=a.box; let gy=H*(T?.885:.872),k,cx=cx0;
 if(stage){ const N=ACTS.length,Q=1.5,cv=$('canvas',stage),scr=$('.screen',stage),tx=$$('.seven',stage),q=$('.play-note',stage); let X=null,lx=-9,lt=0,sz='';
   /* the words of each question keep clear of the menu above and of the ground below: in a low window they first use the free width beside the picture, then move closer together */
   const LOW=[.72,.83,.74,.80,.95,.865,.93],WIDE=[.46,.48,.352,.455,.41,.327,.37];
-  const words=()=>{ const H=innerHeight,rem=parseFloat(getComputedStyle(d.documentElement).fontSize); tx.forEach((e,j)=>{ const s=e.style,b=$('.seven-in',e); for(const k of ['width','padding-top','align-content','--f','--g'])s.removeProperty(k); if(tall()||!b)return;
+  const words=()=>{ const H=innerHeight,rem=parseFloat(getComputedStyle(d.documentElement).fontSize); tx.forEach((e,j)=>{ const s=e.style,b=$('.seven-in',e); for(const k of ['width','padding-top','align-content','--f','--g'])s.removeProperty(k); e.classList.remove('slim','slimmer'); if(tall()||!b)return;
     const top=3.75*rem,low=LOW[j]*H-.5*rem; let h=b.offsetHeight; if(h>low-top){ s.width=(lerp(.325,WIDE[j],ss(1.6,1.9,innerWidth/H))*100).toFixed(1)+'vw'; h=b.offsetHeight } for(let q=1;h>low-top&&q<11;q++){ s.setProperty('--f',(1-.018*q).toFixed(3)); s.setProperty('--g',(1-.065*q).toFixed(2)); h=b.offsetHeight }
+    for(const k of ['slim','slimmer'])if(h>low-top){ e.classList.add(k); h=b.offsetHeight }
     s.alignContent='start'; s.paddingTop=Math.max(top,Math.min(4.4*rem+(H*.83-4.4*rem-h)/2,low-h)).toFixed(1)+'px' }) };
   const size=()=>{ stage.style.height=tall()?'':(N*Q+1)*100+'vh'; stage.toggleAttribute('data-stage',!tall()); words() }; size(); addEventListener('resize',size); if(d.fonts)d.fonts.ready.then(words);
   S.when(stage,()=>get('field'),'150% 0px');

@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const S=window.SK,d=document,$=(q,r=d)=>r.querySelector(q),$$=(q,r=d)=>[...r.querySelectorAll(q)],{clamp,lerp,ss,span}=S;
-const tall=()=>innerWidth<900,AR=S.pic('field/arrowr.webp'),AN=S.pic('field/arrown.webp'),rnd=s=>{ let a=s; return ()=>(a=(a*16807)%2147483647)/2147483647 };
+const tall=()=>(innerWidth<700||innerWidth<900&&innerWidth<=innerHeight*1.5),AR=S.pic('field/arrowr.webp'),AN=S.pic('field/arrown.webp'),rnd=s=>{ let a=s; return ()=>(a=(a*16807)%2147483647)/2147483647 };
 
 /* ================= the middle ================= */
 const mid=$('.mid');
@@ -57,7 +57,7 @@ if(rk){ const li=$$('li',rk),TONE=[['#a81f1b','#841814','#5f110f'],['#143c6e','#
       const s=k*(1+i*(T?.062:.11)),bx=i*k*(T?90:210); c.setTransform(dv*sg*s,0,0,dv*s,dv*(ox+sg*bx),dv*(oy-i*k*30+(s-k)*560)); c.shadowColor='rgba(12,14,18,.42)'; c.shadowBlur=(T?9:16)*dv; c.shadowOffsetX=sg*(T?3:6)*dv; c.shadowOffsetY=4*dv; c.fillStyle=p[i]; c.beginPath(); run(c,o); c.fill() }
     c.shadowColor='transparent'; if(cut>0){ const L=(m[0]>.5?B:A).c,n=L.length; c.fillStyle='#f6f1e6'; c.setTransform(dv*sg*k,0,0,dv*k,dv*ox,dv*oy); L.forEach((e,i)=>{ const v=clamp(cut*1.9-i/n*.9); if(!v)return; c.globalAlpha=v; c.beginPath(); run(c,e); c.fill() }); c.globalAlpha=1 } c.setTransform(dv,0,0,dv,0,0) }
   const load=f=>S.when(rk,()=>fetch(S.base+'assets/field/faces.json').then(r=>r.json()).then(j=>{ F=j; f() }).catch(()=>{}),'120% 0px');
-  if(S.reduce)load(()=>li.forEach((e,i)=>{ const cv=d.createElement('canvas'); cv.setAttribute('aria-hidden','true'); $('h3',e).after(cv); const go=()=>{ const {c,w,h,d:dv}=S.fit(cv),k=h/2900; c.clearRect(0,0,w,h); c.save(); c.beginPath(); c.rect(0,0,w,h); c.clip(); for(const s of [0,1])shade(c,dv,s,i,i,[1,1,1],1,w/2+(s?1:-1)*k*70,h*.66,k,innerWidth<900); c.restore() }; go(); grain.complete||grain.addEventListener('load',go); addEventListener('resize',go) }));
+  if(S.reduce)load(()=>li.forEach((e,i)=>{ const cv=d.createElement('canvas'); cv.setAttribute('aria-hidden','true'); $('h3',e).after(cv); const go=()=>{ const {c,w,h,d:dv}=S.fit(cv),k=h/2900; c.clearRect(0,0,w,h); c.save(); c.beginPath(); c.rect(0,0,w,h); c.clip(); for(const s of [0,1])shade(c,dv,s,i,i,[1,1,1],1,w/2+(s?1:-1)*k*70,h*.66,k,(innerWidth<700||innerWidth<900&&innerWidth<=innerHeight*1.5)); c.restore() }; go(); grain.complete||grain.addEventListener('load',go); addEventListener('resize',go) }));
   else{ const n=li.length,Q=1.12,IN=.42,LEN=IN+n*Q+.05,cv=$('.shade',rk),disc=$('.disc',rk),me=$('.you',rk),st=$('.stage',rk),bd=$('.band',rk); let lx=-1,lw=0,lh=0; load(()=>{ lx=-1 });
     const tx=li.map(e=>[$('h3',e),$('.l',e),$('.r',e)]);
     S.pin(rk.querySelector('.stage').parentElement===rk?wrap():rk,LEN,x=>{ const W=cv.clientWidth,H=cv.clientHeight,T=tall(); if(!F||(Math.abs(x-lx)<2e-4&&W===lw&&H===lh&&pat))return; lx=x; lw=W; lh=H; const {c,d:dv}=S.fit(cv,T?2:1.5); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.save(); c.beginPath(); c.rect(0,0,cv.width,Math.ceil((H-bd.offsetHeight+2)*dv)); c.clip();

@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const S=window.SK,d=document,$=(q,r=d)=>r.querySelector(q),$$=(q,r=d)=>[...r.querySelectorAll(q)],{clamp,lerp,ss,span}=S;
-const tall=()=>innerWidth<900,TAU=Math.PI*2,rnd=s=>{ let a=s; return ()=>(a=(a*16807)%2147483647)/2147483647 };
+const tall=()=>(innerWidth<700||innerWidth<900&&innerWidth<=innerHeight*1.5),TAU=Math.PI*2,rnd=s=>{ let a=s; return ()=>(a=(a*16807)%2147483647)/2147483647 };
 const grain=S.pic('grain.webp');
 
 /* ================= the sky is cut paper: rings around the sun ================= */
@@ -12,12 +12,12 @@ function rings(c,w,h,cx,cy,k,cols){ const D=Math.hypot(w,h)*k; c.fillStyle=cols[
     c.fillStyle=cols[i]; c.beginPath(); c.arc(cx,cy,r,0,TAU); c.fill(); c.strokeStyle='rgba(255,255,255,.3)'; c.lineWidth=1.25; c.beginPath(); c.arc(cx,cy,Math.max(0,r-.7),0,TAU); c.stroke() } }
 /* the menu is cream on dark rings and navy on light ones. A link takes the ink that reads better on all it covers;
    the name and the button change ink exactly where the edge of a ring crosses them */
-const NAVY='#0a2247',CREAM='#f8f3e8',bar=$('.bar'),bits=bar?$$('.bar-name,nav a,button',bar):[]; let at=[];
-const place=()=>{ at=bits.map(e=>{ const r=e.getBoundingClientRect(); return r.width?[r.left,r.width]:null }) },ink=v=>v>.2?NAVY:CREAM; place(); addEventListener('resize',place); if(d.fonts)d.fonts.ready.then(place);
+const NAVY='#041231',CREAM='#f8f3e8',bar=$('.bar'),bits=bar?$$('.bar-name,nav a,button',bar):[]; let at=[];
+const place=()=>{ at=bits.map(e=>{ const r=e.getBoundingClientRect(); return r.width?[r.left,r.width]:null }) },ink=v=>v>.18?NAVY:CREAM; place(); addEventListener('resize',place); if(d.fonts)d.fonts.ready.then(place);
 const lum=c=>{ const v=c[0]==='#'?S.hex(c):c.match(/\d+/g).map(Number),f=v.map(n=>(n/=255)<=.03928?n/12.92:((n+.055)/1.055)**2.4); return .2126*f[0]+.7152*f[1]+.0722*f[2] };
 const menu=(w,h,sx,sy,sk,cols)=>{ const D=Math.hypot(w,h)*sk,ls=cols.map(lum),on=x=>{ const r=Math.hypot(x-sx*w,27-sy*h)/D; let i=0; while(i<7&&r>RR[i])i++; return ls[i] };
   bits.forEach((e,k)=>{ if(!at[k])return; const [l,W]=at[k]; let c,g='';
-    if(e.closest('nav')){ const v=[.08,.5,.92].map(q=>on(l+W*q)); c=(Math.min(...v)+.05)/.066>.95/(Math.max(...v)+.05)*(e._c===NAVY?.9:1.1)?NAVY:CREAM }
+    if(e.closest('nav')){ const v=[.08,.5,.92].map(q=>on(l+W*q)); c=(Math.min(...v)+.05)/.0568>.949/(Math.max(...v)+.05)*(e._c===NAVY?.9:1.1)?NAVY:CREAM }
     else { const n=Math.ceil(W/2),s=[]; for(let j=0;j<=n;j++){ const q=ink(on(l+W*j/n)),z=s[s.length-1]; if(!z||z[0]!==q)s.push([q,j/n*100]) } c=ink(on(l+W/2)); if(s.length>1)g=`linear-gradient(90deg,${s.map(([q,a],i)=>`${q} ${a.toFixed(1)}% ${(i+1<s.length?s[i+1][1]:100).toFixed(1)}%`).join()})` }
     if(e._c!==c){ e._c=c; e.style.setProperty('--c',c) } if(e._g!==g){ e._g=g; e.style.setProperty('--two',g||'none'); e.classList.toggle('two',!!g) } }) };
 /* there is a middle blue on which neither cream nor navy reads well: rings that would sit in it are taken a little deeper */
@@ -104,7 +104,7 @@ if(cen&&!S.reduce){
   const COL=tints([[0,['#ffffff','#5fa3d6','#458ec7','#327eb8','#2872ab','#20679f','#1a5d93','#155486']],[4,['#fff3cf','#6ea5cd','#5592c0','#4182b2','#3475a5','#296a98','#215f8c','#1a5480']],[7.2,['#fff0c0','#ffcf86','#d2a28c','#8a80a0','#5f74a2','#436a9c','#345f90','#2b588a']],[8.4,['#ffe5a6','#ffb765','#f58f4d','#dd6a4c','#b34e59','#7f3f62','#4f3360','#2c2552']],[9.4,['#ffcf88','#ee8c4d','#c65d4d','#90455a','#60355c','#402b58','#27214c','#141b40']]]);
   const SUN=[[0,.70,-.22,1.3],[2.9,.86,-.13,.85],[3.6,.88,.17,.7],[5.6,.88,.26,.66],[7.2,.88,.60,.62],[8.4,.5,.88,1.05],[9.4,.5,1.16,1.1]],SUNT=[[0,.70,-.22,1.3],[2.9,.86,-.11,.7],[3.6,.90,.13,.55],[4.6,.92,.27,.5],[5.4,1.16,.42,.46],[6.2,1.12,.66,.46],[7.2,.82,.86,.5],[8.4,.5,.80,.95],[9.4,.5,1.12,1.0]];
   const AB=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789É'; let cw=0,ch=0,gap=0,D=1,low=0,ht=0,atlas={},cells=[],idx=-1,size='',sig='',live=false;
-  function lay(){ const w=innerWidth,h=cen.querySelector('.stage').clientHeight,T=tall(),m=parseFloat(getComputedStyle(head).left)||20,bw=T?w-m*2+12:Math.min(w-m*2,h*1.55),fr=T?7:16; gap=T?2:5; cw=(bw-fr*2-gap*(COLS-1))/COLS; ch=cw*(T?1.72:1.36); const bh=ch*2+gap*(T?4:2.4)+fr*2,by=T?Math.max(h*.20,118):h*.225; D=Math.min(devicePixelRatio||1,2);
+  function lay(){ const w=innerWidth,h=cen.querySelector('.stage').clientHeight,T=tall(),m=parseFloat(getComputedStyle(head).left)||20,bw=T?w-m*2+12:Math.min(w-m*2,h*(h<460?1.4:1.55)),fr=T?7:16; gap=T?2:5; cw=(bw-fr*2-gap*(COLS-1))/COLS; ch=cw*(T?1.72:1.36); const bh=ch*2+gap*(T?4:2.4)+fr*2,by=T?Math.max(h*.20,118):Math.max(h*.225,head.offsetTop+head.offsetHeight+11); D=Math.min(devicePixelRatio||1,2);
     cen.style.setProperty('--bw',bw+'px'); cen.style.setProperty('--by',by+'px'); cen.style.setProperty('--bt',(by+bh+h*(T?.035:.05))+'px'); cen.style.setProperty('--bl',(T?m:(w-bw)/2+fr)+'px'); bd.style.height=bh+'px'; low=by+bh; ht=head.offsetTop; cv.width=Math.round(bw*D); cv.height=Math.round(bh*D); atlas={}; cv._f=fr; if(!cells.length)cells=Array.from({length:COLS*2},(_,i)=>({r:i/COLS|0,x:i%COLS,a:' ',b:' ',q:[],t:0,p:1})) }
   function glyph(ch0,row){ const k=ch0+row; if(atlas[k])return atlas[k]; const o=d.createElement('canvas'),W=Math.ceil(cw*D),H=Math.ceil(ch*D),q=o.getContext('2d'); o.width=W; o.height=H; const g=q.createLinearGradient(0,0,0,H); g.addColorStop(0,'#2b3037'); g.addColorStop(.49,'#23272e'); g.addColorStop(.51,'#292e35'); g.addColorStop(1,'#1f2329'); q.fillStyle=g; q.beginPath(); q.roundRect?q.roundRect(0,0,W,H,3*D):q.rect(0,0,W,H); q.fill(); if(ch0!==' '){ q.fillStyle=row?'#f8f0dc':'#ffb75c'; const fs=H*(tall()?.60:.76); q.font=`700 ${fs}px Sky`; q.textAlign='center'; const m=q.measureText(ch0),mw=m.width; q.translate(W/2,H/2); if(mw>W*.84)q.scale(W*.84/mw,1); q.fillText(ch0,0,fs*.355) } return atlas[k]=o }
   function draw(){ const c=cv.getContext('2d'),fr=cv._f; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); for(const e of cells){ const x=(fr+e.x*(cw+gap))*D,y=(fr+e.r*(ch+gap*(tall()?4:2.4)))*D,W=cw*D,H=ch*D,h2=H/2,A=glyph(e.a,e.r),B=glyph(e.b,e.r); c.fillStyle='#0b0d10'; c.fillRect(x-1.5*D,y-1.5*D,W+3*D,H+3*D);
