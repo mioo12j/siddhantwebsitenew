@@ -292,7 +292,7 @@ html:not(.js) .walk-stage,.still .walk-stage{position:relative;min-height:80vh}
 html:not(.js) .field-stage,.field-stage.flat{background:url(flags.webp) 50% 0/cover}
 .ith-schools{position:absolute;left:var(--m);right:var(--m);top:clamp(4.6rem,10.5vh,7rem);display:grid;text-align:center}
 .ith-schools p{grid-area:1/1;font:430 min(7.4vw,12.4vh)/.88 var(--display);letter-spacing:-.028em;color:#f7d089;text-wrap:balance}
-.ith-schools small{display:block;font:480 clamp(1.125rem,1.45vw,1.55rem)/1.4 var(--text);letter-spacing:0;color:#fbeed6;margin:1em auto 0;max-width:35em;text-wrap:balance}
+.ith-schools small{display:block;font:480 clamp(1.125rem,1.45vw,1.55rem)/1.4 var(--text);letter-spacing:0;color:#fbeed6;margin:1em auto 0;max-width:47em;text-wrap:balance}
 .js:not(.still) .ith-schools p{opacity:0;transform:translateY(.32em);transition:opacity .35s,transform .5s;visibility:hidden}
 .js:not(.still) .ith-schools p.on{opacity:1;transform:none;visibility:visible;transition:opacity .7s .12s,transform .9s .12s var(--ease)}
 html:not(.js) .ith-schools p:not(:last-child),.still .ith-schools p:not(:last-child){display:none}
