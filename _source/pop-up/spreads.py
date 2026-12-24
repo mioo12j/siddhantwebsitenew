@@ -16,7 +16,7 @@ def catmull(pts):
         s=s*n; i=int(clamp(math.floor(s),0,n-1)); t=s-i; a,b,c,d=p[max(i-1,0)],p[i],p[i+1],p[min(i+2,n)]
         return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t) if 0<=s<=n else (b+(c-b)*t if s>n else a+(b-a)*s)
     return f
-ASSET='/home/user/siddhantwebsitenew/assets/'
+ASSET='site/assets/'
 COVERS=dict(gale=(ASSET+'book-cover.jpg',874/1241,'#0a0c0d'),varunah=(os.path.join(TEX,'cover-varunah.png'),1341/1902,'#f4ecdb'),sky=(os.path.join(TEX,'cover-sky.png'),1341/1902,'#0b0b0c'),armies=(ASSET+'book-pages/armies-cover.jpg',648/972,'#f6f4ef'))
 def minibook(k,h=1.25,th=.13):
     """One of his real books, closed: actual cover on the front board, matching spine, cream pages. Local XY, front facing +Z."""
@@ -74,45 +74,7 @@ def gear(R,n,depth=.075,hub=.2,spokes=6):
     for i in range(n):
         for a,r in ((-.30,R-depth),(-.17,R),(.17,R),(.30,R-depth)): t=(i+a)*2*math.pi/n; pts.append((r*math.cos(t),r*math.sin(t)))
     g=Polygon(pts).buffer(0); ring=Point(0,0).buffer(R*.74,64).difference(Point(0,0).buffer(R*.30,48)); arms=unary_union([aff.rotate(box(0,-R*.075,R,R*.075),k*360/spokes,origin=(0,0)) for k in range(spokes)]); return g.difference(ring.difference(arms).buffer(-.012).buffer(.012)).difference(Point(0,0).buffer(R*hub*.5,32))
-def C(bk,items,free,R):
-    bk.print_page(2,-1,'cL.png'); bk.print_page(3,1,'cR.png')
-    class G:
-        def __init__(s,o,x,y,z,ratio,ph,side): s.o=o if isinstance(o,list) else [o]; s.x,s.y,s.z,s.ratio,s.ph,s.side=x,y,z,ratio,ph,side; s.sp=2; s.T=0
-        def update(s,M,aL,aR):
-            f=(aL-aR)/math.pi; psi=math.radians(90)*ss(.25,.96,f); u=V((1,0,0)) if s.side>0 else -edir(aL); n=edir(aR+math.pi/2) if s.side>0 else edir(aL-math.pi/2)
-            if s.side>0: u=edir(aR)
-            up=G_*math.cos(psi)*-1+n*math.sin(psi); zz=u.cross(up); o=u*s.x+G_*s.y+n*.01+stackoff(aL,aR,s.side); m=M@frame(u,up,zz,o)@Matrix.Translation((0,s.z,0))@Matrix.Rotation(s.ratio*s.T+s.ph,4,'Z')
-            for k,ob in enumerate(s.o): ob.matrix_world=m@Matrix.Translation((0,0,k*.02))
-    G_=V((0,1,0))
-    specs=[(1.02,30,-.92,2.42,1.10,1.,'#f3ead9',-1),(.60,18,.62,2.36,1.38,-30/18,'#f0501b',1),(.46,14,1.52,2.30,.86,30/14,'#23262b',1),(.34,10,-1.86,2.18,.50,-3.,'#f0501b',-1)]
-    for R0,n,x,y,z,ra,c,sd in specs:
-        o=card(gear(R0,n),P(c,.05),.05,'gear',.006); h=card(Point(0,0).buffer(R0*.18,40).difference(Point(0,0).buffer(R0*.06,24)),P('#d9a441',.0),.03,'hub',.004); items.append(G([o,h],x,y,z,ra*1.1,0,sd))
-    class Dog:
-        sp=2; T=0
-        def update(s,M,aL,aR):
-            f=(aL-aR)/math.pi; T=s.T; rise=ss(3.05,3.52,T); sit=1-rise; w=clamp((T-3.45)/.45); wag=math.sin(T*46)*.42*ss(3.4,3.6,T); paw=ss(3.58,3.72,T)*(1-ss(3.92,4.05,T)); lift=.46*paw
-            look_=ss(3.40,3.62,T); h=lerp(.36,1.20,rise)
-            rover.pose(R,h=h,pitch=lerp(.10,0,rise)-.05*math.sin(rise*math.pi)-.05*paw,roll=.05*paw,feet=[(.36*paw,lift),(0,0),(0,0),(0,0)],head=(lerp(.35,-.30,look_)+.10*math.sin(T*9),lerp(.30,-.04,rise),.18*paw),neck=lerp(.35,0,rise),tail=(wag,lerp(.10,.34,rise)),blink=1. if not (3.55<T<3.575 or 3.80<T<3.825) else .12,ears=(.12*math.sin(T*23)*look_,.10*math.sin(T*19)*look_))
-            k=.70*lerp(.02,1.,ss(.42,.80,f)); j=clamp((T-3.86)/.50); x,y,z,yaw=lerp(1.05,.02,ss(.50,1.,f)),1.18,.012,-62+10*look_
-            if j>0:   # the page starts to lift, so he jumps clear of the book and past the reader
-                k=.70; g=ss(0,.12,j); x+=3.1*j**1.15; y-=5.0*j**1.1; z+=1.55*math.sin(math.pi*min(j*1.18,1.))-.9*max(j-.6,0)*2; st=ss(.02,.22,j); rover.pose(R,h=lerp(1.20,1.02,st),pitch=lerp(0,-.34,ss(0,.2,j))+.62*ss(.25,.8,j),feet=[(.52*st,.42*st),(.60*st,.36*st),(-.52*st,.10*st),(-.62*st,.16*st)],head=(-.10,-.06,0),tail=(.12,.22),ears=(.25*st,-.25*st)); yaw=lerp(-52,-58,g)
-            R['root'].matrix_world=M@Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Diagonal((.70,.70,k,1))
-    d=Dog(); d.o=[o for o in bpy.data.objects if o.name in R['_all']]; items.append(d)
-    # loose hardware thrown up as he stands
-    import random; rnd=random.Random(3); st=plain('#aab0b8',.24,1.); br=plain('#cfa04a',.28,1.); bl=plain('#1c1f24',.4); og=rover.pla('#f0501b')
-    def nut(r,m): g=Polygon([(r*math.cos(a*math.pi/3),r*math.sin(a*math.pi/3)) for a in range(6)]).difference(Point(0,0).buffer(r*.55,24)); return [card(g,m,r*.75,'nut',.006)]
-    def bolt(m): a=rover.cyl(.026,.20,m,'Z',(0,0,0),18,.004,'bolt'); b=rover.cyl(.050,.05,m,'Z',(0,0,.12),6,.005,'bhead'); return [a,b]
-    def ring(m): g=Point(0,0).buffer(.11,40).difference(Point(0,0).buffer(.075,40)); g2=Point(0,0).buffer(.062,36).difference(Point(0,0).buffer(.035,30)); return [card(g,m,.05,'ring',.006),card(g2,m,.05,'ring',.006)]
-    def servo(): a=rbox(.30,.15,.24,.02,bl,'servo'); b=rbox(.40,.15,.02,.006,bl,'tab',loc=(0,0,.05)); c=rover.cyl(.045,.05,og,'Z',(.07,0,.145),24,.006,'spl'); return [a,b,c]
-    kinds=[lambda:nut(.07,st),lambda:bolt(st),lambda:ring(st),lambda:nut(.055,br),lambda:bolt(br),servo]
-    for i in range(24):
-        o=kinds[(i*5+i//6)%6 if i%8 else 5](); a=rnd.uniform(0,6.28); vx,vy,vz=math.cos(a)*rnd.uniform(.7,2.7),math.sin(a)*rnd.uniform(.5,2.2)-.35,rnd.uniform(3.6,6.0); t0=3.06+rnd.uniform(0,.12); ax=V((rnd.uniform(-1,1),rnd.uniform(-1,1),rnd.uniform(-1,1))).normalized(); w=rnd.uniform(6,16)*rnd.choice((-1,1))
-        def fn(T,vx=vx,vy=vy,vz=vz,t0=t0,ax=ax,w=w):
-            t=(T-t0)*1.55; 
-            if t<=0 or t>1.45: return Matrix.Identity(4),False
-            e=1-math.exp(-t*2.4); p=V((vx*e*.95,1.3+vy*e*.8,.25+vz*e*.62-1.9*t*t)); return Matrix.Translation(p)@Matrix.Rotation(w*t*.6+t0*9,4,ax)@Matrix.Scale(lerp(.3,1.,ss(0,.12,t)),4),p.z>-1.0
-        free.append(Free(o,fn))
-# ---------------- D: peacock, stage, globe ----------------
+# ---------------- D: peacock, emblem, globe ----------------
 def feather(L):
     t=np.linspace(0,1,40); w=.022+.15*np.sin(np.pi*np.clip((t-.42)/.58,0,1))**.75*(t>.42)+.035*t; e=[(-a,L*q) for a,q in zip(w,t)]; g=Polygon(e+[(a,L*q) for a,q in zip(w[::-1],t[::-1])]).buffer(0)
     cut=[LineString([(s*.02,L*(q-.02)),(s*.24,L*(q+.045))]).buffer(.0035) for q in np.linspace(.46,.90,9) for s in (1,-1)]; return g.difference(unary_union(cut))
@@ -139,11 +101,7 @@ def D(bk,items,free):
     scal=unary_union([Point(x,y).buffer(.050,20) for j,y in enumerate((.32,.40,.48,.56,.64)) for x in np.linspace(-.18+.03*abs(j-2),.18-.03*abs(j-2),5-(j%2))]).difference(unary_union([Point(x,y+.018).buffer(.046,20) for j,y in enumerate((.32,.40,.48,.56,.64)) for x in np.linspace(-.18+.03*abs(j-2),.18-.03*abs(j-2),5-(j%2))])); items.append(VFold(3,scal,tq,1.44,80,-1,.010,sink=True,off=.044))
     face=unary_union([aff.scale(Point(s_*.070,1.40).buffer(.048,24),1,.72,origin=(s_*.07,1.40)) for s_ in (1,-1)]); items.append(VFold(3,face,P(WHITE,.0),1.44,80,-1,.010,sink=True,off=.022)); items.append(VFold(3,unary_union([Point(s_*.072,1.402).buffer(.021,20) for s_ in (1,-1)]),P('#0b0c10',.0),1.44,80,-1,.010,sink=True,off=.034)); items.append(VFold(3,Polygon([(-.042,1.345),(.042,1.345),(0,1.225)]),foil('#d9a441',.3),1.44,80,-1,.014,sink=True,off=.036))
     crest=unary_union([LineString([(0,1.50),(.34*math.sin(a),1.50+.36*math.cos(a))]).buffer(.0065) for a in np.linspace(-.72,.72,7)]); tips=unary_union([aff.scale(Point(.36*math.sin(a),1.50+.38*math.cos(a)).buffer(.036,20),.9,1.2) for a in np.linspace(-.72,.72,7)]); items.append(VFold(3,crest,blue,1.455,80,-1,.010,sink=True)); items.append(VFold(3,tips,teal,1.455,80,-1,.010,sink=True,off=.01))
-    # a small theatre for Inspire Talent Hub
-    arch=box(-.50,0,.50,.80).difference(box(-.40,0,.40,.60)).difference(aff.scale(Point(0,.60).buffer(.40,48),1,.30,origin=(0,.60))).union(unary_union([aff.scale(Point(0,.80).buffer(.30,40),1,.42,origin=(0,.80))])); cur=lambda sd:unary_union([Polygon([(sd*.40,.02),(sd*.40,.68),(sd*(.42-.30),.68),(sd*.26,.40),(sd*.33,.02)]).buffer(-.02).buffer(.02)]); val=box(-.40,.60,.40,.73).difference(unary_union([Point(x,.585).buffer(.068,24) for x in np.linspace(-.333,.333,6)]))
-    def pc(g,c,dz,th=.014): o=card(g,c,th,'th'); o['dz']=-dz; return o
-    crim=P('#b01f2b',.1); star=Polygon([((.115 if k%2==0 else .048)*math.sin(k*math.pi/5),.36+(.115 if k%2==0 else .048)*math.cos(k*math.pi/5)) for k in range(10)])
-    th=[pc(arch,P('#f3e3c0',.06),-.06),pc(cur(1),crim,-.02),pc(cur(-1),crim,-.02),pc(val,P('#c82f3a',.08),-.04),pc(star,foil('#e6b04a',.26),.09),pc(LineString([(0,0),(0,.28)]).buffer(.009),plain('#e9dcc0',.5),.09),pc(box(-.52,0,.52,.055),P('#d8b878',.0),-.09,.03),pc(box(-.40,0,.40,.70),P('#4a1424',.0),.13)]; items.append(Flap(3,th,-1,1.42,.80,1,90,.35,.97,yaw=9))
+    from spreadCD import Stand; items.append(Stand())
     # a paper globe with a moving market in front of it for Geo Terminal
     r=.40; merid=P('#123f78',.18); land=P('#f2b544',.1); slices=[card(Point(0,0).buffer(r,56),merid if k%2 else P('#1d5fae',.18),.008,'sl',.0014) for k in range(16)]; eq=card(Point(0,0).buffer(r+.055,64).difference(Point(0,0).buffer(r+.006,64)),foil('#d9a441',.3),.012,'eq'); stand=card(unary_union([box(-.014,0,.014,.16),box(-.17,0,.17,.03)]),P('#e8dcc4',.0),.03,'st')
     class Globe:
@@ -156,8 +114,8 @@ def D(bk,items,free):
     for i,hh in enumerate(hs):
         up=i==0 or hh>hs[i-1]; o=card(unary_union([box(-.026,.05,.026,hh),box(-.004,0,.004,hh+.07)]),P('#49c08a' if up else '#e0523f',.08),.014,'bar'); o['dz']=0; items.append(Flap(3,[o],1,.86+i*.105,.56,1,90,.45+.02*i,.95,z=.0))
 # ---------------- E: the letters ----------------
-def E(bk,items,free):
-    import random; rnd=random.Random(12); bk.print_page(4,-1,'eL.png'); bk.print_page(5,1,'eR.png'); LT=os.path.join(HERE,'../letters/'); names=['letter-3','letter-4','letter-7-part1','letter-harvard-engell','letter-1','letter-6','letter-stanford-miller','letter-5','letter-2','letter-7-part2']
+def E(bk,items,free,l=4):
+    import random; rnd=random.Random(12); bk.print_page(l,-1,'eL.png'); bk.print_page(l+1,1,'eR.png'); LT=os.path.join(HERE,'../letters/'); names=['letter-3','letter-4','letter-7-part1','letter-harvard-engell','letter-1','letter-6','letter-stanford-miller','letter-5','letter-2','letter-7-part2']
     bk_=P('#f4efe4',.2); obs=[]
     for i in range(34):
         env=i%3==2

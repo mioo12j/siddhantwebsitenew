@@ -33,6 +33,7 @@
 <script src="../assets/site.js"></script>
 <script src="../assets/book.js" defer></script>
 <script src="../assets/field.js" defer></script>
+<script src="../assets/play.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Book","@id":"https://siddhantkumar.in/between-the-two-armies/#book","name":"Between the Two Armies","alternativeHeadline":"How to Choose When Everything Is at Stake","author":{"@type":"Person","@id":"https://siddhantkumar.in/#person","name":"Siddhant Kumar","url":"https://siddhantkumar.in/"},"inLanguage":"en","genre":["Nonfiction","Philosophy","Ethics"],"description":"When you stand between two armies, afraid, under pressure, and unsure what is right, how do you choose well, act well, and live with what you have chosen? A nonfiction book in 26 chapters that brings the Gita and the Indian epics into conversation with philosophy, history and psychology.","url":"https://siddhantkumar.in/between-the-two-armies/","image":"https://siddhantkumar.in/assets/book-pages/armies-cover.jpg","about":["Decision-making","Ethics","Bhagavad Gita","Mahabharata","Arjuna","Leadership","Courage","Stoicism","Trolley problem"],"copyrightYear":2026,"copyrightHolder":{"@id":"https://siddhantkumar.in/#person"},"creativeWorkStatus":"Draft","typicalAgeRange":"12-"},{"@type":"FAQPage","@id":"https://siddhantkumar.in/between-the-two-armies/#faq","mainEntity":[{"@type":"Question","name":"Is this a retelling of the Bhagavad Gita?","acceptedAnswer":{"@type":"Answer","text":"No. The Gita supplies the central image and a question that keeps coming back. The book also draws on the Mahabharata, the Ramayana, military history, Greek and Roman stories, other traditions and modern psychology."}},{"@type":"Question","name":"Will it tell me what to do?","acceptedAnswer":{"@type":"Answer","text":"No. The last chapter gathers the book’s answers in one place and then leaves the choice with you. Most chapters end with questions, and you are free to argue with all of it."}},{"@type":"Question","name":"Are the stories true?","acceptedAnswer":{"@type":"Answer","text":"The book tells you which is which: history, scripture, later retelling or popular legend. Where a fact is uncertain it says so, and there are notes and sources for every chapter at the back."}},{"@type":"Question","name":"How should I read it?","acceptedAnswer":{"@type":"Answer","text":"In order, if you can, because later ideas build on earlier ones. Each chapter opens with a story, so it can also start a conversation on its own."}},{"@type":"Question","name":"Who is it written for?","acceptedAnswer":{"@type":"Answer","text":"Readers from about twelve years old to adults. Some chapters deal with wars, massacres, imprisonment and death, without graphic detail. Younger readers may want to talk those over with a parent or teacher."}},{"@type":"Question","name":"Can I buy it?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The manuscript is a draft, dated October 2026. To hear when it is out, or to ask about readings and school visits, write to sid@siddhantkumar.in."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Siddhant Kumar","item":"https://siddhantkumar.in/"},{"@type":"ListItem","position":2,"name":"Books","item":"https://siddhantkumar.in/#books"},{"@type":"ListItem","position":3,"name":"Between the Two Armies","item":"https://siddhantkumar.in/between-the-two-armies/"}]}]}
 </script>
@@ -149,100 +150,139 @@
     <h2>They don’t agree with each other. That’s why they’re in here.</h2>
     <p>The short versions, in my words and not theirs.</p>
   </header>
-  <ul>
-    <li><p class="l"><b>Kant</b> <span>Never lie, not even to the murderer at your door.</span></p><p class="r"><b>Bentham</b> <span>Add it up. The most happiness for the most people.</span></p></li>
-    <li><p class="l"><b>Chanakya</b> <span>You want to rule a kingdom? Rule yourself first.</span></p><p class="r"><b>Machiavelli</b> <span>Be loved and feared. If you only get one, take feared.</span></p></li>
-    <li><p class="l"><b>Sun Tzu</b> <span>The best victory is the one you never had to fight for.</span></p><p class="r"><b>Clausewitz</b> <span>In the end it comes down to force. Be ready for that.</span></p></li>
-    <li><p class="l"><b>Nietzsche</b> <span>Hope is the worst of the evils. It only makes the pain last longer.</span></p><p class="r"><b>Stockdale</b> <span>Never lose faith in the end. And look straight at the facts.</span></p></li>
-    <li><p class="l"><b>Aristotle</b> <span>The best flutes should go to the best flute players.</span></p><p class="r"><b>Rawls</b> <span>Write the rules before you find out who you’ll be.</span></p></li>
-    <li><p class="l"><b>Camus</b> <span>The rock always rolls back down. Walk after it, and be happy.</span></p><p class="r"><b>The Gita</b> <span>Do the work with everything you have. Then let go of the result.</span></p></li>
-  </ul>
+  <div class="stage">
+    <i class="disc" aria-hidden="true"></i>
+    <canvas class="shade" aria-hidden="true"></canvas>
+    <i class="band l" aria-hidden="true"></i><i class="band r" aria-hidden="true"></i>
+    <ul>
+      <li><h3>On lying</h3><p class="l"><b>Kant</b> <span>Never lie, not even to the murderer at your door.</span></p><p class="r"><b>Bentham</b> <span>Add it up. The most happiness for the most people.</span></p></li>
+      <li><h3>On power</h3><p class="l"><b>Chanakya</b> <span>You want to rule a kingdom? Rule yourself first.</span></p><p class="r"><b>Machiavelli</b> <span>Be loved and feared. If you only get one, take feared.</span></p></li>
+      <li><h3>On winning</h3><p class="l"><b>Sun Tzu</b> <span>The best victory is the one you never had to fight for.</span></p><p class="r"><b>Clausewitz</b> <span>In the end it comes down to force. Be ready for that.</span></p></li>
+      <li><h3>On hope</h3><p class="l"><b>Nietzsche</b> <span>Hope is the worst of the evils. It only makes the pain last longer.</span></p><p class="r"><b>Stockdale</b> <span>Never lose faith in the end. And look straight at the facts.</span></p></li>
+      <li><h3>On fairness</h3><p class="l"><b>Aristotle</b> <span>The best flutes should go to the best flute players.</span></p><p class="r"><b>Rawls</b> <span>Write the rules before you find out who you’ll be.</span></p></li>
+      <li><h3>On work</h3><p class="l"><b>Camus</b> <span>The rock always rolls back down. Walk after it, and be happy.</span></p><p class="r"><b>The Gita</b> <span>Do the work with everything you have. Then let go of the result.</span></p></li>
+    </ul>
+    <img class="you" src="../assets/field/figure.webp" alt="" width="300" height="541" loading="lazy">
+  </div>
 </section>
 
 <!-- Seven questions, 26 chapters, one path through the middle. -->
 <section class="chapters" id="chapters" data-bar="ink">
-  <div class="flanks" aria-hidden="true"><img class="l" src="../assets/field/red.webp" alt="" loading="lazy"><img class="r" src="../assets/field/navy.webp" alt="" loading="lazy"></div>
-  <div class="way">
+  <header>
     <h2>Seven questions, 26 chapters</h2>
     <p class="span">The Mahabharata and the Ramayana, Chanakya and the Gita, India’s soldiers from Saragarhi to Rezang La, and thinkers from Epictetus to Sun Tzu.</p>
+  </header>
+  <div class="play" data-stage data-bar="ink">
+    <div class="screen"><canvas role="img" aria-label="A shadow theatre made of cut paper. Its puppets act out one scene for each of the seven questions."></canvas></div>
     <section class="seven">
+      <img class="act" src="../assets/still/play-1.webp" alt="Paper shadow puppets: Arjuna sits in his chariot with his head in his hand, his bow on the floor. Krishna, who drives it, has turned round to talk to him." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>The Field</h3>
       <p class="q">Where is the real battle fought, how do we know what is right, and why is knowing it not enough to do it?</p>
-      <ol start="1">
+      <ol start="1" style="counter-reset:c 0">
         <li>The Blind King’s Question <small>He asks what happened. He never asks what he should do.</small></li>
         <li>The Bow on the Chariot Floor</li>
         <li>The Trolley and the Dice: Knowing What Is Right, and Doing It</li>
       </ol>
+      <p class="cap">Arjuna has put down his bow. Krishna has a lot to say about it.</p>
+      </div>
     </section>
     <section class="seven">
+      <img class="act" src="../assets/still/play-2.webp" alt="A paper shadow puppet: old Bhishma lies on a bed of arrows in front of a red sun going down." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>The Enemy Within</h3>
       <p class="q">What defeats us from the inside, and how do we keep a clear mind under pressure, in an age built to steal our attention and feed our hunger for more?</p>
-      <ol start="4">
+      <ol start="4" style="counter-reset:c 3">
         <li>Why the Greatest Warriors Fell</li>
         <li>The Mind Under Pressure</li>
         <li>The Last Freedom <small>Viktor Frankl had a visa to America. He let it lapse.</small></li>
         <li>The Stolen Mind</li>
         <li>The Hot Tub: Status and the Hunger for More</li>
       </ol>
+      <p class="cap">Bhishma, on his bed of arrows.</p>
+      </div>
     </section>
-    <div class="clash c1" data-k=".34" aria-hidden="true"><img class="l" src="../assets/field/red.webp" alt="" loading="lazy" width="760" height="901"><img class="r" src="../assets/field/navy.webp" alt="" loading="lazy" width="880" height="905"></div>
     <section class="seven">
+      <img class="act" src="../assets/still/play-3.webp" alt="Paper shadow puppets: Alexander empties a helmet of water into the sand in front of his thirsty soldiers." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>Power</h3>
       <p class="q">What is power for, and how does a leader earn the right to be followed?</p>
-      <ol start="9">
+      <ol start="9" style="counter-reset:c 8">
         <li>The Leader Who Drinks Last <small>A desert, a thirsty army, and a king pouring water into the sand.</small></li>
         <li>Chanakya: The Teacher Who Made an Emperor</li>
         <li>Machiavelli and the Masks of Power</li>
         <li>Winning Without Fighting: Sun Tzu, Clausewitz and Kautilya</li>
         <li>Words That Turned Armies and Held Nations Together</li>
       </ol>
+      <p class="cap">Alexander, pouring out the only water his men could find.</p>
+      </div>
     </section>
     <section class="seven">
+      <img class="act" src="../assets/still/play-4.webp" alt="A paper shadow puppet: a boy’s head in profile with gears turning inside it, and a small ship sailing west below him." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>Lessons from American History</h3>
       <p class="q">What do a nation and its people owe each other, and can a good result ever excuse a terrible deed?</p>
-      <ol start="14">
+      <ol start="14" style="counter-reset:c 13">
         <li>The Boy Who Carried a Factory in His Head <small>It was the only place customs couldn’t search.</small></li>
         <li>The Man Who Saved Jackson: The Cherokee and the Trail of Tears</li>
         <li>A House Divided: What a Nation and Its Soldiers Owe Each Other</li>
       </ol>
+      <p class="cap">Samuel Slater, leaving England with a cotton mill in his head.</p>
+      </div>
     </section>
     <section class="seven">
+      <img class="act" src="../assets/still/play-5.webp" alt="Paper shadow puppets: Abhimanyu lifts a chariot wheel over his head, alone inside three rings of soldiers." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>The Soldier’s Choice</h3>
       <p class="q">When must we fight, for whom, and at what cost?</p>
-      <ol start="17">
+      <ol start="17" style="counter-reset:c 16">
         <li>The Way In, Not the Way Out <small>Abhimanyu was sixteen. He told them he didn’t know how to get back out.</small></li>
         <li>When Your Own Side Is Wrong</li>
         <li>The Medal and the Bones of a Sage</li>
       </ol>
+      <p class="cap">Abhimanyu, with a chariot wheel, because it was all he had left.</p>
+      </div>
     </section>
-    <div class="clash c4" data-k=".56" aria-hidden="true"><img class="l" src="../assets/field/red.webp" alt="" loading="lazy" width="760" height="901"><img class="r" src="../assets/field/navy.webp" alt="" loading="lazy" width="880" height="905"></div>
     <section class="seven">
+      <img class="act" src="../assets/still/play-6.webp" alt="Paper shadow puppets: old men in a royal court look at the floor. Draupadi stands in the middle with her back to us, and one young man has got to his feet." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>The People Around You</h3>
       <p class="q">Who stands beside us, and whom must we stand beside?</p>
-      <ol start="20">
+      <ol start="20" style="counter-reset:c 19">
         <li>The Crowd, the Wolf and the Silent Hall <small>One voice spoke up for Draupadi. It came from the wrong side of the hall.</small></li>
         <li>Iron Sharpens Iron: The Friends Who Make Us, and the Friends We Lose</li>
       </ol>
+      <p class="cap">Draupadi has asked the court a question. Vikarna is the brother who stood up.</p>
+      </div>
     </section>
     <section class="seven">
+      <img class="act" src="../assets/still/play-7.webp" alt="A paper shadow puppet: Sisyphus walks back down a steep hill after his rock, which is also the sun." width="1000" height="860" loading="lazy">
+      <div class="seven-in">
       <h3>Defeat, Time and Becoming</h3>
       <p class="q">How do we keep going when we fall, and what should we build with the one life we have?</p>
-      <ol start="22">
+      <ol start="22" style="counter-reset:c 21">
         <li>Brave by Doing Brave Things: Discipline, Motivation, Obsession</li>
         <li>The Builders: Ambition and the Hunger for More</li>
         <li>Quit Tomorrow</li>
         <li>The Long Road: Failure, Hope and “Whenever” <small>Amrish Puri was told his face was too harsh for a hero.</small></li>
         <li>Act As You Wish <small>Meera is 24. She has two test results that don’t match, and a bridge that opens in days.</small></li>
       </ol>
+      <p class="cap">Sisyphus, going back down for his rock.</p>
+      </div>
     </section>
   </div>
 </section>
 
 <section class="wish" data-bar="ink">
-  <i class="disc" aria-hidden="true"></i>
-  <p class="sa" lang="sa">विमृश्यैतदशेषेण यथेच्छसि तथा कुरु</p>
-  <h2>Reflect on it fully, and then act as you wish.</h2>
-  <p>Krishna says it to Arjuna near the end of the Gita (18.63), after teaching him everything he knew. It’s where my book ends too.</p>
+  <div class="wish-pin" data-stage data-bar="ink"><div class="stage">
+    <canvas class="bowman" role="img" aria-label="Arjuna is on his feet again. He draws his bow at the sun and lets the arrow go."></canvas>
+    <img class="act" src="../assets/still/play-8.webp" alt="A paper shadow puppet: Arjuna on his feet again, his bow drawn at the sun" width="1000" height="1000" loading="lazy">
+    <div class="wish-copy">
+      <p class="sa" lang="sa">विमृश्यैतदशेषेण यथेच्छसि तथा कुरु</p>
+      <h2><span>Reflect on it fully,</span> <span>and then act as you wish.</span></h2>
+    </div>
+  </div></div>
+  <p class="wish-who">Krishna says it to Arjuna near the end of the Gita (18.63), after teaching him everything he knew. It’s where my book ends too.</p>
   <blockquote><p>Everything in these pages is an argument, a story or a question. You are free to accept it, reject it, or argue with it. Your mind is yours. Your life is yours. Your choices are yours.</p></blockquote>
 </section>
 

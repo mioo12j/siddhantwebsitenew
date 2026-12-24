@@ -1,6 +1,6 @@
 // Page prints for the four real books. Titles are drawn tall so they read correctly from the low camera.
 const NM=__dirname+'/../npm/node_modules/';const F=f=>`<link rel=stylesheet href="file://${NM}${f}">`;
-const f2=['@fontsource-variable/sofia-sans-extra-condensed/index.css','@fontsource-variable/jost/index.css','@fontsource-variable/bodoni-moda/standard.css','@fontsource-variable/bodoni-moda/standard-italic.css','@fontsource/libre-caslon-condensed/400.css','@fontsource/libre-caslon-condensed/500.css','@fontsource/libre-caslon-condensed/400-italic.css','@fontsource/rozha-one/devanagari.css'].map(F).join('');
+const f2=['@fontsource-variable/sofia-sans-extra-condensed/index.css','@fontsource-variable/jost/index.css','@fontsource-variable/bodoni-moda/standard.css','@fontsource-variable/bodoni-moda/standard-italic.css','@fontsource/libre-caslon-condensed/400.css','@fontsource/libre-caslon-condensed/500.css','@fontsource/libre-caslon-condensed/400-italic.css','@fontsource/rozha-one/devanagari.css','@fontsource/tiro-devanagari-sanskrit/devanagari.css'].map(F).join('');
 const H=2320;const ex={};
 const page=(W,bg,ink,inner)=>`${f2}<div style="width:${W}px;height:${H}px;background:${bg};color:${ink};position:relative;overflow:hidden">${inner}</div>`;
 // one title line, stretched away from the reader; side l = left page (ends at the gutter), r = right page
@@ -14,12 +14,16 @@ ex.gR=[G,H,async()=>page(G,'#132a33','#2aa3c9',wind('#4f7f8d')+T('IN THE GALE','
 const lcc="font-family:'Libre Caslon Condensed';";
 const chart=(c)=>{let s='';for(let i=0;i<=1700;i+=136)s+=`<path d="M${i} 0V2320M0 ${i*1.4}H1700" stroke-width=1.6 opacity=.3 />`;return s};
 const vbase=async(seed)=>{const {contours}=require('./textures.js');return `<svg width=1632 height=2320 style="position:absolute;inset:0" fill=none stroke="#3b7f9c">${chart()}${await contours(1632,2320,seed,18,2.1,'#3b7f9c',2.4,.42)}</svg>`};
-ex.vL=[G,H,async()=>page(G,'#f1e8d6','#14284b',(await vbase(17))+T('शं नो','l',"font-family:'Rozha One';font-size:410px",206,1.46)+S('Sham No','l',lcc+'font-size:150px;font-weight:500;transform:scaleY(1.5);transform-origin:100% 100%',84))];
-ex.vR=[G,H,async()=>page(G,'#f1e8d6','#14284b',(await vbase(53))+T('वरुणः','r',"font-family:'Rozha One';font-size:410px",206,1.46)+S('Varunah','r',lcc+'font-size:150px;font-weight:500;transform:scaleY(1.5);transform-origin:0 100%',84))];
+// Navy book: the whole title in Hindi on the left page and the whole title in English on the right, on one straight line, so the fold never cuts a name
+const mid=(txt,css,b,sy)=>`<div style="position:absolute;left:0;right:0;text-align:center;bottom:${b}px;white-space:nowrap;line-height:1;transform:scaleY(${sy});transform-origin:50% 100%;${css}">${txt}</div>`;
+ex.vL=[G,H,async()=>page(G,'#f1e8d6','#14284b',(await vbase(17))+mid('शं नो वरुणः',"font-family:'Tiro Devanagari Sanskrit';font-size:348px;-webkit-text-stroke:5px #14284b;word-spacing:-.13em",236,1.52)+mid('May the Lord of the Sea be gracious unto us',lcc+'font-size:80px;font-weight:500;letter-spacing:.005em',96,1.5))];
+ex.vR=[G,H,async()=>page(G,'#f1e8d6','#14284b',(await vbase(53))+mid('Sham No Varunah',lcc+'font-size:214px;font-weight:500;letter-spacing:-.002em',252,1.8)+mid('Seventy-six poems by Siddhant Kumar',lcc+'font-size:80px;font-weight:500;letter-spacing:.005em',96,1.5))];
 const jost="font-family:'Jost Variable';";
 const isob=async(seed)=>{const {contours}=require('./textures.js');return `<svg width=1632 height=2320 style="position:absolute;inset:0" fill=none>${await contours(1632,2320,seed,12,1.5,'#ffffff',3,.34)}</svg>`};
-ex.sL=[G,H,async()=>page(G,'#16467c','#ffffff',(await isob(29))+T('THE SKY','l',jost+'font-weight:640;font-size:236px;letter-spacing:0',520,1.85)+T('REMEMBERS','l',jost+'font-weight:640;font-size:236px;letter-spacing:0',84,1.85))];
-ex.sR=[G,H,async()=>page(G,'#16467c','#ff7a26',(await isob(71))+T('THEIR','r',jost+'font-weight:640;font-size:236px;letter-spacing:0',520,1.85)+T('NAMES','r',jost+'font-weight:640;font-size:236px;letter-spacing:0',84,1.85))];
+// Air Force book: THE SKY REMEMBERS straight across both pages, THEIR NAMES below it; the fold falls between two words
+const skyT=jost+'font-weight:660;font-size:238px;letter-spacing:.004em;';
+ex.sL=[G,H,async()=>page(G,'#16467c','#ffffff',(await isob(29))+T('THE SKY','l',skyT,462,1.72,48)+T('THEIR','l',skyT+'color:#ff7a26;',78,1.72,48))];
+ex.sR=[G,H,async()=>page(G,'#16467c','#ffffff',(await isob(71))+T('REMEMBERS','r',skyT,462,1.72,48)+T('NAMES','r',skyT+'color:#ff7a26;',78,1.72,48))];
 const bod="font-family:'Bodoni Moda Variable';";
 const fs=require('fs');const GR=JSON.parse(fs.readFileSync(__dirname+'/ground.json'));
 const ground=(side)=>`<svg width=1540 height=934 viewBox="${side*324} 124 324 72" preserveAspectRatio="none" style="position:absolute;left:0;top:760px;height:700px"><path d="${GR.d}" fill="#15171c" fill-rule="evenodd"/></svg>`;

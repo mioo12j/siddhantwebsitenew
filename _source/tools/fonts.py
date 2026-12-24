@@ -2,12 +2,12 @@ import subprocess,os,sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools import subset
-R='/tmp/claude-0/s/181525704906/scratchpad/npm/node_modules/'; O='/tmp/claude-0/s/181525704906/scratchpad/fonts/'; os.makedirs(O,exist_ok=True)
+R='work/npm/node_modules/'; O='work/fonts/'; os.makedirs(O,exist_ok=True)
 LAT='U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+2022,U+00B7,U+2190-2193,U+2197,U+20B9,U+2212,U+00D7,U+2032,U+2033'
 def go(src,out,axes=None,uni=LAT,feats='kern,liga,calt,ccmp,locl,mark,mkmk,onum,lnum,pnum,tnum,case,frac,smcp,c2sc'):
     f=TTFont(R+src)
     if axes: f=instancer.instantiateVariableFont(f,axes)
-    f.flavor=None; t='/tmp/claude-0/s/181525704906/scratchpad/fonts/_t.ttf'; f.save(t)
+    f.flavor=None; t='work/fonts/_t.ttf'; f.save(t)
     a=[t,'--unicodes='+uni,'--layout-features='+feats,'--flavor=woff2','--output-file='+O+out,'--no-hinting','--desubroutinize']
     subset.main(a); print(out,os.path.getsize(O+out))
 V='@fontsource-variable/'; S='@fontsource/'

@@ -1,5 +1,5 @@
 import json,html,re
-v=json.load(open('/tmp/claude-0/s/181525704906/scratchpad/build/voices.json')); F=lambda i:v[i]['full']
+v=json.load(open('work/build/voices.json')); F=lambda i:v[i]['full']
 fix=lambda s:re.sub(r'\s+([.,])',r'\1',s).replace("'",'’').replace(' — ',' – ')
 L=[
 dict(id='adityanath',n='Yogi Adityanath',p='Chief Minister, Uttar Pradesh',w='Lucknow',d='6 October 2025',hi=1,scan=['letter-1'],
@@ -43,7 +43,7 @@ dict(id='rathore',n='Meetu Rathore',p='Principal, Army Public School Dhaula Kuan
 ]
 assert len(L)==27
 for x in L: x['b']=[fix(p) for p in x['b']]; x['lead']=fix(x['lead'])
-json.dump(L,open('/tmp/claude-0/s/181525704906/scratchpad/build/letters.json','w'),ensure_ascii=False,indent=1)
+json.dump(L,open('work/build/letters.json','w'),ensure_ascii=False,indent=1)
 for x in L:
     j=' '.join(x['b']); 
     if x['b'] and x['lead'].rstrip('.।') not in j: print('lead not verbatim:',x['id'])

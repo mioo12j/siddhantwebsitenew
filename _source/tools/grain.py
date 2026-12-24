@@ -14,5 +14,5 @@ for _ in range(230):
     for ox in range(3):
         for oy in range(3): d.line([(p[0]+ox*n,p[1]+oy*n) for p in pts],fill=v,width=1)
 fb=np.asarray(im.crop((n,n,2*n,2*n)),float)/255
-o=250+g*1.7-fb*11; o=np.clip(o,0,255).astype('uint8'); Image.fromarray(o).convert('RGB').save('/home/user/siddhantwebsitenew/assets/grain.webp',quality=52,method=6)
-import os; print(os.path.getsize('/home/user/siddhantwebsitenew/assets/grain.webp'),o.min(),o.max(),o.mean())
+o=250+g*1.7-fb*11; o=np.clip(o,0,255).astype('uint8'); Image.fromarray(o).convert('RGB').save('site/assets/grain.webp',quality=52,method=6)
+import os; print(os.path.getsize('site/assets/grain.webp'),o.min(),o.max(),o.mean())

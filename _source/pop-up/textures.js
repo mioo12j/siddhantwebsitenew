@@ -32,5 +32,5 @@ const art={
  end:[...P,async()=>`<div style="width:1760px;height:2320px;background:#0e2b2c"><svg width=1760 height=2320>${await contours(1760,2320,33,34,3.2,'#c8401f',3,.9)}</svg></div>`],
 };
 module.exports={art,base,fonts,contours,P};
-if(require.main===module)(async()=>{const b=await chromium.launch();const want=process.argv.slice(2);const extra={...require('./textures2.js'),...require('./textures3.js')};const all={...art,...extra};
+if(require.main===module)(async()=>{const b=await chromium.launch();const want=process.argv.slice(2);const extra={...require('./textures2.js'),...require('./textures3.js'),...require('./textures5.js')};const all={...art,...extra};
  await Promise.all(Object.entries(all).filter(([k])=>!want.length||want.includes(k)).map(async([k,[w,h,f]])=>{const p=await b.newPage({viewport:{width:w,height:h}});const tmp=path.join(T,'_'+k+'.html');fs.writeFileSync(tmp,`<!doctype html><meta charset=utf-8>${fonts}${base}<body style="background:transparent">${await f()}`);await p.goto('file://'+tmp);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:T+k+'.png',omitBackground:true});fs.unlinkSync(tmp);await p.close();console.log(k,w,h)}));await b.close()})();
